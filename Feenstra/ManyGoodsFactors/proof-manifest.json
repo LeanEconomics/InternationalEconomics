@@ -1,0 +1,29 @@
+{
+  "library": "FeenstraManyGoodsFactors",
+  "modules": [
+    "FeenstraManyGoodsFactors/Univalence.lean",
+    "FeenstraManyGoodsFactors/GDPFunction.lean",
+    "FeenstraManyGoodsFactors/SquareTechnology.lean",
+    "FeenstraManyGoodsFactors/JonesScheinkman.lean",
+    "FeenstraManyGoodsFactors/SpecificFactors.lean",
+    "FeenstraManyGoodsFactors/Translog.lean",
+    "FeenstraManyGoodsFactors/TranslogParameterCounts.lean",
+    "FeenstraManyGoodsFactors/MoreGoodsThanFactors.lean",
+    "FeenstraManyGoodsFactors/HOContinuum.lean",
+    "FeenstraManyGoodsFactors/HOVAgain.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraManyGoodsFactors/Univalence.lean": 18,
+    "FeenstraManyGoodsFactors/GDPFunction.lean": 13,
+    "FeenstraManyGoodsFactors/SquareTechnology.lean": 13,
+    "FeenstraManyGoodsFactors/JonesScheinkman.lean": 17,
+    "FeenstraManyGoodsFactors/SpecificFactors.lean": 19,
+    "FeenstraManyGoodsFactors/Translog.lean": 35,
+    "FeenstraManyGoodsFactors/TranslogParameterCounts.lean": 16,
+    "FeenstraManyGoodsFactors/MoreGoodsThanFactors.lean": 24,
+    "FeenstraManyGoodsFactors/HOContinuum.lean": 45,
+    "FeenstraManyGoodsFactors/HOVAgain.lean": 10
+  },
+  "scope": "Feenstra Chapter 3: many goods and factors (GDP functions, factor price insensitivity with Gale-Nikaido univalence, Jones-Scheinkman, specific factors, the translog GDP function, more goods than factors, the Heckscher-Ohlin continuum, bilateral HOV)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 3, pp. 64-98"
+}
