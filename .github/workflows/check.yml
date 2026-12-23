@@ -15,7 +15,7 @@ jobs:
                   CapitalMarketImperfections, GlobalGrowth,
                   MoneyExchangeRates, NominalRigidities,
                   StickyPriceModels,
-                  Feenstra/TwoSectorModels]
+                  Feenstra/TwoSectorModels, Feenstra/HeckscherOhlin]
     defaults:
       run:
         working-directory: ${{ matrix.project }}

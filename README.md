@@ -32,6 +32,7 @@ requires. The plan and its decisions are in [PROPOSAL-Feenstra.md](PROPOSAL-Feen
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
 | [TwoSectorModels](Feenstra/TwoSectorModels/README.md) | 1. Preliminaries: Two-Sector Models | 198 theorems: the Ricardian model, GDP and cost duality, factor price insensitivity and equalisation, Jones's hat algebra, Stolper–Samuelson and Rybczynski with magnification, the cone of diversification and the FPE set, factor-intensity reversals, the Lerner diagram with the CES claim on p. 28 corrected | [Chapter overview](Feenstra/TwoSectorModels/README.md) |
+| [HeckscherOhlin](Feenstra/HeckscherOhlin/README.md) | 2. The Heckscher-Ohlin Model | 122 theorems: the Heckscher–Ohlin theorem with unique autarky and free-trade equilibria, HOV and the factor content of trade, Leamer, the partial tests, Trefler (1993a, 1998) with uniqueness for all data, Deardorff, Helpman; the p. 40 consumption-point claim corrected | [Chapter overview](Feenstra/HeckscherOhlin/README.md) |
 
 ## Scope
 
