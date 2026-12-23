@@ -38,6 +38,10 @@ jobs:
           imports = {line.removeprefix('import ') for name in config['modules']
                      for line in Path(name).read_text().splitlines()
                      if line.startswith('import Mathlib.')}
+          # Projects with dependencies beyond Mathlib (the Feenstra projects) import Mathlib
+          # files through those dependencies too, so they fetch the whole Mathlib cache.
+          if Path('lakefile.toml').read_text().count('[[require]]') > 1:
+              imports = set()
           subprocess.run(['lake', 'exe', 'cache', 'get', *sorted(imports)], check=True)
           PY
       - name: Test verification failure paths

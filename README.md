@@ -18,6 +18,20 @@ source map to the book's equations and pages, and reproducible proof checks.
 | [NominalRigidities](NominalRigidities/README.md) | 9. Nominal Price Rigidities: Empirical Facts and Basic Open-Economy Models | 567 theorems: the Dornbusch model with an exact global saddle path, overshooting, stochastic and continuous-time versions, Barro–Gordon credibility, reputation as an infinite-horizon repeated game, Rogoff's conservative central banker and Walsh contracts, the escape-clause peg, Poole's comparison with the optimal feedback rule and exact determinacy, policy coordination | [Chapter overview](NominalRigidities/README.md) |
 | [StickyPriceModels](StickyPriceModels/README.md) | 10. Sticky-Price Models of Output, the Exchange Rate, and the Current Account | 597 theorems: the two-country redux model with household optimality, steady-state existence and uniqueness, the log-linear system as an exact derivative, exact no-overshooting and welfare, fiscal and productivity shocks, preset wages, exact overshooting with nontradables, pricing to market and pass-through | [Chapter overview](StickyPriceModels/README.md) |
 
+## Feenstra, Advanced International Trade
+
+A second programme formalises Robert C. Feenstra (2004), *Advanced International Trade: Theory and
+Evidence* (Princeton University Press), in `Feenstra/`: one project per chapter and appendix, with
+the same verification, source maps and corrections files. Unlike the Obstfeld–Rogoff projects, the
+Feenstra projects depend on other proved libraries rather than copying from them: on earlier
+projects in this repository by Lake `path` requires, and on
+[LeanEconomics/LeanMicroeconomics](https://github.com/LeanEconomics/LeanMicroeconomics) and
+[LeanEconomics/LeanEconomics](https://github.com/LeanEconomics/LeanEconomics) by pinned `git`
+requires. The plan and its decisions are in [PROPOSAL-Feenstra.md](PROPOSAL-Feenstra.md).
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
+
 ## Scope
 
 The projects formalise all ten chapters of the book, in order: the two-period
@@ -73,9 +87,10 @@ of a run.
 
 The layout follows
 [LeanEconomics/EconomicGrowth](https://github.com/LeanEconomics/EconomicGrowth).
-Each project is self-contained: a lemma needed by more than one chapter is
-copied into each project that uses it, rather than shared through a
-cross-project dependency.
+Each Obstfeld–Rogoff project is self-contained: a lemma needed by more than one
+chapter is copied into each project that uses it, rather than shared through a
+cross-project dependency. The Feenstra projects instead depend on the libraries
+they reuse (see above).
 
 ## Development and provenance
 
