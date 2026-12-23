@@ -17,7 +17,8 @@ jobs:
                   StickyPriceModels,
                   Feenstra/TwoSectorModels, Feenstra/HeckscherOhlin,
                   Feenstra/ManyGoodsFactors, Feenstra/IndexNumbers,
-                  Feenstra/IntermediateInputs, Feenstra/GravityIncreasingReturns]
+                  Feenstra/IntermediateInputs, Feenstra/GravityIncreasingReturns,
+                  Feenstra/GainsFromTrade]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
