@@ -1,0 +1,39 @@
+{
+  "library": "FeenstraTwoSectorModels",
+  "modules": [
+    "FeenstraTwoSectorModels/Basic.lean",
+    "FeenstraTwoSectorModels/Ricardo.lean",
+    "FeenstraTwoSectorModels/UnitCost.lean",
+    "FeenstraTwoSectorModels/GDPFunction.lean",
+    "FeenstraTwoSectorModels/FactorPrices.lean",
+    "FeenstraTwoSectorModels/Problems.lean",
+    "FeenstraTwoSectorModels/JonesAlgebra.lean",
+    "FeenstraTwoSectorModels/StolperSamuelson.lean",
+    "FeenstraTwoSectorModels/Rybczynski.lean",
+    "FeenstraTwoSectorModels/FPESet.lean",
+    "FeenstraTwoSectorModels/FactorIntensityReversals.lean",
+    "FeenstraTwoSectorModels/FIROutputs.lean",
+    "FeenstraTwoSectorModels/LernerDiagram.lean",
+    "FeenstraTwoSectorModels/LernerCES.lean",
+    "FeenstraTwoSectorModels/LernerCESTwice.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraTwoSectorModels/Basic.lean": 2,
+    "FeenstraTwoSectorModels/Ricardo.lean": 18,
+    "FeenstraTwoSectorModels/UnitCost.lean": 19,
+    "FeenstraTwoSectorModels/GDPFunction.lean": 16,
+    "FeenstraTwoSectorModels/FactorPrices.lean": 8,
+    "FeenstraTwoSectorModels/Problems.lean": 17,
+    "FeenstraTwoSectorModels/JonesAlgebra.lean": 18,
+    "FeenstraTwoSectorModels/StolperSamuelson.lean": 17,
+    "FeenstraTwoSectorModels/Rybczynski.lean": 22,
+    "FeenstraTwoSectorModels/FPESet.lean": 10,
+    "FeenstraTwoSectorModels/FactorIntensityReversals.lean": 6,
+    "FeenstraTwoSectorModels/FIROutputs.lean": 6,
+    "FeenstraTwoSectorModels/LernerDiagram.lean": 10,
+    "FeenstraTwoSectorModels/LernerCES.lean": 11,
+    "FeenstraTwoSectorModels/LernerCESTwice.lean": 18
+  },
+  "scope": "Feenstra Chapter 1: two-sector models (Ricardo, the 2x2 model, GDP and cost duality, Stolper-Samuelson, Rybczynski, factor price equalisation, factor intensity reversals, the Lerner diagram)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 1, pp. 1-30"
+}

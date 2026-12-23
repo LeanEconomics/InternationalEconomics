@@ -31,6 +31,7 @@ requires. The plan and its decisions are in [PROPOSAL-Feenstra.md](PROPOSAL-Feen
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
+| [TwoSectorModels](Feenstra/TwoSectorModels/README.md) | 1. Preliminaries: Two-Sector Models | 198 theorems: the Ricardian model, GDP and cost duality, factor price insensitivity and equalisation, Jones's hat algebra, Stolper–Samuelson and Rybczynski with magnification, the cone of diversification and the FPE set, factor-intensity reversals, the Lerner diagram with the CES claim on p. 28 corrected | [Chapter overview](Feenstra/TwoSectorModels/README.md) |
 
 ## Scope
 
