@@ -16,7 +16,8 @@ jobs:
                   MoneyExchangeRates, NominalRigidities,
                   StickyPriceModels,
                   Feenstra/TwoSectorModels, Feenstra/HeckscherOhlin,
-                  Feenstra/ManyGoodsFactors, Feenstra/IndexNumbers]
+                  Feenstra/ManyGoodsFactors, Feenstra/IndexNumbers,
+                  Feenstra/IntermediateInputs]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
