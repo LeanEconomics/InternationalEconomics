@@ -18,7 +18,7 @@ jobs:
                   Feenstra/TwoSectorModels, Feenstra/HeckscherOhlin,
                   Feenstra/ManyGoodsFactors, Feenstra/IndexNumbers,
                   Feenstra/IntermediateInputs, Feenstra/GravityIncreasingReturns,
-                  Feenstra/GainsFromTrade]
+                  Feenstra/GainsFromTrade, Feenstra/DiscreteChoice]
     defaults:
       run:
         working-directory: ${{ matrix.project }}

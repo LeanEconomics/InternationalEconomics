@@ -1,0 +1,2090 @@
+{
+  "checked_at_utc": "2026-12-24T00:02:46.790339+00:00",
+  "theorems": 163,
+  "module_theorems": {
+    "FeenstraDiscreteChoice/Gumbel.lean": 16,
+    "FeenstraDiscreteChoice/LogitProbability.lean": 16,
+    "FeenstraDiscreteChoice/ExpectedMaximum.lean": 9,
+    "FeenstraDiscreteChoice/GEV.lean": 20,
+    "FeenstraDiscreteChoice/Logit.lean": 18,
+    "FeenstraDiscreteChoice/NestedLogit.lean": 31,
+    "FeenstraDiscreteChoice/ContinuousQuantities.lean": 17,
+    "FeenstraDiscreteChoice/CESExample.lean": 14,
+    "FeenstraDiscreteChoice/NestedCESExample.lean": 18,
+    "FeenstraDiscreteChoice/BLP.lean": 4
+  },
+  "audited_declarations": 204,
+  "declarations": [
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF_tendsto_atBot",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF_tendsto_atTop",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbel_integrable_scaled",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbel_integral_scaled",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_eq_scaled",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_integrable",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_integral",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_integral_Iic",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_Iic",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_univ",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_cdf",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_map_add_Iic",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Gumbel.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPi",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPi_isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_continuous",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelCDF_continuous",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_8",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceEvent",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceEventSplit",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceEventSplit_measurableSet",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_piFinSuccAbove_apply",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceEvent_eq_preimage",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_lintegral",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_integrand_eq",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_scale_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_scale_inv",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_integrand_integrable",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoice_integral_formula",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceProbability",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitChoiceProbability_real",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_2",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/LogitProbability.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbel_integral_log_mul_exp_neg",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelPDF_mul_id_integral",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_integral_eq",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMean",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gumbelMeasure_integrable_id",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitMax",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitMax_measurable",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitMax_preimage_Iic",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitMax_law",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.expectedMaximum_logit",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ExpectedMaximum.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevCDF",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevG",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevHomogeneous",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevUnbounded",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevFirstOrderSign",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevDensityJ",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gev_update_smul",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gev_update_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevPartial_homogeneous_zero",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gev_exp_update",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevG_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevCDF_hasDerivAt_coord",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gev_diagonal_integral",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.mcfadden_choiceProbability",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.mcfadden_choiceProbabilities_sum_one",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevG_add_const",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevBerryUtility",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevGTilde",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_5_prime",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gev_roy_identity",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevLogitH",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevLogitH_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevLogitH_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevLogitH_firstOrderSign",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.gevLogitH_unbounded",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_7_B_8",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.mcfadden_logit_instance",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.mcfadden_logit",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.mcfadden_expectedUtility_logit",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/GEV.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitShare",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_sum_exp_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitShare_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitShare_sum_one",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitShare_lt_one",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_9",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_9_berry",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logitShare_eq_gumbel",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_log_share",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_10",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_10_outside_zero",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_logSumExp_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_logShare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_logShare_price_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_iia",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_iia_independent",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.logit_crossElasticity_equal",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_11_B_12",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_13",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/Logit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitInner",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitD",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitCondShare",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitGroupShare",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitShare",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_one_sub_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitInner_exp",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitD_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitD_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_denom_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH_exp",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitHj",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitInner_update_of_ne",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitInner_update_self",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitInner_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH_firstOrderSign",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitH_unbounded",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_15",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitPrintedCDF",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_15_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_16",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_mcfadden",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitShare_sum_one",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitD_update_self",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_log_condShare",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_log_share",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitD_outside",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitShare_outside",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_18",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_groupShare_ratio",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_19",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_logShare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_logShare_price_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogit_bracket_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_20",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedLogitShare_rho_zero",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedLogit.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceUtility",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceExpectedDemand",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceAggregate",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceAggregateExp",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceHomogeneous",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceHomogeneous_sum",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_23",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_price",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_income",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_H_exp_utility",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_log_H_exp_utility",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_25_prime",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_update_inv",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_price",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_income",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_choiceProb_eq",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceTheorem2_a",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceTheorem2_b",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoiceTheorem2_b_instance",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_roy_ratio_exp",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_hasDerivAt_sum_update",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.continuousChoice_logSumExp_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/ContinuousQuantities.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoicePhi",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoiceAggregate",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoiceDemand",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_26",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoicePhi_inv",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_27",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_27_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_term_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoiceAggregate_hasDerivAt_price",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoiceAggregate_hasDerivAt_income",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_28",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_28_theorem2",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_relativeDemand",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_logRatio_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_twoGood_obstfeldRogoff",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.cesChoice_twoGood_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/CESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesInclusive",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesAggregate",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesDemand",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesPriceIndex",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesInclusive_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCes_sum_pos",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesInclusive_update_of_ne",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesInclusive_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesAggregate_hasDerivAt_price",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesAggregate_hasDerivAt_income",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_30",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_30_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_29_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_31",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_31_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_32_expenditure",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_32",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesPriceIndex_rpow",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCesPriceIndex_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.nestedCes_realExpenditure_ratio",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_33",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_33_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/NestedCESExample.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpUtility",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpMeanUtility",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpRandomUtility",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.equation_B_1_prime",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpRandomUtility_eta_zero",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpSimulatedShare",
+      "kind": "def",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpSimulatedShare_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    },
+    {
+      "name": "Feenstra.DiscreteChoice.blpSimulatedShare_le_one",
+      "kind": "theorem",
+      "module": "FeenstraDiscreteChoice/BLP.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.DiscreteChoice.gumbelCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelCDF_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelCDF_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelCDF_tendsto_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelCDF_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbel_integrable_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbel_integral_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_eq_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_integral_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_map_add_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPi_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelCDF_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceEventSplit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceEventSplit_measurableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_piFinSuccAbove_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceEvent_eq_preimage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_lintegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_integrand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_scale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_scale_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_integrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoice_integral_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitChoiceProbability_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbel_integral_log_mul_exp_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelPDF_mul_id_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_integral_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gumbelMeasure_integrable_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitMax_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitMax_preimage_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitMax_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.expectedMaximum_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevHomogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevUnbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevFirstOrderSign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevDensityJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gev_update_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gev_update_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevPartial_homogeneous_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gev_exp_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevG_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevCDF_hasDerivAt_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gev_diagonal_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.mcfadden_choiceProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.mcfadden_choiceProbabilities_sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevG_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevBerryUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevGTilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_5_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gev_roy_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevLogitH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevLogitH_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevLogitH_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevLogitH_firstOrderSign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.gevLogitH_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_7_B_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.mcfadden_logit_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.mcfadden_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.mcfadden_expectedUtility_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_sum_exp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitShare_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitShare_sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitShare_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_9_berry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logitShare_eq_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_log_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_10_outside_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_logSumExp_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_logShare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_logShare_price_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_iia": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_iia_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.logit_crossElasticity_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_11_B_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitCondShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitGroupShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_one_sub_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitInner_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitD_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitD_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitHj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitInner_update_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitInner_update_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitInner_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH_firstOrderSign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitH_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitPrintedCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_15_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_mcfadden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitShare_sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitD_update_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_log_condShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_log_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitD_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitShare_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_groupShare_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_logShare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_logShare_price_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogit_bracket_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedLogitShare_rho_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceExpectedDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceAggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceAggregateExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceHomogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceHomogeneous_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_H_exp_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_log_H_exp_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_25_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_update_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_choiceProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceTheorem2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceTheorem2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoiceTheorem2_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_roy_ratio_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_hasDerivAt_sum_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.continuousChoice_logSumExp_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoicePhi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoiceAggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoiceDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoicePhi_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_27_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_term_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoiceAggregate_hasDerivAt_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoiceAggregate_hasDerivAt_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_28_theorem2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_relativeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_logRatio_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_twoGood_obstfeldRogoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.cesChoice_twoGood_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesInclusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesAggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesPriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesInclusive_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCes_sum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesInclusive_update_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesInclusive_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesAggregate_hasDerivAt_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesAggregate_hasDerivAt_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_30_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_29_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_31_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_32_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesPriceIndex_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCesPriceIndex_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.nestedCes_realExpenditure_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_33": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_33_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpMeanUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpRandomUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.equation_B_1_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpRandomUtility_eta_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpSimulatedShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpSimulatedShare_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.DiscreteChoice.blpSimulatedShare_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraDiscreteChoice/Gumbel.lean": "71fea9df40a9051462bf93f36acbf1bd048840a7d127689ce83e2a683213f57e",
+    "FeenstraDiscreteChoice/LogitProbability.lean": "4c443306f2e7e11300825c0176909201edbbdbd9ce0d2a463edd3944eb2299df",
+    "FeenstraDiscreteChoice/ExpectedMaximum.lean": "77fd2c4a37ebd8e76ef556d09853b8b5041e7e724f9b64f14627aa1c835a4f2d",
+    "FeenstraDiscreteChoice/GEV.lean": "b9844fe08142c9078353950cfc564d1251abc6e40ede502088fc04fae1b4976a",
+    "FeenstraDiscreteChoice/Logit.lean": "6e813a637e9386decabe1bdf51a9fcf32b71537e044844596511d759d58a97ad",
+    "FeenstraDiscreteChoice/NestedLogit.lean": "07b7c6ac773b33b5a540f30f7048a38967ff28a93de6fbcdc528363809f292ba",
+    "FeenstraDiscreteChoice/ContinuousQuantities.lean": "01afb52be85556115533be73898d83085d857e224c1984fcc4d8a132c2b57bdd",
+    "FeenstraDiscreteChoice/CESExample.lean": "3a7bb8583779c2498104d81bc8a587a54267ba0ae1a1a48be92cb89a8da1f4a8",
+    "FeenstraDiscreteChoice/NestedCESExample.lean": "744db4eb67fc01ce2b86cbf6016b03aa2d01e7dd520d8eef55de43895b0020ce",
+    "FeenstraDiscreteChoice/BLP.lean": "ccc18d46ab8fd8979b6ae49e00c83cef2a799511a2d281b9bdb2047c79959b5f",
+    "FeenstraDiscreteChoice.lean": "d3c909e2f87b165731f5e62c60ffcac6b8e7ffadfd58f6faa7ce83ff488e64c3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "7dec3828505369d38dc785a867b652a4ceb2b4143d8ea7334837cc730d1d66f1",
+    "lake-manifest.json": "2dc037a9a7382a9297ed88f6011308ffcac87fc4cd13d822fb7faa90b1b20b5d",
+    "proof-manifest.json": "3f51d19c3acbb096efb376b97057d6818e47a038a8fa600269e668f06b7148e9",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "8e89a5ccdb5602af386bc9057d13e50184eb9276a6b94cbabc0527e93236605b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Appendix B: discrete choice models (the Gumbel distribution, logit and nested logit choice probabilities, McFadden's generalised extreme value theorem, expected maximum utility, CES as a representative-consumer logit)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Appendix B, pp. 429-441"
+}
