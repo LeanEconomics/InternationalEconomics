@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-23T22:54:27.984860+00:00",
-  "theorems": 210,
+  "checked_at_utc": "2026-12-24T06:39:00.793177+00:00",
+  "theorems": 246,
   "module_theorems": {
     "FeenstraManyGoodsFactors/Univalence.lean": 18,
     "FeenstraManyGoodsFactors/GDPFunction.lean": 13,
@@ -11,9 +11,11 @@
     "FeenstraManyGoodsFactors/TranslogParameterCounts.lean": 16,
     "FeenstraManyGoodsFactors/MoreGoodsThanFactors.lean": 24,
     "FeenstraManyGoodsFactors/HOContinuum.lean": 45,
-    "FeenstraManyGoodsFactors/HOVAgain.lean": 10
+    "FeenstraManyGoodsFactors/HOVAgain.lean": 10,
+    "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean": 23,
+    "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean": 13
   },
-  "audited_declarations": 280,
+  "audited_declarations": 329,
   "declarations": [
     {
       "name": "Feenstra.ManyGoodsFactors.univalenceMask",
@@ -1414,6 +1416,251 @@
       "name": "Feenstra.ManyGoodsFactors.bilateralHOV_equation_3_40_needs_proportional",
       "kind": "theorem",
       "module": "FeenstraManyGoodsFactors/HOVAgain.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech",
+      "kind": "structure",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.mk",
+      "kind": "constructor",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081L",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081K",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082L",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082K",
+      "kind": "projection",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsIsTech",
+      "kind": "def",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsIsModel",
+      "kind": "def",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsEquilibrium",
+      "kind": "def",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_chain",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_euler",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_marginal_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_cross_eq",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_rental_eq",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_gap_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_unique",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_local_exists",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_path_exists",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_path_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_jones",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_13_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_labour_noNaturalEnemy_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_14_prime_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_14_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_14_prime_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_increase_K1_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_footnote_8_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_increase_L_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_solved_needs_secondOrder",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech",
+      "kind": "def",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech_isModel",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech_secondOrder",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.specificFactors_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv",
+      "kind": "def",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv_apply",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv_symm_apply",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesRequirements_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_8_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_8_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesRequirements_of_pMatrix",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_8_solved_continuousAt",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.weakStolperSamuelson_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesScheinkman_inverse_signs",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesScheinkman_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesScheinkman_realReturn_solved",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.equation_3_8_solved_needs_regular",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
+    },
+    {
+      "name": "Feenstra.ManyGoodsFactors.jonesScheinkman_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean"
     }
   ],
   "full_build": "passed",
@@ -2820,6 +3067,251 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2081K": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.SpecificFactorsTech.f\u2082K": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsIsTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsIsModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_marginal_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_cross_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_rental_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_gap_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_local_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_path_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_path_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_jones": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_13_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_labour_noNaturalEnemy_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_14_prime_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_14_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_14_prime_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_increase_K1_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_footnote_8_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_increase_L_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_solved_needs_secondOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech_isModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactorsSqrtTech_secondOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.specificFactors_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesRequirementsEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesRequirements_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_8_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_8_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesRequirements_of_pMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_8_solved_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.weakStolperSamuelson_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesScheinkman_inverse_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesScheinkman_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesScheinkman_realReturn_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.equation_3_8_solved_needs_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.ManyGoodsFactors.jonesScheinkman_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2833,15 +3325,17 @@
     "FeenstraManyGoodsFactors/MoreGoodsThanFactors.lean": "34a1f820947d10c026821eff8db70da22aada68a3755d6bd3104ee87218362cf",
     "FeenstraManyGoodsFactors/HOContinuum.lean": "5e84c2bc9c80563bddcaa2ba79c53711f92d30c464b9c970770e56e40d492d81",
     "FeenstraManyGoodsFactors/HOVAgain.lean": "b4e60482fe76b40a6b0bc0380cbcc6a8b3574609ea6f55e7c94aec7454966a44",
-    "FeenstraManyGoodsFactors.lean": "ef2e7142823f6b78350f4189034657f241636d52cd8da107ba5b26d0c1a1f164",
+    "FeenstraManyGoodsFactors/SpecificFactorsPaths.lean": "287c01a42948624482cf50251336d39196c2756e36fcb3d65851b1097aa35866",
+    "FeenstraManyGoodsFactors/JonesScheinkmanPaths.lean": "356432cae30edc61619b7332d4a2b4382cbc08fed77310dacc8d21adefc72f9f",
+    "FeenstraManyGoodsFactors.lean": "c0d288a5b5ccd6e58e3b9159ccc8092c57285b08bc76e198008b6edb8c8234c2",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "6644dea0975f8eef7b425d3ceef7e29ed338328ff62cc151383fd3f79fc4a967",
     "lake-manifest.json": "c1a5a65cfbfc62410db9ac2ce50947e8775784ef81d480af5b142ee446556a80",
-    "proof-manifest.json": "42ef9b7be4a452978bbe134fa699abdcd7656abe8b0c08271d964245ddfa21cf",
+    "proof-manifest.json": "354225757a4468ff0c23a92586172ebc58c8c9b3c0d553ea665e35bec7396c7f",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "90ad18fa526b88b7b9578c8e2cb7f88179e484d335bcbcefcd11b2e31b604e2e",
+  "fresh_audit_sha256": "782624e8b44687a95207d3a7aebca3b0d16a2d04cab88bcf3471e3cdd844d932",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 3: many goods and factors (GDP functions, factor price insensitivity with Gale-Nikaido univalence, Jones-Scheinkman, specific factors, the translog GDP function, more goods than factors, the Heckscher-Ohlin continuum, bilateral HOV)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 3, pp. 64-98"

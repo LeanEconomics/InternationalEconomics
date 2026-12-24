@@ -13,3 +13,5 @@ import FeenstraManyGoodsFactors.TranslogParameterCounts
 import FeenstraManyGoodsFactors.MoreGoodsThanFactors
 import FeenstraManyGoodsFactors.HOContinuum
 import FeenstraManyGoodsFactors.HOVAgain
+import FeenstraManyGoodsFactors.SpecificFactorsPaths
+import FeenstraManyGoodsFactors.JonesScheinkmanPaths

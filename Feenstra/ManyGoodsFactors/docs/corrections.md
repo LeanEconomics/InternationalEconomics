@@ -93,7 +93,13 @@ located in the [source map](source-map.md).
   GDP function"). C² is the hypothesis for (3.4c) and Jones–Scheinkman.
 * The specific-factors comparative statics (3.13), ↑K₁ and ↑L are formalised as in the text: totally
   differentiated equilibrium conditions with the derivatives as real numbers. Global
-  (non-infinitesimal) versions are proved for the wage effects of p₁ and K₁.
+  (non-infinitesimal) versions are proved for the wage effects of p₁ and K₁. The `_solved`
+  versions start from the equilibrium conditions instead and prove that the derivatives exist. They
+  need `fᵢLL < 0` at the equilibrium: with `fᵢL` strictly decreasing only, the solution can fail to
+  be differentiable (`specificFactors_solved_needs_secondOrder`).
+* (3.8) and Jones–Scheinkman also have `_solved` versions, in which factor prices are found from
+  zero profits with N = M and A nonsingular. With M > N zero profits do not determine factor
+  prices, so there (3.8) stays a statement about a given differentiable path.
 * Problem 3.1 is not formalised: it needs a demand side, and part (b) is open-ended.
 * "For most price vectors there is specialisation in M goods" (p. 84): needs a basic-optimal-
   solution theorem for linear programs; only the measure-zero statement for break-even prices is

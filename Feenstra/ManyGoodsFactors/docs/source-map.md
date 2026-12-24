@@ -21,28 +21,28 @@ the book are in [corrections](corrections.md).
 | (3.7), p. 68 | `G = ∑ⱼ wⱼVⱼ` (CRS); `∂²G/∂V∂V = 0` under FPI | `gdp_euler`, `equation_3_7`, `equation_3_7_secondDeriv` |
 | p. 68 | N×N FPE | `factorPriceEqualization_square` |
 | p. 69 | FPE set = hyper-parallelogram | `fpeSet_eq_image_box` |
-| (3.8), p. 69 | `p̂ᵢ = ∑ⱼ θᵢⱼ ŵⱼ`, shares sum to 1 | `jonesTheta`, `jonesTheta_sum_one`, `equation_3_8` |
+| (3.8), p. 69 | `p̂ᵢ = ∑ⱼ θᵢⱼ ŵⱼ`, shares sum to 1 | `jonesTheta`, `jonesTheta_sum_one`, `equation_3_8`; solved for `N = M` from the zero-profit conditions: `equation_3_8_solved`, `equation_3_8_solved_exists`, `equation_3_8_solved_continuousAt`, counterexample `equation_3_8_solved_needs_regular` (with `jonesRequirementsEquiv`, `jonesRequirementsEquiv_apply`, `jonesRequirementsEquiv_symm_apply`, `jonesRequirements_hasFDerivAt`, `jonesRequirements_of_pMatrix`); weak Stolper–Samuelson: `weakStolperSamuelson_solved` |
 | p. 69 | weak Stolper–Samuelson: some `ŵⱼ ≥ p̂ᵢ`, some `ŵₖ ≤ 0` | `weakStolperSamuelson` (helpers `jonesScheinkman_exists_ge/_le`) |
 | p. 69, fn 3 | strict version under Ethier's `aᵢⱼ > 0` | `weakStolperSamuelson_strict`. Jones–Scheinkman's weaker condition (≥ 2 inputs per industry, etc.): not formalised, only cited in the text |
 | (3.9a,b), p. 69 | Rybczynski derivatives exist and are unique if A is nonsingular | `equation_3_9` |
 | pp. 69–70 | weak Rybczynski: some output rises, another falls | `weakRybczynski` (with `aᵢⱼ > 0`, another factor), `weakRybczynski_printed_false` |
-| Theorem (Jones–Scheinkman 1977), p. 70 | each factor has a natural enemy | `jonesScheinkman`, `jonesScheinkman_realReturn`, instance `jonesScheinkman_instance` (`jonesScheinkmanBilinear(_apply)`, `jonesScheinkman_bilinear_output`, `jonesScheinkman_bilinear_rybczynski`) |
+| Theorem (Jones–Scheinkman 1977), p. 70 | each factor has a natural enemy | `jonesScheinkman`, `jonesScheinkman_realReturn`, instance `jonesScheinkman_instance` (`jonesScheinkmanBilinear(_apply)`, `jonesScheinkman_bilinear_output`, `jonesScheinkman_bilinear_rybczynski`); solved from zero profits alone (no GDP function): `jonesScheinkman_solved`, `jonesScheinkman_realReturn_solved`, `jonesScheinkman_inverse_signs`, instance `jonesScheinkman_solved_instance` |
 | p. 70 | no natural friend in general (N = M ≥ 3) | `jonesScheinkman_noNaturalFriend` (`jonesScheinkmanFriendA`, `jonesScheinkmanFriend_w3`): explicit 3×3 example |
 | fn 4, p. 70 | Ethier's "qualified friend" | not formalised: a result cited from Ethier (1984), not proved in the text |
 | (3.10), pp. 70–71 | `Y = A⁻¹V` | `equation_3_10`; Harrigan (1995) regressions are empirical, not formalised |
 | p. 71 | (3.8) and weak SS still hold for M > N; JS fails | `weakStolperSamuelson` is stated for general N, M; `specificFactors_labour_noNaturalEnemy` |
-| (3.11)–(3.12), pp. 72–73 | unique equilibrium labour allocation | `specificFactors_equation_3_12`, `specificFactors_equation_3_12_instance` |
+| (3.11)–(3.12), pp. 72–73 | unique equilibrium labour allocation | `specificFactors_equation_3_12`, `specificFactors_equation_3_12_instance`; equilibrium of the full model: `SpecificFactorsTech`, `specificFactorsIsTech`, `specificFactorsIsModel`, `specificFactorsEquilibrium`, `specificFactors_rental_eq`, `specificFactors_gap_strictAntiOn`, `specificFactors_unique`, `specificFactors_local_exists`, `specificFactors_path_exists` |
 | p. 73 | no FPE: wage depends on capital | `specificFactors_wage_strictMono_K1` (global) |
 | fn 5 | see Problem 3.1 | not formalised (see below) |
-| (3.13), p. 73 | `0 < ŵ < p̂₁` | `equation_3_13` (linearised, as in text), `specificFactors_wage_p1` (global) |
+| (3.13), p. 73 | `0 < ŵ < p̂₁` | `equation_3_13` (linearised, as in text), `specificFactors_wage_p1` (global); solved: `equation_3_13_solved`, `specificFactors_path_hasDerivAt`, counterexample `specificFactors_solved_needs_secondOrder` |
 | fn 6, p. 73 | `Δw < Δp₁f₁L` ⇒ `Δw/w < Δp₁/p₁` | `specificFactors_footnote_6` |
-| p. 74 | real wage ambiguous; JS fails | `specificFactors_labour_noNaturalEnemy` |
-| (3.14), p. 74 | `r̂₂ < 0 < ŵ < p̂₁ < r̂₁` | `equation_3_14` |
-| (3.14′), p. 74 | `r̂₂ < p̂₂ < ŵ < p̂₁ < r̂₁` | `specificFactors_wage_between` (derives `p̂₂ < ŵ < p̂₁`), `equation_3_14_prime` |
-| p. 75, ↑K₁ | w↑, L₁↑, r₁↓, r₂↓, y₁↑, y₂↓ | `specificFactors_increase_K1` (linearised), `specificFactors_wage_strictMono_K1` (global wage) |
-| fn 7, p. 75 | f HD1, concave ⇒ `f_LK ≥ 0` | `specificFactors_footnote_7` (Euler on f_L), `specificFactors_footnote_7_instance` |
-| fn 8, p. 75 | which rental falls most | `specificFactors_footnote_8` (larger fall where θ_L/θ_K is larger) |
-| p. 75, ↑L | w↓, 0 < ΔL₁ < ΔL, rᵢ↑, yᵢ↑ | `specificFactors_increase_L` |
+| p. 74 | real wage ambiguous; JS fails | `specificFactors_labour_noNaturalEnemy`; solved: `specificFactors_labour_noNaturalEnemy_solved` |
+| (3.14), p. 74 | `r̂₂ < 0 < ŵ < p̂₁ < r̂₁` | `equation_3_14`; solved: `equation_3_14_solved` |
+| (3.14′), p. 74 | `r̂₂ < p̂₂ < ŵ < p̂₁ < r̂₁` | `specificFactors_wage_between` (derives `p̂₂ < ŵ < p̂₁`), `equation_3_14_prime`; solved: `equation_3_14_prime_solved`, `equation_3_14_prime_solved_exists` (`specificFactors_jones`), instance `specificFactors_solved_instance` (`specificFactorsSqrtTech`, `specificFactorsSqrtTech_isModel`, `specificFactorsSqrtTech_secondOrder`) |
+| p. 75, ↑K₁ | w↑, L₁↑, r₁↓, r₂↓, y₁↑, y₂↓ | `specificFactors_increase_K1` (linearised), `specificFactors_wage_strictMono_K1` (global wage); solved: `specificFactors_increase_K1_solved` (`f₁LK > 0` derived) |
+| fn 7, p. 75 | f HD1, concave ⇒ `f_LK ≥ 0` | `specificFactors_footnote_7` (Euler on f_L), `specificFactors_footnote_7_instance`; from the technology itself: `specificFactors_cross_eq`, `specificFactors_euler`, `specificFactors_marginal_homogeneous`, `specificFactors_chain` |
+| fn 8, p. 75 | which rental falls most | `specificFactors_footnote_8` (larger fall where θ_L/θ_K is larger); solved: `specificFactors_footnote_8_solved` |
+| p. 75, ↑L | w↓, 0 < ΔL₁ < ΔL, rᵢ↑, yᵢ↑ | `specificFactors_increase_L`; solved: `specificFactors_increase_L_solved` |
 | (3.15), p. 76 | translog `ln G(p, V)` | `TranslogParams`, `translogLnG`, `translogGDP` (defs); `translogLnG_line` (exact quadratic along any line) |
 | (3.16), p. 76 | restrictions making `G` HD1 in `p` | `translogPriceRestrictions` (def); `equation_3_16` (level HD1: `G(λp,V) = λG`) |
 | (3.17), p. 76 | restrictions making `G` HD1 in `V` | `translogEndowmentRestrictions` (def); `equation_3_17` |

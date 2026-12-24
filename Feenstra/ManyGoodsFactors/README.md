@@ -7,7 +7,7 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 3, "Many Goods and Factors" (pp. 64–98), with the analytic problems. The
 empirical estimates are listed in the source map but not formalised. The library contains
-**210 theorems**.
+**246 theorems**.
 
 Headline results, in the namespace `Feenstra.ManyGoodsFactors`:
 * **The Gale–Nikaido univalence theorem** in full generality: a map differentiable on a rectangle
@@ -16,9 +16,11 @@ Headline results, in the namespace `Feenstra.ManyGoodsFactors`:
   book's existence claim is false as printed (`factorPriceInsensitivity_printed_false`).
 * **GDP functions** with N goods and M factors: `G_p = y`, `G_V = w` and reciprocity, the N × N
   FPE set, weak Stolper–Samuelson and weak Rybczynski (with the missing hypothesis), and the
-  Jones–Scheinkman theorem (every good has a natural enemy).
+  Jones–Scheinkman theorem (every factor has a natural enemy), also from the zero-profit conditions
+  alone (`jonesScheinkman_realReturn_solved`).
 * **The specific-factors model**: equilibrium by the intermediate value theorem, no factor price
-  equalisation, and the magnification and comparative statics of (3.13)–(3.14′).
+  equalisation, and the magnification and comparative statics of (3.13)–(3.14′), with the
+  derivatives of wages and rentals proved to exist (`equation_3_14_prime_solved`).
 * **The translog GDP function**: homogeneity restrictions, share equations and elasticities as
   exact derivatives, and the parameter counts of the footnotes as dimensions.
 * **More goods than factors**: indeterminate outputs, the zonotope FPE set, and the
