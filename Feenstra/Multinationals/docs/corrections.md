@@ -73,12 +73,17 @@ qualified. Every book item is located in the [source map](source-map.md).
   (income/GDPʷ)Yʷ`, not derived from preferences (as in Ch 1's FPE set module).
 * Problem 11.1 re-derives the three-line Rybczynski derivative (Cramer's rule) instead of citing
   Chapter 1's `equation_1_14`.
-* Theorem (d): "increasing in k" and the derivative-form limit are not formalised (the arc-form
-  limit is).
-* Problem 11.2: the sign p′ < 0 (the autarky price of the capital-intensive good falls with the
-  inflow) and r′ > 0 (Stolper–Samuelson) are hypotheses, not derived from a 2×2 GE model. The
-  welfare derivative −r′K*p′ is derived. Problem 11.3's endpoint equality uses the Mundell/footnote
-  5 result (`mundell_end_state`, pp. 378–380). Only its income identity is proved here.
+* Theorem (d): `rauchTrindade_d_deriv` assumes that the derivative exists;
+  `rauchTrindade_d_deriv_solved` proves it from (11.16). At `L* = L` the derivative is one-sided,
+  because the model is stated for `L* ≥ L`. "Increasing in k" and the derivative-form limit are
+  `rauchTrindade_d_elasticity_strictMono_k` and `rauchTrindade_d_elasticity_limit`.
+* Problem 11.2: in `problem_11_2` the signs p′ < 0 and r′ > 0 are hypotheses. The versions
+  `problem_11_2_solved_global` and `problem_11_2_solved` derive them from a 2×2 general equilibrium.
+  Added there, since the problem leaves it open: foreign capital is paid in the exportable good, so
+  that good 2 clears at home; both goods are produced; for the derivatives only, the labour
+  requirements are differentiable and u″ < 0 at the equilibrium. Problem 11.3's endpoint equality
+  uses the Mundell/footnote 5 result (`mundell_end_state`, pp. 378–380). Only its income identity is
+  proved here.
 * Problem 11.6 (b) is "illustrate". It is formalised in one concrete Ricardian specification
   (complete specialisation, equal Cobb–Douglas shares), stated as such.
 * No pp. 376–396 material was needed beyond the identity above. No prefixed local copies of Mundell

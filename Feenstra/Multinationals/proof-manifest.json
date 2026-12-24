@@ -8,7 +8,9 @@
     "FeenstraMultinationals/KnowledgeCapital.lean",
     "FeenstraMultinationals/MatchingJointVenture.lean",
     "FeenstraMultinationals/RauchTrindade.lean",
-    "FeenstraMultinationals/ProblemsF2.lean"
+    "FeenstraMultinationals/ProblemsF2.lean",
+    "FeenstraMultinationals/RauchTrindadePaths.lean",
+    "FeenstraMultinationals/AutarkyInflow.lean"
   ],
   "theorem_counts": {
     "FeenstraMultinationals/CapitalFlows.lean": 9,
@@ -18,7 +20,9 @@
     "FeenstraMultinationals/KnowledgeCapital.lean": 7,
     "FeenstraMultinationals/MatchingJointVenture.lean": 12,
     "FeenstraMultinationals/RauchTrindade.lean": 54,
-    "FeenstraMultinationals/ProblemsF2.lean": 14
+    "FeenstraMultinationals/ProblemsF2.lean": 14,
+    "FeenstraMultinationals/RauchTrindadePaths.lean": 12,
+    "FeenstraMultinationals/AutarkyInflow.lean": 23
   },
   "scope": "Feenstra Chapter 11: multinationals and organization of the firm (vertical and horizontal multinationals, the FPE set with a third activity, Markusen-Venables, Rauch-Trindade, incomplete contracts)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 11, pp. 371-409"

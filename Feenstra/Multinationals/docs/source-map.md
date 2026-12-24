@@ -89,9 +89,9 @@ qualified. Departures from the book are in [corrections](corrections.md).
 | Theorem (Rauch–Trindade) (a), p. 404 | equilibrium exists and is unique | `rauchTrindade_a_ratio` (relative wage), `rauchTrindade_a` (the pair (w, w*); needs L ≤ L*, domain w ≥ w*, P < 1) |
 | Theorem (b), p. 404 | k → 0 ⟹ w/w* → 1 | `rauchTrindade_u_bound`, `rauchTrindade_b`, `rauchTrindade_b_exists` |
 | Theorem (c), p. 404 | dw/dk > 0, dw*/dk < 0 | monotone (finite-difference) form: `rauchTrindade_c` (needs L < L*), `rauchTrindade_c_ratio`, `rauchTrindade_X_mul_u` |
-| Theorem (d), p. 404 | d ln(w/w*)/d ln(L*/L) ≤ 1/(1+γ) | arc form `rauchTrindade_d`; derivative form `rauchTrindade_d_deriv` (also gives ≥ 0) |
-| Theorem (d) | the elasticity is increasing in k | not formalised: needs the equilibrium derivative compared across k; only checked numerically |
-| Theorem (d) | lim_{k→0} elasticity = 0 | arc form `rauchTrindade_d_limit` (derivative-form limit not formalised) |
+| Theorem (d), p. 404 | d ln(w/w*)/d ln(L*/L) ≤ 1/(1+γ) | arc form `rauchTrindade_d`; derivative form `rauchTrindade_d_deriv` (also gives ≥ 0); derivative proved to exist and computed from (11.16), one-sided at the corner `L* = L`: `rauchTrindade_d_deriv_solved`, `rauchTrindade_d_deriv_solved_exists`, `rauchTrindade_d_equilibrium_solved`, instance `rauchTrindade_d_deriv_solved_instance` (with `rauchTrindadeElasticity`, `rauchTrindadeLHSElasticity`, `rauchTrindadeLHSElasticity_gt`, `rauchTrindadeH_hasDerivAt`, `rauchTrindadeLHS_log_hasDerivAt`) |
+| Theorem (d) | the elasticity is increasing in k | not formalised: needs the equilibrium derivative compared across k; only checked numerically; now formalised: `rauchTrindade_d_elasticity_strictMono_k` (via `rauchTrindadeLHSElasticity_eq`), and at `L* = L` the elasticity is `1/(γ + 1 + γ/k)` (`rauchTrindadeElasticity_one`) |
+| Theorem (d) | lim_{k→0} elasticity = 0 | arc form `rauchTrindade_d_limit` (derivative-form limit not formalised); the derivative form is now formalised: `rauchTrindade_d_elasticity_limit`, with the bound `rauchTrindadeElasticity_le` |
 | p. 405 | elasticity = 1/(1+γ) with z̄ fixed (and in autarky); 0 under wage equalisation | `rauchTrindade_d_fixedZbar`, `equation_11_11_elasticity` |
 | p. 405, fn 24 | FPI fails with matching frictions; migration (→ 11.6) | not formalised: verbal extension to the HO model |
 | Chinese networks (pp. 405–406) | Rauch–Trindade (2002) gravity evidence | not formalised: empirical |
@@ -104,7 +104,7 @@ qualified. Departures from the book are in [corrections](corrections.md).
 | Source (item, p.) | Claim (one line) | Lean names |
 |---|---|---|
 | Problem 11.1, p. 408 | dV/dK* = −t ∂y/∂K < 0 (import capital-intensive) | `brecherDiazIncome`, `problem_11_1` |
-| Problem 11.2 (a)(b), p. 409 | in autarky the inflow lowers p and r and raises welfare | `problem_11_2` (partial: p′ < 0 and r′ > 0 are hypotheses), `problem_11_2_instance` |
+| Problem 11.2 (a)(b), p. 409 | in autarky the inflow lowers p and r and raises welfare | `problem_11_2` (partial: p′ < 0 and r′ > 0 are hypotheses), `problem_11_2_instance`; solved in a two-by-two general equilibrium (`autarkyInflowEquilibrium`): `problem_11_2_solved_global` (two equilibria compared, no derivatives), `problem_11_2_solved`, `problem_11_2_solved_exists`, instance `problem_11_2_solved_instance`; uniqueness `autarkyInflow_unique`, Walras' law `autarkyInflow_walras` |
 | Problem 11.3, p. 409 | welfare is U-shaped in K*; endpoint welfare = free-trade welfare | `problem_11_3`, `problem_11_3_endpoint` (the graph is not formalised) |
 | Problem 11.6 (a), p. 409 | one sector: w falls, capital income rises, natives gain a triangle | `problem_11_6_a` |
 | Problem 11.6 (b), p. 409 | Ricardian migration lowers native welfare (Davis–Weinstein) | illustrative model: `problemF2MigrationRelPrice`, `problemF2NativeWelfare`, `problem_11_6_b_marketClearing`, `problem_11_6_b_relSupply` (reuses ch. 1 `ricardo_relSupply_between`, `ricardoWage`), `problem_11_6_b`, `problem_11_6_b_instance` |

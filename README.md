@@ -28,7 +28,7 @@ projects in this repository by Lake `path` requires, and on
 [LeanEconomics/LeanMicroeconomics](https://github.com/LeanEconomics/LeanMicroeconomics) and
 [LeanEconomics/LeanEconomics](https://github.com/LeanEconomics/LeanEconomics) by pinned `git`
 requires. The plan and its decisions are in [PROPOSAL-Feenstra.md](PROPOSAL-Feenstra.md). All eleven
-chapters and both appendices are formalised: 2,303 theorems in thirteen projects.
+chapters and both appendices are formalised: 2,338 theorems in thirteen projects.
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ chapters and both appendices are formalised: 2,303 theorems in thirteen projects
 | [QuotasSubsidies](Feenstra/QuotasSubsidies/README.md) | 8. Import Quotas and Export Subsidies | 152 theorems: tariff–quota equivalence and nonequivalence, quality upgrading under export restraints, export subsidies, Itoh–Kiyono, Brander–Spencer and Eaton–Grossman with their missing hypotheses, logit shares for commercial aircraft | [Chapter overview](Feenstra/QuotasSubsidies/README.md) |
 | [PoliticalEconomy](Feenstra/PoliticalEconomy/README.md) | 9. Political Economy of Trade Policy | 199 theorems: the median voter tariff, protection for sale with truthful contributions (Bernheim–Whinston existence proved for any finite set of lobbies) and endogenous lobbies, Bagwell–Staiger with Theorem (b) corrected, Levy's regional agreements with strict quasi-convexity, foreign investment in China | [Chapter overview](Feenstra/PoliticalEconomy/README.md) |
 | [TradeEndogenousGrowth](Feenstra/TradeEndogenousGrowth/README.md) | 10. Trade and Endogenous Growth | 209 theorems: productivity with markups, Bhagwati's immiserizing growth and Findlay–Grubert, variety growth in autarky and with knowledge spillovers, the Feenstra (1996) theorem with its missing hypotheses, Sato–Vartia and the new-goods price index; Immiserizing growth and variety-growth paths solved from equilibrium conditions, not assumed differentiable | [Chapter overview](Feenstra/TradeEndogenousGrowth/README.md) |
-| [Multinationals](Feenstra/Multinationals/README.md) | 11. Multinationals and Organization of the Firm | 141 theorems: gains from capital inflows and Mundell's substitution of factor movements for trade, vertical multinationals and the enlarged FPE set, horizontal multinationals and Markusen–Venables with part (c) corrected, Rauch–Trindade matching on its correct domain | [Chapter overview](Feenstra/Multinationals/README.md) |
+| [Multinationals](Feenstra/Multinationals/README.md) | 11. Multinationals and Organization of the Firm | 176 theorems: gains from capital inflows and Mundell's substitution of factor movements for trade, vertical multinationals and the enlarged FPE set, horizontal multinationals and Markusen–Venables with part (c) corrected, Rauch–Trindade matching on its correct domain; Rauch–Trindade elasticity and Problem 11.2 solved from their equilibrium equations | [Chapter overview](Feenstra/Multinationals/README.md) |
 
 ## Scope
 

@@ -11,3 +11,5 @@ import FeenstraMultinationals.KnowledgeCapital
 import FeenstraMultinationals.MatchingJointVenture
 import FeenstraMultinationals.RauchTrindade
 import FeenstraMultinationals.ProblemsF2
+import FeenstraMultinationals.RauchTrindadePaths
+import FeenstraMultinationals.AutarkyInflow
