@@ -1,0 +1,1940 @@
+{
+  "checked_at_utc": "2026-12-24T00:12:59.849474+00:00",
+  "theorems": 165,
+  "module_theorems": {
+    "FeenstraTariffsDumping/SocialWelfare.lean": 12,
+    "FeenstraTariffsDumping/SmallCountry.lean": 18,
+    "FeenstraTariffsDumping/LargeCountry.lean": 13,
+    "FeenstraTariffsDumping/ForeignMonopoly.lean": 25,
+    "FeenstraTariffsDumping/CournotDuopoly.lean": 26,
+    "FeenstraTariffsDumping/BertrandElasticities.lean": 8,
+    "FeenstraTariffsDumping/BertrandDuopoly.lean": 22,
+    "FeenstraTariffsDumping/JapaneseTrucks.lean": 10,
+    "FeenstraTariffsDumping/ReciprocalDumping.lean": 19,
+    "FeenstraTariffsDumping/Antidumping.lean": 12
+  },
+  "audited_declarations": 189,
+  "declarations": [
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_1",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_1_income_free",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_1_quasilinear",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.tariffSocialWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.tariffSocialWelfare_eq",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_1_consumer",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_1",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_1_quasilinear",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.tariffWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_2",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3_second",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3_third",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3_tariff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SocialWelfare.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_hasDerivAt_shift",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountryWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_4",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_4_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_supply_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_dm_dp",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_dm_dp_neg",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_hasDerivAt_mul_zero",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_5",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_unique_critical",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_globalMax_of_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_globalMax",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_globalMax_of_local_slope_false",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_6",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_7",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_7_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_7_prime_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.figure_7_1_areas",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountryWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_8",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_foreignPrice_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_foreignPrice_falls",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_9",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.tariff_small_gain_of_deriv_pos",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_small_tariff_gain",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_10",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_11",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_12",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_optimalTariff_pos",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_passThrough_lt_one_iff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.figure_7_2_areas",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/LargeCountry.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopolyProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_14",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_14_second",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_15",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_16",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_17",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_17_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_concave_demand",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_constElasticity_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_constElasticity",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopolyWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_welfare_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_a_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.figure_7_3_areas",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopolyAdValoremProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_18",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopolyElasticity",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_19",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_19_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_19_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_adValorem_dx",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_20",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_20_sign",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.adValoremWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.adValoremWelfare_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_b_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_2",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_2_welfare_max",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ForeignMonopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotForeignProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotHomeProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_22a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_22b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_partials",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_3_foreign",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_3_home",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_stability_iff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_reaction_shift",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_totalDiff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_comparativeStatics",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_4_a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_4_a_constMC",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_23",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_24a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_24b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_25",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_constElasticity",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_perceivedMR",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_perceivedMR_weaker",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_4_b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_lastTerm_sign_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.freeEntryWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_26",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.freeEntry_small_tariff_iff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.freeEntry_passThrough_lt_one_not_sufficient",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_5_a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_euler",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandOwnElasticity",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_5_b_partial",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_5_b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_5_c_income_free",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_5_c",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_7_a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_demand_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandElasticities.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandForeignProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandHomeProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_28a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_28b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_stability_iff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_stability_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_reaction_slope_sign",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_footnote_8",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_foc_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_a_foreign",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_a_home",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_hat_solution",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_c",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_tariff_termsOfTrade",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_29",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_30",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_constElasticity_noTermsOfTrade",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandWelfare",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_31",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_small_tariff_gain",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_tariff_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_footnote_9",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_7_b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_8",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandDuopoly.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucksPricingFOC",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_32",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_33",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_33_product",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucks_price_income_free",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucks_constElasticity_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucksPriceFn",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucks_log_priceFn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucksLogPrice",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_34",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_35a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_35b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.trucks_income_free_delta_zero",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/JapaneseTrucks.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumpingProfit",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_37a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_37b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumpingElasticity",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_38",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_38_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_share",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_40",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_40_prime",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_41",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_41_matrix",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_local_gt_import",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_D_pos",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_42a",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_42b",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_weinstein",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_equal_prices",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_unilateral",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_footnote_19",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.reciprocalDumping_freeEntry_welfare",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/ReciprocalDumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumpingDuty",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_lessThanFairValue",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_initial_investigation_loss",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_continuation",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_43",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_overshifting",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_passThrough_gt_one",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumping_freeEntry_loss",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antidumpingThreatObjective",
+      "kind": "def",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_9_foc",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_9_marginal_profit",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_9_price_rises",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_9_equilibrium",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_9_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/Antidumping.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.TariffsDumping.problem_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_1_income_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_1_quasilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.tariffSocialWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.tariffSocialWelfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_1_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_1_quasilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.tariffWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3_third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_hasDerivAt_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountryWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_4_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_supply_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_dm_dp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_dm_dp_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_hasDerivAt_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_unique_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_globalMax_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_globalMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_globalMax_of_local_slope_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_7_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_7_prime_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.figure_7_1_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountryWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_foreignPrice_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_foreignPrice_falls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.tariff_small_gain_of_deriv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_small_tariff_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_optimalTariff_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_passThrough_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.figure_7_2_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopolyProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_14_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_17_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_concave_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_constElasticity_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_constElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopolyWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_welfare_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_a_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.figure_7_3_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopolyAdValoremProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopolyElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_19_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_19_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_adValorem_dx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_20_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.adValoremWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.adValoremWelfare_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_b_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_2_welfare_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotForeignProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotHomeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_22a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_22b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_partials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_3_foreign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_3_home": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_stability_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_reaction_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_totalDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_comparativeStatics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_4_a_constMC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_24a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_24b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_constElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_perceivedMR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_perceivedMR_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_lastTerm_sign_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.freeEntryWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.freeEntry_small_tariff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.freeEntry_passThrough_lt_one_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandOwnElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_5_b_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_5_c_income_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_demand_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandForeignProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandHomeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_28a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_28b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_stability_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_stability_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_reaction_slope_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_footnote_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_foc_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_a_foreign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_a_home": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_hat_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_tariff_termsOfTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_constElasticity_noTermsOfTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_small_tariff_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_tariff_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_footnote_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucksPricingFOC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_33": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_33_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucks_price_income_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucks_constElasticity_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucksPriceFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucks_log_priceFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucksLogPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_34": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_35a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_35b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.trucks_income_free_delta_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumpingProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_37a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_37b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumpingElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_38_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_40": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_40_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_41_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_local_gt_import": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_D_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_42a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_42b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_weinstein": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_equal_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_unilateral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_footnote_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.reciprocalDumping_freeEntry_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumpingDuty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_lessThanFairValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_initial_investigation_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_continuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_43": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_overshifting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_passThrough_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumping_freeEntry_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antidumpingThreatObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_9_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_9_marginal_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_9_price_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_9_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_9_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraTariffsDumping/SocialWelfare.lean": "0913291813327197c0cafd2296a2511b3e7d5a58cc65bee83fb964d06507bd74",
+    "FeenstraTariffsDumping/SmallCountry.lean": "d801a6c8bab78a1fa6f00ad350effca41096e4ccb998bf36fd81c42efe6e3418",
+    "FeenstraTariffsDumping/LargeCountry.lean": "fa54affd5bd273a903de1c927fda8cc05a62e8711105ff9618f98d9d8f410235",
+    "FeenstraTariffsDumping/ForeignMonopoly.lean": "7d183031fae0930af6cc366c4b93ec876cd10b161ab23fb3698b6bab2f3aaa23",
+    "FeenstraTariffsDumping/CournotDuopoly.lean": "aeb34c4cd1f1217a5a551dd547f0857a4600ddcb2f437477115c82d09c507b8a",
+    "FeenstraTariffsDumping/BertrandElasticities.lean": "47536b9f83ad9d82ed13392f47bb3b69bf9745869148343a3824a544b97eae1d",
+    "FeenstraTariffsDumping/BertrandDuopoly.lean": "ff0f63d42ee0849a0d52f56d5d67acabc64a5495f365b5e68b30d21a657e2c59",
+    "FeenstraTariffsDumping/JapaneseTrucks.lean": "c53a22da60e5f7989641cf7a26734482ea041ed91d2bcc1f98e6c246fe2a0197",
+    "FeenstraTariffsDumping/ReciprocalDumping.lean": "4f219c8bd2aef17360552dec44c5593e874fbe473e2877638262b5ab6ed3ef3d",
+    "FeenstraTariffsDumping/Antidumping.lean": "b0780b15ae90831dfd55e49d07c69e95ae2dfcdc345e343116c234c8d785725b",
+    "FeenstraTariffsDumping.lean": "94ee262e0b1fd9106aabf0b1efcd3115a3178c7b8e17d70e5a020910267603cd",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "5d2cfdf4702c09dfa7c9febcb175ca63ccf39caf16e579b57ecb40a5358e1634",
+    "lake-manifest.json": "1aa287f7abeea0cc6ea0ceffd720dddbfe007b89482ee148183f2d6641eb416e",
+    "proof-manifest.json": "8a4ed32f18bdb41f86a75f63034abbb8026b465cefe643b8bc73040d294c4b08",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "35ddb40af4dfce8881d0a8b58a724165bdba897143a615eaab8259fd2c998b32",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 7: import tariffs and dumping (small and large country tariffs, the optimal tariff, tariffs under monopoly, Cournot and Bertrand competition, dumping, pass-through)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 7, pp. 209-253"
+}
