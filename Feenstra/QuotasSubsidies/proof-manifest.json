@@ -1,0 +1,35 @@
+{
+  "library": "FeenstraQuotasSubsidies",
+  "modules": [
+    "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean",
+    "FeenstraQuotasSubsidies/Nonequivalence.lean",
+    "FeenstraQuotasSubsidies/QualityChoice.lean",
+    "FeenstraQuotasSubsidies/CESMultiproduct.lean",
+    "FeenstraQuotasSubsidies/VER.lean",
+    "FeenstraQuotasSubsidies/QualityUpgrading.lean",
+    "FeenstraQuotasSubsidies/ProblemsQ1.lean",
+    "FeenstraQuotasSubsidies/ExportSubsidies.lean",
+    "FeenstraQuotasSubsidies/ItohKiyono.lean",
+    "FeenstraQuotasSubsidies/ThirdMarketCournot.lean",
+    "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean",
+    "FeenstraQuotasSubsidies/CommercialAircraft.lean",
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean": 21,
+    "FeenstraQuotasSubsidies/Nonequivalence.lean": 9,
+    "FeenstraQuotasSubsidies/QualityChoice.lean": 13,
+    "FeenstraQuotasSubsidies/CESMultiproduct.lean": 16,
+    "FeenstraQuotasSubsidies/VER.lean": 15,
+    "FeenstraQuotasSubsidies/QualityUpgrading.lean": 12,
+    "FeenstraQuotasSubsidies/ProblemsQ1.lean": 6,
+    "FeenstraQuotasSubsidies/ExportSubsidies.lean": 12,
+    "FeenstraQuotasSubsidies/ItohKiyono.lean": 10,
+    "FeenstraQuotasSubsidies/ThirdMarketCournot.lean": 17,
+    "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean": 8,
+    "FeenstraQuotasSubsidies/CommercialAircraft.lean": 7,
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean": 6
+  },
+  "scope": "Feenstra Chapter 8: import quotas and export subsidies (quota equivalence, quality upgrading under export restraints, Bertrand and VERs, Brander-Spencer and Eaton-Grossman export subsidies, targeted subsidies)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 8, pp. 254-299"
+}

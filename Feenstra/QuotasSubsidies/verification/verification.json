@@ -1,0 +1,2032 @@
+{
+  "checked_at_utc": "2026-12-24T00:32:41.230269+00:00",
+  "theorems": 152,
+  "module_theorems": {
+    "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean": 21,
+    "FeenstraQuotasSubsidies/Nonequivalence.lean": 9,
+    "FeenstraQuotasSubsidies/QualityChoice.lean": 13,
+    "FeenstraQuotasSubsidies/CESMultiproduct.lean": 16,
+    "FeenstraQuotasSubsidies/VER.lean": 15,
+    "FeenstraQuotasSubsidies/QualityUpgrading.lean": 12,
+    "FeenstraQuotasSubsidies/ProblemsQ1.lean": 6,
+    "FeenstraQuotasSubsidies/ExportSubsidies.lean": 12,
+    "FeenstraQuotasSubsidies/ItohKiyono.lean": 10,
+    "FeenstraQuotasSubsidies/ThirdMarketCournot.lean": 17,
+    "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean": 8,
+    "FeenstraQuotasSubsidies/CommercialAircraft.lean": 7,
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean": 6
+  },
+  "audited_declarations": 198,
+  "declarations": [
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaImportDemand",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaPrice_unique",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quota_binding_iff",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.tariffQuotaEquivalence",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.tariffQuotaEquivalence_converse",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaConsumerLoss",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaProducerGain",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaRent",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaAreaB",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaAreaD",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaDeadweight",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaDeadweight_eq_add",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaDeadweight_eq",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaAreaB_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaAreaD_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaDeadweight_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfareChange",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.tariffWelfareChange",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_homeLicences",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_rentSeeking",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_auction",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_VER",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_tariff_eq",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaWelfare_VER_minus_tariff",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaLinear_areas",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.largeCountryTariffEqm",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.largeCountry_tariffQuotaEquivalence",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.largeCountry_rents",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaForeignDeadweight",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quotaForeignDeadweight_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equivalentTariff_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equivalentTariff_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.bhagwati_mr_below",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.bhagwati_quota_price",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.bhagwati_example_output_falls",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.bhagwati_example_output_rises",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verForeignDemand",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verHomeDemand",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verForeignProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verHomeProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.harris_bertrand_eqm",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.harris_reaction_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verForeignReaction",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verForeignReaction_isBest",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.harris_leader_weak_gain",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.harris_ver_stackelberg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/Nonequivalence.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityUtility",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityCESUtility",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityAdjustedPrice",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityEffective",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quality_expenditure_eq",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_3",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_3_argmax",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityProfitP",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.qualityProfitQ",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_4",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_4_argmax",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quality_characteristics_min",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_5_min",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_5",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_6",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_7",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quality_costPriceRatio",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.quality_lerner",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_8",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityChoice.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.cesPriceSum",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.cesDemand",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.cesPriceSum_pos",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.cesDemand_eq_book",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.cesDemand_budget",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_rpow_tangent",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_3_a",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_weight_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_priceSum_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_deriv",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_3_b",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_9",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_3_c",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_3_c_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_markup_exists",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_markup_mono",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ces_markup_foc",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_10",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CESMultiproduct.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verExports",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_11",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_12_min",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_12",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_13",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_14",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_14_needs_gradient",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_4_prime",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_4_prime_min",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_15",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ver_priceRatio_falls",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ver_washingtonApples",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ver_adValorem_relative_unchanged",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.ver_envelope",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_16",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_16_smallest_for_highest",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/VER.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonicCost",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_17",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_18",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonicError",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_19",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_20",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_21",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_fn17_variance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_width_coefficient",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_horsepower_coefficient",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_table_8_3",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_table_8_2",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.table_8_2_footnote_b_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.hedonic_fn19_passThrough",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/QualityUpgrading.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verCournotForeignProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verCournotHomeProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verCournotIsNash",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_1_freeTrade",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.verCournot_nash_iff",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_1_a",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_1_b",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_2_profit_falls",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_2_profit_rises",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ1.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyAreaA",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyAreaB",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyAreaC",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyAreaD",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyAreaE",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidyWelfareChange",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_areas",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_small_welfare",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_areaB_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_areaD_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_small_loss",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_deadweight_triangle",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_large_price",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_large_welfare",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_large_loss",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_linear_areas",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_feenstra1986",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.exportSubsidy_feenstra1986_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ExportSubsidies.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_23",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_direct_effect",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_afterTax_relWage",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_afterTax_strictAnti",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_uniform_lowers_afterTax",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyonoMinSubsidy",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_noSubsidy_below",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_gap",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_targeted_price_gain",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_targeted_cost_secondOrder",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.itohKiyono_linear_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ItohKiyono.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarket_local_increase",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarket_local_decrease",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotWelfare",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_25_8_27",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournot_dx_ds",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarket_clm_apply",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarket_path_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournot_equilibrium_dx_ds",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_28",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournot_welfare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.branderSpencer_cournot",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournot_optimalSubsidy_iff_stackelberg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournot_tangency",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotLinP",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotLin_nash",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotLin_welfare",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotLin_optimal",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketCournotLin_stackelberg",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.branderSpencer_cournot_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketCournot.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketBertrandProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketBertrandWelfare",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_30",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_31",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_32",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketBertrand_stability_of_elasticities",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketBertrand_equilibrium_dp_ds",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.eatonGrossman_bertrand",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.branderSpencerEatonGrossman",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.thirdMarketBertrandLinX",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.eatonGrossman_bertrand_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.aircraftQualityAdjPrice",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.aircraftUtility",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_33",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_34",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_33_printed_sum_one",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_34_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_35",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.aircraft_rho_estimate_admissible",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.aircraftProfit",
+      "kind": "def",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.equation_8_37",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/CommercialAircraft.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_4_foc",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_4",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_4_instance",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_5_equilibrium",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_5_bestResponse",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    },
+    {
+      "name": "Feenstra.QuotasSubsidies.problem_8_5",
+      "kind": "theorem",
+      "module": "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.QuotasSubsidies.quotaImportDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaPrice_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quota_binding_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.tariffQuotaEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.tariffQuotaEquivalence_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaConsumerLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaProducerGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaRent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaAreaB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaAreaD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaDeadweight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaDeadweight_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaDeadweight_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaAreaB_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaAreaD_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaDeadweight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfareChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.tariffWelfareChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_homeLicences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_rentSeeking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_auction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_VER": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_tariff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaWelfare_VER_minus_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaLinear_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.largeCountryTariffEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.largeCountry_tariffQuotaEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.largeCountry_rents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaForeignDeadweight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quotaForeignDeadweight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equivalentTariff_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equivalentTariff_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.bhagwati_mr_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.bhagwati_quota_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.bhagwati_example_output_falls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.bhagwati_example_output_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verForeignDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verHomeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verForeignProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verHomeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.harris_bertrand_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.harris_reaction_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verForeignReaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verForeignReaction_isBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.harris_leader_weak_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.harris_ver_stackelberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityCESUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityAdjustedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityEffective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quality_expenditure_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_3_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityProfitP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.qualityProfitQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_4_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quality_characteristics_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_5_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quality_costPriceRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.quality_lerner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.cesPriceSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.cesDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.cesPriceSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.cesDemand_eq_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.cesDemand_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_rpow_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_weight_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_priceSum_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_3_c_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_markup_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_markup_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ces_markup_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verExports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_12_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_14_needs_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_4_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_4_prime_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ver_priceRatio_falls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ver_washingtonApples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ver_adValorem_relative_unchanged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.ver_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_16_smallest_for_highest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonicCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonicError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_fn17_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_width_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_horsepower_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_table_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_table_8_2": [
+      "propext"
+    ],
+    "Feenstra.QuotasSubsidies.table_8_2_footnote_b_printed_false": [
+      "propext"
+    ],
+    "Feenstra.QuotasSubsidies.hedonic_fn19_passThrough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verCournotForeignProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verCournotHomeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verCournotIsNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_1_freeTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.verCournot_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_2_profit_falls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_2_profit_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyAreaA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyAreaB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyAreaC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyAreaD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyAreaE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidyWelfareChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_small_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_areaB_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_areaD_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_small_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_deadweight_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_large_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_large_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_large_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_linear_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_feenstra1986": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.exportSubsidy_feenstra1986_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_direct_effect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_afterTax_relWage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_afterTax_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_uniform_lowers_afterTax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyonoMinSubsidy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_noSubsidy_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_targeted_price_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_targeted_cost_secondOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.itohKiyono_linear_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarket_local_increase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarket_local_decrease": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_25_8_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournot_dx_ds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarket_clm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarket_path_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournot_equilibrium_dx_ds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournot_welfare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.branderSpencer_cournot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournot_optimalSubsidy_iff_stackelberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournot_tangency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotLinP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotLin_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotLin_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotLin_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketCournotLin_stackelberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.branderSpencer_cournot_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketBertrandProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketBertrandWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketBertrand_stability_of_elasticities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketBertrand_equilibrium_dp_ds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.eatonGrossman_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.branderSpencerEatonGrossman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.thirdMarketBertrandLinX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.eatonGrossman_bertrand_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.aircraftQualityAdjPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.aircraftUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_33": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_34": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_33_printed_sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_34_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.aircraft_rho_estimate_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.aircraftProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.equation_8_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_4_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_5_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_5_bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.QuotasSubsidies.problem_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean": "2ffa18dfbc34a30b08a12800ecdb170b6de11117a57df3671a7977d735d556d3",
+    "FeenstraQuotasSubsidies/Nonequivalence.lean": "fa89920255df4d038827d484520719a32c054340bb76430d0d1efd2ea8dc2add",
+    "FeenstraQuotasSubsidies/QualityChoice.lean": "cdb7062050afcd3ee769356ffc5400ada61ef7e1f5184b0d47f1a5f23194d000",
+    "FeenstraQuotasSubsidies/CESMultiproduct.lean": "1049c8ab7d8e5c90bd3bf642b0bee536d970920e1a604647ae0e863c4d78f990",
+    "FeenstraQuotasSubsidies/VER.lean": "39e3ff31e32ffb18792c9ac93b7cfb248ff9a7359d14042e73d3bb790fb2824e",
+    "FeenstraQuotasSubsidies/QualityUpgrading.lean": "2558e52fba2ee9e2cf0dacc7cfa0c0da4a193ffe87ac448c1c4f295a0877c654",
+    "FeenstraQuotasSubsidies/ProblemsQ1.lean": "d108870096223b205f91738f35440e219839959521c7413d5f769af152f1846b",
+    "FeenstraQuotasSubsidies/ExportSubsidies.lean": "aa2e757f7a44d83b40d3a2367595653a3790e97c2b8b8fba29c001fa99782c62",
+    "FeenstraQuotasSubsidies/ItohKiyono.lean": "07a8a412c2affa4fed83e070a8360954d862f98e9f99115eeb5a6c3f6ac22d72",
+    "FeenstraQuotasSubsidies/ThirdMarketCournot.lean": "b071df3084c4b2ec5f412ab22266c73273815a2a44ab518ec4924f147c29a767",
+    "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean": "b0312c521d3a32b386b83d423fafa0d1f92df770610746626d01671c3f3f30c5",
+    "FeenstraQuotasSubsidies/CommercialAircraft.lean": "cf79ba550c9b64cff8a458e8c23b94d20b076f56296557cd2726f8efd2263536",
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean": "3db4e8a4982bd89d9ec917d9fe74b6e35da5a6ff2085ee91c9bb1a294340923f",
+    "FeenstraQuotasSubsidies.lean": "41a8be9190a10ed398ccd516be0a1bfb83b70fcc450024795275d6b981d12ee3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "f648243fd760070c54eded0e31b4b8d8f9c64f583a0c8bf49699309f7e42823f",
+    "lake-manifest.json": "992da8c73adf26de419e41cdddf1926abd4fe2c88bff37f36d4a1bfa26e7fc45",
+    "proof-manifest.json": "ff900d79724fc15c5fc41a6f35fe30e556df19145ca7f2eb5f6503962935996d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "80a14376696cfa0bfec10d036d2eaaf1b8dbe96ed56fc10d539a151ff3e3270f",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 8: import quotas and export subsidies (quota equivalence, quality upgrading under export restraints, Bertrand and VERs, Brander-Spencer and Eaton-Grossman export subsidies, targeted subsidies)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 8, pp. 254-299"
+}
