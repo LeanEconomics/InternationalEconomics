@@ -52,8 +52,8 @@ Departures from the book are in [corrections](corrections.md).
 | (8.15), p. 269 (Problem 8.4) | pᵢ = μ(gᵢ+λ) satisfies the FOCs of (8.11), CES | `equation_8_15`; with uniqueness `problem_8_4` |
 | pp. 269–270, price ratio | (g₁+λ)/(g₂+λ) < g₁/g₂ for any markups | `ver_priceRatio_falls` |
 | p. 270, Washington apples | homothetic two goods: d₁/d₂ rises; an ad valorem tariff leaves it unchanged | `ver_washingtonApples`, `ver_adValorem_relative_unchanged` |
-| p. 270, envelope | m′(λ) = 1/f(z₀) for m = min (g+λ)/f | `ver_envelope` |
-| (8.16), p. 270 | d ln qᵢ/dλ = d ln μ/dλ + μ/pᵢ; smallest for the highest pᵢ | `equation_8_16`, `equation_8_16_smallest_for_highest` |
+| p. 270, envelope | m′(λ) = 1/f(z₀) for m = min (g+λ)/f | `ver_envelope`; solved: `ver_envelope_solved`, `ver_envelope_exists`, `ver_envelope_of_quality`, `ver_quality_continuousAt`; `ver_envelope_needs_unique` |
+| (8.16), p. 270 | d ln qᵢ/dλ = d ln μ/dλ + μ/pᵢ; smallest for the highest pᵢ | `equation_8_16`, `equation_8_16_smallest_for_highest`; solved: `equation_8_16_solved`, `equation_8_16_exists` (also dμ/dλ < 0), `equation_8_16_exists_example` |
 | p. 271, ln g = β′z + ξ | definition | `hedonicCost` |
 | (8.17), p. 271 | ln p = α + β′z + ξ, α = ln μ | `equation_8_17` |
 | Table 8.2, p. 272 | difference column and footnote a check; footnote b misprint | `hedonic_table_8_2`, `table_8_2_footnote_b_printed_false` |
@@ -92,20 +92,20 @@ Departures from the book are in [corrections](corrections.md).
 | (8.25), p. 286 | FOC p + x pₓ − C′ = 0 | `equation_8_25_8_27` (s = 0) |
 | p. 286 | SOC πₓₓ < 0; reaction curves downward sloping; stability (RR cuts R*R* from above) | hypotheses `hsoc`, `hdown`, `hstab` (r′r*′ < 1) of `branderSpencer_cournot`; deriving them is fn 27 → Problem 7.3 (Ch 7, not mine) |
 | (8.26), p. 287 | π = [p + s]x − C(x) | `thirdMarketCournotProfit` |
-| (8.27), p. 287 | FOC p + s + x pₓ − C′ = 0 | `equation_8_25_8_27` |
-| p. 287 | dx/ds = −1/πₓₓ > 0 (reaction curve shifts right) | `thirdMarketCournot_dx_ds`; equilibrium version `thirdMarketCournot_equilibrium_dx_ds` (see Remark A) |
-| p. 287 | the subsidy raises x and lowers x* | `thirdMarketCournot_equilibrium_dx_ds` (x′ > 0) with x*′ = r*′x′ < 0 (`thirdMarket_path_hasDerivAt`) |
+| (8.27), p. 287 | FOC p + s + x pₓ − C′ = 0 | `equation_8_25_8_27`; solved: `ThirdMarketCournot.isNash_iff` (with the foreign condition) |
+| p. 287 | dx/ds = −1/πₓₓ > 0 (reaction curve shifts right) | `thirdMarketCournot_dx_ds`; equilibrium version `thirdMarketCournot_equilibrium_dx_ds` (see Remark A); solved: `thirdMarketCournot_dx_ds_solved`, `thirdMarketCournot_dx_ds_exists`, `thirdMarketCournot_equilibrium_dx_ds_solved` |
+| p. 287 | the subsidy raises x and lowers x* | `thirdMarketCournot_equilibrium_dx_ds` (x′ > 0) with x*′ = r*′x′ < 0 (`thirdMarket_path_hasDerivAt`); solved: `thirdMarket_path_hasDerivAt_solved`, `branderSpencer_cournot_solved` (x′ > 0 and x*′ < 0) |
 | (8.28), p. 288 | W = [p+s]x − C − sx = p x − C | `thirdMarketCournotWelfare`, `equation_8_28` |
-| p. 288 | the move C → D raises welfare | `thirdMarketCournot_welfare_hasDerivAt` (dW/ds = π_{x*} r*′ x′), `branderSpencer_cournot` |
-| p. 288, Fig 8.9 | optimal subsidy = iso-welfare tangent to R*R* (the Stackelberg point) | `thirdMarketCournot_optimalSubsidy_iff_stackelberg` (reuses Tirole `IsStackelbergSPE`), `thirdMarketCournot_tangency` |
+| p. 288 | the move C → D raises welfare | `thirdMarketCournot_welfare_hasDerivAt` (dW/ds = π_{x*} r*′ x′), `branderSpencer_cournot`; solved: `thirdMarketCournot_welfare_hasDerivAt_solved`, `branderSpencer_cournot_solved` |
+| p. 288, Fig 8.9 | optimal subsidy = iso-welfare tangent to R*R* (the Stackelberg point) | `thirdMarketCournot_optimalSubsidy_iff_stackelberg` (reuses Tirole `IsStackelbergSPE`), `thirdMarketCournot_tangency`; solved: `thirdMarketCournot_tangency_solved` |
 | linear Cournot instance | x = (A+2s)/3, x* = (A−s)/3; W = (A−s)(A+2s)/9; s = A/4 optimal, A²/8 > A²/9; Stackelberg x = A/2 | `thirdMarketCournotLinP`, `thirdMarketCournotLin_nash`, `thirdMarketCournotLin_welfare`, `thirdMarketCournotLin_optimal`, `thirdMarketCournotLin_stackelberg`, `branderSpencer_cournot_instance` |
 | (8.29), p. 289 | π = (p+s)x(p,p*) − C[x] | `thirdMarketBertrandProfit` |
-| (8.30), p. 289 | FOC x + (p+s)x_p − C′x_p = 0 | `equation_8_30` |
+| (8.30), p. 289 | FOC x + (p+s)x_p − C′x_p = 0 | `equation_8_30`; solved: `ThirdMarketBertrand.isNash_iff` (with the foreign condition) |
 | p. 289 | reaction curves upward sloping, with elasticities < 1 | `thirdMarketBertrand_stability_of_elasticities` (these elasticity conditions give r′r*′ < 1); deriving them is fn 29 → Problem 7.6 (Ch 7, not mine) |
-| (8.31), p. 290 | dp/ds = −x_p/π_pp < 0 | `equation_8_31`; equilibrium version `thirdMarketBertrand_equilibrium_dp_ds` |
+| (8.31), p. 290 | dp/ds = −x_p/π_pp < 0 | `equation_8_31`; equilibrium version `thirdMarketBertrand_equilibrium_dp_ds`; solved: `equation_8_31_solved`, `equation_8_31_exists`, `thirdMarketBertrand_equilibrium_dp_ds_solved` |
 | (8.32), p. 290 | W = (p+s)x − C − sx = px − C | `thirdMarketBertrandWelfare`, `equation_8_32` |
-| p. 291 | a subsidy lowers W; an export tax raises it | `eatonGrossman_bertrand` |
-| Theorem (Brander–Spencer 1985; Eaton–Grossman 1986), p. 291 | (a) Cournot: subsidy raises W; (b) Bertrand: tax raises W | `branderSpencer_cournot` (a), `eatonGrossman_bertrand` (b), `branderSpencerEatonGrossman` (both), with the slope conditions (Correction 9); instances `branderSpencer_cournot_instance`, `eatonGrossman_bertrand_instance` |
+| p. 291 | a subsidy lowers W; an export tax raises it | `eatonGrossman_bertrand`; solved: `eatonGrossman_bertrand_solved` |
+| Theorem (Brander–Spencer 1985; Eaton–Grossman 1986), p. 291 | (a) Cournot: subsidy raises W; (b) Bertrand: tax raises W | `branderSpencer_cournot` (a), `eatonGrossman_bertrand` (b), `branderSpencerEatonGrossman` (both), with the slope conditions (Correction 9); instances `branderSpencer_cournot_instance`, `eatonGrossman_bertrand_instance`; solved: `branderSpencer_cournot_solved`, `branderSpencer_cournot_exists`, `eatonGrossman_bertrand_solved`, `eatonGrossman_bertrand_exists`, `branderSpencerEatonGrossman_solved`, `branderSpencerEatonGrossman_exists`; instances `branderSpencer_cournot_solved_example`, `branderSpencer_cournot_exists_example`, `eatonGrossman_bertrand_solved_example`, `eatonGrossman_bertrand_exists_example`, `branderSpencerEatonGrossman_exists_example` |
 | pp. 291–293, other considerations | free entry, Carmichael, Brainard–Martimort, subsidy war, Janeba, Dixit–Kyle, Maggi, Bagwell | not formalised: narrative literature survey (the subsidy war is Problem 8.5 below) |
 | p. 293–294, aircraft history | 1992 agreement, A-380 financing | not formalised: empirical/historical |
 | p. 294 | q_j = αp_j − β′z_j − ξ_j | `aircraftQualityAdjPrice`, `aircraftUtility` (defs) |
@@ -131,4 +131,6 @@ Departures from the book are in [corrections](corrections.md).
 | Problem 8.3(c) | (8.9) corrected; the printed version is false | `problem_8_3_c`, `problem_8_3_c_printed_false` |
 | Problem 8.4, p. 298 | VER-constrained prices are pᵢ = µ(gᵢ + λ) (8.15) | `problem_8_4_foc` (FOCs of (8.11)), `problem_8_4` (common markup µ = E/(E−1) solves the FOCs; it is the unique solution if ∂d/∂q is nonsingular), `problem_8_4_instance` |
 | Problem 8.5, p. 298 | Nash equilibrium of a Cournot subsidy war | partial ("illustrate"), done for linear demand: `problem_8_5_equilibrium`, `problem_8_5_bestResponse`, `problem_8_5` (s = s* = A/5; welfare 2A²/25 < A²/9; output 2A/3 → 4A/5) |
+| pp. 286–290, equilibrium paths | the two firms' first-order conditions determine a differentiable equilibrium path and foreign reaction curve; the book differentiates them without comment | `thirdMarket_reaction_hasDerivAt`, `thirdMarket_equilibriumPath_hasDerivAt`, `thirdMarket_equilibriumPath_exists`, `thirdMarket_smoothPath_hasDerivAt`, `thirdMarket_smoothPath_exists`, `thirdMarket_stability_iff`, `thirdMarket_max_iff`; data and conditions `ThirdMarketCournot`, `ThirdMarketCournot.Regular`, `ThirdMarketCournot.IsNash`, `ThirdMarketBertrand`, `ThirdMarketBertrand.Regular`, `ThirdMarketBertrand.IsNash`, with instances `thirdMarketCournotLinModel_regular`, `thirdMarketCournotCubicModel_regular`, `thirdMarketBertrandLinModel_regular`, `thirdMarketBertrandCubicModel_regular` |
+| (8.8)–(8.9), (8.15), pp. 266–269, markup under the VER | with CES demands and the rivals' prices fixed, the markup solves one strictly monotone equation, so µ(λ) exists, is differentiable and falls with λ | `IsVERMarkup`, `IsVERMarkup.foc`, `verPrices_share`, `verMarkup_iff`, `verMarkup_hasDerivAt`, `verMarkup_exists` |
 

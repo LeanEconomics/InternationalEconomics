@@ -52,6 +52,11 @@ Every book item is located in the [source map](source-map.md).
    term π_{x*}·r*′ keeps its sign (substitutes with strategic substitutes, or complements with
    strategic complements), so a counterexample needs nonlinear demand with substitutes that are
    strategic complements. This is recorded as a missing hypothesis, not a false statement.
+   The original theorems take differentiable equilibrium paths and a differentiable foreign reaction
+   curve as given. The versions `branderSpencer_cournot_solved`, `eatonGrossman_bertrand_solved` and
+   `branderSpencerEatonGrossman_solved` assume only demands, costs, the conditions above and that
+   each firm maximises profit; the `_exists` versions start from one free-trade Nash equilibrium.
+   In part (b) the condition p > C′ is derived from (8.30).
 
 ## Modelling choices
 
@@ -69,7 +74,11 @@ Every book item is located in the [source map](source-map.md).
 * (8.13): only the linear algebra (the implicit-function step that yields H·dz/dλ = ∇g/(g+λ)² is not
   formalised). (8.14) uses Mathlib `Matrix.PosDef`.
 * (8.16): the envelope theorem is proved for min_z (g+λ)/f in the "touching from above" form (m(λ) ≤
-  (g(z₀)+λ)/f(z₀) for all λ, with equality at λ₀).
+  (g(z₀)+λ)/f(z₀) for all λ, with equality at λ₀). There, and in `equation_8_16`,
+  m and μ are assumed differentiable. `ver_envelope_solved` and `equation_8_16_solved` prove this
+  from continuous f and g on a compact set of characteristics, one quality among the minimisers at
+  λ₀ (needed: `ver_envelope_needs_unique`), and the markup equation (8.8)–(8.9) with CES demands,
+  holding the rivals' prices and total expenditure fixed.
 
 ## Not formalised and limitations
 
@@ -85,6 +94,10 @@ Every book item is located in the [source map](source-map.md).
   derived; the precise policy is in Itoh–Kiyono (1987), not in the book.
 * The second-order conditions and reaction-curve slope properties enter as hypotheses. Deriving them
   is Problems 7.3 and 7.6 (Ch 7).
+* In the `_solved` and `_exists` third-market theorems the second-order conditions and stability are
+  assumed on an open range of quantities or prices, not only at the equilibrium, and Nash equilibrium
+  means that each firm maximises profit on its range. The `_solved` versions also assume that the
+  foreign firm has a best response to each home choice in the range; the `_exists` versions do not.
 * (8.37) with the nested-logit derivatives substituted (the step the text mentions but does not
   carry out) is not formalised.
 * Problem 8.5 is done for linear demand only (the problem asks for an illustration).

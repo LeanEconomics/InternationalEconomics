@@ -7,7 +7,7 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 8, "Import Quotas and Export Subsidies" (pp. 254–299), with Problems 8.1–8.5. The
 empirical studies are listed in the source map but not formalised. The library contains
-**152 theorems**.
+**221 theorems**.
 
 Headline results, in the namespace `Feenstra.QuotasSubsidies`:
 * **Tariffs and quotas**: equivalence under perfect competition with the welfare cost of each rent
@@ -19,7 +19,9 @@ Headline results, in the namespace `Feenstra.QuotasSubsidies`:
 * **Export subsidies**: the welfare cost under perfect competition, Itoh–Kiyono targeted subsidies
   in the Dornbusch–Fischer–Samuelson continuum, and strategic trade policy in a third market: the
   Brander–Spencer case for a subsidy under Cournot and the Eaton–Grossman case for an export tax
-  under Bertrand, with the slope and stability conditions the book omits.
+  under Bertrand, with the slope and stability conditions the book omits. The theorems with the
+  suffix `_solved` prove that the equilibrium path is differentiable, from demands, costs and profit
+  maximisation; those with the suffix `_exists` start from a single free-trade Nash equilibrium.
 * **Commercial aircraft**: logit and nested-logit market shares (from this repository's
   `DiscreteChoice` project), with the outside good the printed formula leaves out.
 

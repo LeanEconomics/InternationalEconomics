@@ -16,3 +16,7 @@ import FeenstraQuotasSubsidies.ThirdMarketCournot
 import FeenstraQuotasSubsidies.ThirdMarketBertrand
 import FeenstraQuotasSubsidies.CommercialAircraft
 import FeenstraQuotasSubsidies.ProblemsQ2
+import FeenstraQuotasSubsidies.ThirdMarketPaths
+import FeenstraQuotasSubsidies.ThirdMarketCournotPaths
+import FeenstraQuotasSubsidies.ThirdMarketBertrandPaths
+import FeenstraQuotasSubsidies.VERPaths

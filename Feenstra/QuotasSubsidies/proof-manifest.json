@@ -13,7 +13,11 @@
     "FeenstraQuotasSubsidies/ThirdMarketCournot.lean",
     "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean",
     "FeenstraQuotasSubsidies/CommercialAircraft.lean",
-    "FeenstraQuotasSubsidies/ProblemsQ2.lean"
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean",
+    "FeenstraQuotasSubsidies/ThirdMarketPaths.lean",
+    "FeenstraQuotasSubsidies/ThirdMarketCournotPaths.lean",
+    "FeenstraQuotasSubsidies/ThirdMarketBertrandPaths.lean",
+    "FeenstraQuotasSubsidies/VERPaths.lean"
   ],
   "theorem_counts": {
     "FeenstraQuotasSubsidies/TariffQuotaEquivalence.lean": 21,
@@ -28,7 +32,11 @@
     "FeenstraQuotasSubsidies/ThirdMarketCournot.lean": 17,
     "FeenstraQuotasSubsidies/ThirdMarketBertrand.lean": 8,
     "FeenstraQuotasSubsidies/CommercialAircraft.lean": 7,
-    "FeenstraQuotasSubsidies/ProblemsQ2.lean": 6
+    "FeenstraQuotasSubsidies/ProblemsQ2.lean": 6,
+    "FeenstraQuotasSubsidies/ThirdMarketPaths.lean": 13,
+    "FeenstraQuotasSubsidies/ThirdMarketCournotPaths.lean": 20,
+    "FeenstraQuotasSubsidies/ThirdMarketBertrandPaths.lean": 21,
+    "FeenstraQuotasSubsidies/VERPaths.lean": 15
   },
   "scope": "Feenstra Chapter 8: import quotas and export subsidies (quota equivalence, quality upgrading under export restraints, Bertrand and VERs, Brander-Spencer and Eaton-Grossman export subsidies, targeted subsidies)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 8, pp. 254-299"

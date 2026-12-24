@@ -12,6 +12,9 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import FeenstraDiscreteChoice.NestedLogit
+import FeenstraTariffsDumping.MonotonePaths
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Topology.Compactness.Compact
 set_option autoImplicit false
 
 /-
@@ -3114,6 +3117,2238 @@ theorem problem_8_5 {A : ℝ} (hA : 0 < A) :
 
 end Feenstra.QuotasSubsidies
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Third-market duopoly: equilibrium paths from the two first-order conditions
+(Feenstra, Ch. 8, pp. 286–291)
+
+The common engine of the Cournot and Bertrand cases. The home choice `a` and the foreign choice `b`
+solve `Φ(a, b) + s X(a, b) = 0` (home first-order condition with subsidy `s`; `X = 1` under Cournot,
+`X = x_p` under Bertrand) and `G(a, b) = 0` (foreign first-order condition). On open intervals
+`D`, `E` of choices, `∂G/∂b < 0` is the foreign second-order condition, and the stability condition
+is that the determinant `Δ` of own and cross derivatives is positive.
+
+* `thirdMarket_stability_iff`: under both second-order conditions `Δ > 0` is the book's
+  `r' r*' < 1`.
+* `thirdMarket_reaction_hasDerivAt`: the foreign reaction curve is differentiable.
+* `thirdMarket_equilibriumPath_hasDerivAt`: every path of equilibria in `D × E` is differentiable;
+  neither its continuity nor that of the reaction curve is assumed.
+* `thirdMarket_equilibriumPath_exists`: a path of equilibria exists near one given equilibrium.
+* `thirdMarket_max_iff`: with the second-order condition on an open interval, the first-order
+  condition characterises the maximisers on it.
+* `ThirdMarketSmoothOn`: a function of two variables with given partial derivatives on `D × E`;
+  `thirdMarket_smoothPath_hasDerivAt`, `thirdMarket_smoothPath_exists` restate the two path theorems
+  in this form.
+-/
+
+namespace Feenstra.QuotasSubsidies
+
+open Filter Topology Set
+open Feenstra.TariffsDumping Feenstra.TwoSectorModels
+
+/-- With both second-order conditions (`a, d < 0`), the slope form `r' r*' < 1` of stability,
+`r' = -b/a`, `r*' = -c/d`, says that the determinant `ad - bc` is positive. -/
+theorem thirdMarket_stability_iff {a b c d : ℝ} (ha : a < 0) (hd : d < 0) :
+    -b / a * (-c / d) < 1 ↔ 0 < a * d - b * c := by
+  rw [div_mul_div_comm, div_lt_one (mul_pos_of_neg_of_neg ha hd)]
+  constructor <;> intro h <;> linarith
+
+/-- The foreign reaction curve `b = r*(a)`, Feenstra pp. 286 and 289: if the foreign second-order
+condition holds on `D × E` and `r*(a) ∈ E` solves the foreign first-order condition for `a ∈ D`,
+then `r*' = -G_a/G_b`. Continuity of `r*` is not assumed. -/
+theorem thirdMarket_reaction_hasDerivAt {G : ℝ × ℝ → ℝ} {G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ}
+    {D E : Set ℝ} {r : ℝ → ℝ} (hDo : IsOpen D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsoc : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hr : ∀ a ∈ D, r a ∈ E ∧ G (a, r a) = 0) {a : ℝ} (ha : a ∈ D) :
+    HasDerivAt r (-G' (a, r a) (1, 0) / G' (a, r a) (0, 1)) a := by
+  have h1 : ∀ a ∈ D, ∀ b ∈ E, HasDerivAt (fun t => G (t, b)) (G' (a, b) (1, 0)) a :=
+    fun a ha b hb => (hG a ha b hb).comp_hasDerivAt (f := fun t => (t, b)) a
+      ((hasDerivAt_id a).prodMk (hasDerivAt_const a b))
+  have h2 : ∀ a ∈ D, ∀ b ∈ E, HasDerivAt (fun t => G (a, t)) (G' (a, b) (0, 1)) b :=
+    fun a ha b hb => (hG a ha b hb).comp_hasDerivAt (f := fun t => (a, t)) b
+      ((hasDerivAt_const b a).prodMk (hasDerivAt_id b))
+  have hev : ∀ᶠ t in 𝓝 a, t ∈ D := hDo.mem_nhds ha
+  have h := scalarPath_hasDerivAt_of_strictAntiOn (F := G) (D := E) (p := r) (t₀ := a)
+    (hEo.mem_nhds (hr a ha).1)
+    (hev.mono fun t ht => strictAntiOn_of_hasDerivAt_neg hEc (h2 t ht) (hsoc t ht))
+    (fun b hb => (h1 a ha b hb).continuousAt) (hev.mono fun t ht => (hr t ht).1)
+    (hev.mono fun t ht => (hr t ht).2) (hG a ha _ (hr a ha).1).differentiableAt
+    (h1 a ha _ (hr a ha).1) (h2 a ha _ (hr a ha).1) (hsoc a ha _ (hr a ha).1).ne
+  rwa [← neg_div] at h
+
+/-- The home first-order condition along the foreign reaction curve,
+`a ↦ Φ(a, r*(a)) + s X(a, r*(a))`, has derivative `Δ/G_b`. -/
+theorem thirdMarket_alongReaction_hasDerivAt {Φ X : ℝ × ℝ → ℝ} {Φ' X' : ℝ × ℝ →L[ℝ] ℝ}
+    {r : ℝ → ℝ} {a c d s : ℝ} (hΦ : HasFDerivAt Φ Φ' (a, r a)) (hX : HasFDerivAt X X' (a, r a))
+    (hd : d ≠ 0) (hr : HasDerivAt r (-c / d) a) :
+    HasDerivAt (fun t => Φ (t, r t) + s * X (t, r t))
+      (((Φ' (1, 0) + s * X' (1, 0)) * d - (Φ' (0, 1) + s * X' (0, 1)) * c) / d) a := by
+  have hc : HasDerivAt (fun t => (t, r t)) (1, -c / d) a := (hasDerivAt_id a).prodMk hr
+  have h := (hΦ.comp_hasDerivAt a hc).add ((hX.comp_hasDerivAt a hc).const_mul s)
+  refine h.congr_deriv ?_
+  rw [thirdMarket_clm_apply, thirdMarket_clm_apply X']
+  field_simp
+  ring
+
+/-- Equilibrium paths are differentiable. Let the foreign second-order condition `G_b < 0` hold on
+`D × E`, stability `Δ(s) > 0` hold on `D × E` for `s` near `s₀`, and let the foreign firm have a
+solution of its first-order condition in `E` for each `a ∈ D` (its reaction curve is defined on
+`D`). If `(a(s), b(s)) ∈ D × E` solves both first-order conditions near `s₀`, then
+`a' = -G_b X/Δ` and `b' = r*' a'` with `r*' = -G_a/G_b`. Continuity of the path is not assumed. -/
+theorem thirdMarket_equilibriumPath_hasDerivAt {Φ X G : ℝ × ℝ → ℝ}
+    {Φ' X' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {x xs : ℝ → ℝ} {s₀ : ℝ}
+    (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΦ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Φ (Φ' (a, b)) (a, b))
+    (hX : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt X (X' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ᶠ s in 𝓝 s₀, ∀ a ∈ D, ∀ b ∈ E,
+      0 < (Φ' (a, b) (1, 0) + s * X' (a, b) (1, 0)) * G' (a, b) (0, 1) -
+        (Φ' (a, b) (0, 1) + s * X' (a, b) (0, 1)) * G' (a, b) (1, 0))
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G (a, b) = 0)
+    (hfoc : ∀ᶠ s in 𝓝 s₀, (x s ∈ D ∧ xs s ∈ E) ∧
+      Φ (x s, xs s) + s * X (x s, xs s) = 0 ∧ G (x s, xs s) = 0) :
+    HasDerivAt x (-(G' (x s₀, xs s₀) (0, 1) * X (x s₀, xs s₀)) /
+        ((Φ' (x s₀, xs s₀) (1, 0) + s₀ * X' (x s₀, xs s₀) (1, 0)) * G' (x s₀, xs s₀) (0, 1) -
+          (Φ' (x s₀, xs s₀) (0, 1) + s₀ * X' (x s₀, xs s₀) (0, 1)) *
+            G' (x s₀, xs s₀) (1, 0))) s₀ ∧
+      HasDerivAt xs (-G' (x s₀, xs s₀) (1, 0) / G' (x s₀, xs s₀) (0, 1) *
+        (-(G' (x s₀, xs s₀) (0, 1) * X (x s₀, xs s₀)) /
+        ((Φ' (x s₀, xs s₀) (1, 0) + s₀ * X' (x s₀, xs s₀) (1, 0)) * G' (x s₀, xs s₀) (0, 1) -
+          (Φ' (x s₀, xs s₀) (0, 1) + s₀ * X' (x s₀, xs s₀) (0, 1)) *
+            G' (x s₀, xs s₀) (1, 0)))) s₀ := by
+  choose! r hrE hr0 using hbr
+  have hr : ∀ a ∈ D, r a ∈ E ∧ G (a, r a) = 0 := fun a ha => ⟨hrE a ha, hr0 a ha⟩
+  have hrd := fun a (ha : a ∈ D) => thirdMarket_reaction_hasDerivAt hDo hEo hEc hG hsocs hr ha
+  have hanti : ∀ a ∈ D, StrictAntiOn (fun t => G (a, t)) E := fun a ha =>
+    strictAntiOn_of_hasDerivAt_neg hEc (fun b hb => (hG a ha b hb).comp_hasDerivAt
+      (f := fun t => (a, t)) b ((hasDerivAt_const b a).prodMk (hasDerivAt_id b))) (hsocs a ha)
+  have hxs : ∀ᶠ s in 𝓝 s₀, xs s = r (x s) := hfoc.mono fun s hs =>
+    (hanti _ hs.1.1).injOn hs.1.2 (hrE _ hs.1.1) (hs.2.2.trans (hr0 _ hs.1.1).symm)
+  have hH := fun s a (ha : a ∈ D) => thirdMarket_alongReaction_hasDerivAt (s := s)
+    (hΦ a ha _ (hrE a ha)) (hX a ha _ (hrE a ha)) (hsocs a ha _ (hrE a ha)).ne (hrd a ha)
+  have h0 := hfoc.self_of_nhds.1
+  have hst0 := hstab.self_of_nhds _ h0.1 _ h0.2
+  have hxs0 := hxs.self_of_nhds
+  have hs0 := hsocs _ h0.1 _ h0.2
+  rw [hxs0] at hst0 hs0
+  have hdF : DifferentiableAt ℝ (fun v : ℝ × ℝ => Φ (v.2, r v.2) + v.1 * X (v.2, r v.2))
+      (s₀, x s₀) := by
+    have hc : HasDerivAt (fun t => (t, r t)) (1, _) (x s₀) :=
+      (hasDerivAt_id (x s₀)).prodMk (hrd _ h0.1)
+    have e1 : DifferentiableAt ℝ (fun t => Φ (t, r t)) (x s₀) :=
+      ((hΦ _ h0.1 _ (hrE _ h0.1)).comp_hasDerivAt (x s₀) hc).differentiableAt
+    have e2 : DifferentiableAt ℝ (fun t => X (t, r t)) (x s₀) :=
+      ((hX _ h0.1 _ (hrE _ h0.1)).comp_hasDerivAt (x s₀) hc).differentiableAt
+    have hsnd : DifferentiableAt ℝ (Prod.snd : ℝ × ℝ → ℝ) (s₀, x s₀) := differentiableAt_snd
+    exact (DifferentiableAt.comp (s₀, x s₀) (g := fun t => Φ (t, r t)) e1 hsnd).add
+      (differentiableAt_fst.mul
+        (DifferentiableAt.comp (s₀, x s₀) (g := fun t => X (t, r t)) e2 hsnd))
+  have hx := scalarPath_hasDerivAt_of_strictAntiOn
+    (F := fun v : ℝ × ℝ => Φ (v.2, r v.2) + v.1 * X (v.2, r v.2)) (D := D) (p := x) (t₀ := s₀)
+    (a := X (x s₀, r (x s₀))) (hDo.mem_nhds h0.1)
+    (hstab.mono fun s hs => strictAntiOn_of_hasDerivAt_neg hDc (hH s) fun a ha =>
+      div_neg_of_pos_of_neg (hs a ha _ (hrE a ha)) (hsocs a ha _ (hrE a ha)))
+    (fun a _ => continuousAt_const.add (continuousAt_id.mul continuousAt_const))
+    (hfoc.mono fun s hs => hs.1.1)
+    (by
+      filter_upwards [hfoc, hxs] with s hs h
+      rw [← h]
+      exact hs.2.1) hdF
+    ((((hasDerivAt_id s₀).mul_const (X (x s₀, r (x s₀)))).const_add
+      (Φ (x s₀, r (x s₀)))).congr_deriv (one_mul _)) (hH s₀ _ h0.1) (div_ne_zero hst0.ne' hs0.ne)
+  have hx' : HasDerivAt x (-(G' (x s₀, xs s₀) (0, 1) * X (x s₀, xs s₀)) /
+        ((Φ' (x s₀, xs s₀) (1, 0) + s₀ * X' (x s₀, xs s₀) (1, 0)) * G' (x s₀, xs s₀) (0, 1) -
+          (Φ' (x s₀, xs s₀) (0, 1) + s₀ * X' (x s₀, xs s₀) (0, 1)) *
+            G' (x s₀, xs s₀) (1, 0))) s₀ := by
+    rw [hxs0]
+    refine hx.congr_deriv ?_
+    rw [div_div_eq_mul_div, ← neg_div, mul_comm]
+  refine ⟨hx', ?_⟩
+  have := ((hrd _ h0.1).comp s₀ hx').congr_of_eventuallyEq (f₁ := xs) hxs
+  rwa [← hxs0] at this
+
+/-- Existence of the equilibrium path near one equilibrium `(a₀, b₀) ∈ D × E` at `s₀`, from the
+intermediate value theorem (no continuous differentiability). The foreign reaction curve near `a₀`
+is constructed, not assumed. For some `δ > 0` the path is the only one with `|a - a₀| < δ` and
+`b ∈ E`, and on that range the foreign firm has a best response to every `a`. -/
+theorem thirdMarket_equilibriumPath_exists {Φ X G : ℝ × ℝ → ℝ}
+    {Φ' X' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {s₀ a₀ b₀ : ℝ}
+    (hDo : IsOpen D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΦ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Φ (Φ' (a, b)) (a, b))
+    (hX : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt X (X' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ᶠ s in 𝓝 s₀, ∀ a ∈ D, ∀ b ∈ E,
+      0 < (Φ' (a, b) (1, 0) + s * X' (a, b) (1, 0)) * G' (a, b) (0, 1) -
+        (Φ' (a, b) (0, 1) + s * X' (a, b) (0, 1)) * G' (a, b) (1, 0))
+    (ha₀ : a₀ ∈ D) (hb₀ : b₀ ∈ E) (h1 : Φ (a₀, b₀) + s₀ * X (a₀, b₀) = 0) (h2 : G (a₀, b₀) = 0) :
+    ∃ δ > 0, Ioo (a₀ - δ) (a₀ + δ) ⊆ D ∧
+      (∀ a ∈ Ioo (a₀ - δ) (a₀ + δ), ∃ b ∈ E, G (a, b) = 0) ∧
+      ∃ x xs : ℝ → ℝ, x s₀ = a₀ ∧ xs s₀ = b₀ ∧
+        (∀ᶠ s in 𝓝 s₀, (x s ∈ Ioo (a₀ - δ) (a₀ + δ) ∧ xs s ∈ E) ∧
+          Φ (x s, xs s) + s * X (x s, xs s) = 0 ∧ G (x s, xs s) = 0) ∧
+        ∀ᶠ s in 𝓝 s₀, ∀ a ∈ Ioo (a₀ - δ) (a₀ + δ), ∀ b ∈ E, Φ (a, b) + s * X (a, b) = 0 →
+          G (a, b) = 0 → a = x s ∧ b = xs s := by
+  have hev : ∀ᶠ a in 𝓝 a₀, a ∈ D := hDo.mem_nhds ha₀
+  have hd2 : ∀ a ∈ D, ∀ b ∈ E, HasDerivAt (fun t => G (a, t)) (G' (a, b) (0, 1)) b :=
+    fun a ha b hb => (hG a ha b hb).comp_hasDerivAt (f := fun t => (a, t)) b
+      ((hasDerivAt_const b a).prodMk (hasDerivAt_id b))
+  have hanti : ∀ a ∈ D, StrictAntiOn (fun t => G (a, t)) E := fun a ha =>
+    strictAntiOn_of_hasDerivAt_neg hEc (hd2 a ha) (hsocs a ha)
+  obtain ⟨r, hr0, hrev, -, -⟩ := antitonePath_exists (F := fun a b => G (a, b))
+    (D := fun _ => E) (t₀ := a₀) (p₀ := b₀) (hev.mono hanti)
+    (continuousAt_snd.eventually (hEo.mem_nhds hb₀))
+    (hev.mono fun a ha b hb => (hd2 a ha b hb).continuousAt.continuousWithinAt)
+    ((show ∀ᶠ b in 𝓝 b₀, b ∈ E from hEo.mem_nhds hb₀).mono fun b hb =>
+      ((hG a₀ ha₀ b hb).comp_hasDerivAt (f := fun t => (t, b)) a₀
+        ((hasDerivAt_id a₀).prodMk (hasDerivAt_const a₀ b))).continuousAt) h2
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 (hev.and hrev)
+  rw [Real.ball_eq_Ioo] at hball
+  set D' := Ioo (a₀ - δ) (a₀ + δ) with hD'
+  have hD'o : IsOpen D' := isOpen_Ioo
+  have hsub : D' ⊆ D := fun a ha => (hball a ha).1
+  have hr : ∀ a ∈ D', r a ∈ E ∧ G (a, r a) = 0 := fun a ha => (hball a ha).2
+  have hrd := fun a (ha : a ∈ D') => thirdMarket_reaction_hasDerivAt hD'o hEo hEc
+    (fun a ha => hG a (hsub ha)) (fun a ha => hsocs a (hsub ha)) hr ha
+  have hH := fun s a (ha : a ∈ D') => thirdMarket_alongReaction_hasDerivAt (s := s)
+    (hΦ a (hsub ha) _ (hr a ha).1) (hX a (hsub ha) _ (hr a ha).1)
+    (hsocs a (hsub ha) _ (hr a ha).1).ne (hrd a ha)
+  have hmem : a₀ ∈ D' := ⟨by linarith, by linarith⟩
+  obtain ⟨x, hx0, hxev, -, hxu⟩ := antitonePath_exists
+    (F := fun s a => Φ (a, r a) + s * X (a, r a)) (D := fun _ => D') (t₀ := s₀) (p₀ := a₀)
+    (hstab.mono fun s hs => strictAntiOn_of_hasDerivAt_neg (convex_Ioo _ _) (hH s) fun a ha =>
+      div_neg_of_pos_of_neg (hs a (hsub ha) _ (hr a ha).1) (hsocs a (hsub ha) _ (hr a ha).1))
+    (continuousAt_snd.eventually (hD'o.mem_nhds hmem))
+    (Eventually.of_forall fun s a ha => (hH s a ha).continuousAt.continuousWithinAt)
+    (Eventually.of_forall fun a => continuousAt_const.add
+      (continuousAt_id.mul continuousAt_const)) (by rw [hr0]; exact h1)
+  refine ⟨δ, hδ, hsub, fun a ha => ⟨r a, hr a ha⟩, x, fun s => r (x s), hx0, by simp [hx0, hr0],
+    ?_, ?_⟩
+  · exact hxev.mono fun s hs => ⟨⟨hs.1, (hr _ hs.1).1⟩, hs.2, (hr _ hs.1).2⟩
+  · refine hxu.mono fun s hs a ha b hb e1 e2 => ?_
+    have hb' : b = r a := (hanti a (hsub ha)).injOn hb (hr a ha).1 (e2.trans (hr a ha).2.symm)
+    subst hb'
+    have := hs a ha e1
+    exact ⟨this, by rw [this]⟩
+
+/-- With the second-order condition on an open interval `I`, the first-order condition characterises
+the maximisers of `f` on `I`. -/
+theorem thirdMarket_max_iff {f f' f'' : ℝ → ℝ} {I : Set ℝ} (hIo : IsOpen I) (hIc : Convex ℝ I)
+    (hf : ∀ a ∈ I, HasDerivAt f (f' a) a) (hf' : ∀ a ∈ I, HasDerivAt f' (f'' a) a)
+    (hsoc : ∀ a ∈ I, f'' a < 0) {a : ℝ} (ha : a ∈ I) :
+    (∀ b ∈ I, f b ≤ f a) ↔ f' a = 0 := by
+  constructor
+  · intro h
+    exact IsLocalMax.hasDerivAt_eq_zero
+      ((show ∀ᶠ b in 𝓝 a, b ∈ I from hIo.mem_nhds ha).mono h) (hf a ha)
+  · intro h0 b hb
+    have hanti := strictAntiOn_of_hasDerivAt_neg hIc hf' hsoc
+    rcases lt_trichotomy a b with hab | rfl | hab
+    · obtain ⟨c, hc, he⟩ := exists_hasDerivAt_eq_slope f f' hab
+        (fun t ht => (hf t (hIc.ordConnected.out ha hb ht)).continuousAt.continuousWithinAt)
+        fun t ht => hf t (hIc.ordConnected.out ha hb (Ioo_subset_Icc_self ht))
+      have := hanti ha (hIc.ordConnected.out ha hb (Ioo_subset_Icc_self hc)) hc.1
+      rw [he, h0, div_lt_iff₀ (by linarith)] at this
+      linarith
+    · exact le_rfl
+    · obtain ⟨c, hc, he⟩ := exists_hasDerivAt_eq_slope f f' hab
+        (fun t ht => (hf t (hIc.ordConnected.out hb ha ht)).continuousAt.continuousWithinAt)
+        fun t ht => hf t (hIc.ordConnected.out hb ha (Ioo_subset_Icc_self ht))
+      have := hanti (hIc.ordConnected.out hb ha (Ioo_subset_Icc_self hc)) ha hc.2
+      rw [he, h0, lt_div_iff₀ (by linarith)] at this
+      linarith
+
+/-- `f(a, b)` is differentiable on `D × E` with partial derivatives `f₁`, `f₂`. -/
+def ThirdMarketSmoothOn (f f1 f2 : ℝ → ℝ → ℝ) (D E : Set ℝ) : Prop :=
+  ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt (fun v : ℝ × ℝ => f v.1 v.2)
+    (f1 a b • ContinuousLinearMap.fst ℝ ℝ ℝ + f2 a b • ContinuousLinearMap.snd ℝ ℝ ℝ) (a, b)
+
+/-- Bilinear functions `k + l a + m b + n a b` are smooth in the sense of `ThirdMarketSmoothOn`. -/
+theorem thirdMarketSmoothOn_bilinear (k l m n : ℝ) (D E : Set ℝ) :
+    ThirdMarketSmoothOn (fun a b => k + l * a + m * b + n * a * b) (fun _ b => l + n * b)
+      (fun a _ => m + n * a) D E := by
+  intro a _ b _
+  have hfst := hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have hsnd := hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have h := (((hfst.const_mul l).const_add k).add (hsnd.const_mul m)).add
+    ((hfst.const_mul n).mul hsnd)
+  refine h.congr_fderiv ?_
+  ext
+  · simp
+    ring
+  · simp
+
+/-- The partial derivatives of a smooth function of two variables. -/
+theorem ThirdMarketSmoothOn.partials {f f1 f2 : ℝ → ℝ → ℝ} {D E : Set ℝ}
+    (h : ThirdMarketSmoothOn f f1 f2 D E) {a b : ℝ} (ha : a ∈ D) (hb : b ∈ E) :
+    HasDerivAt (fun t => f t b) (f1 a b) a ∧ HasDerivAt (fun t => f a t) (f2 a b) b := by
+  constructor
+  · have := (h a ha b hb).comp_hasDerivAt (f := fun t => (t, b)) a
+      ((hasDerivAt_id a).prodMk (hasDerivAt_const a b))
+    exact this.congr_deriv (by simp)
+  · have := (h a ha b hb).comp_hasDerivAt (f := fun t => (a, t)) b
+      ((hasDerivAt_const b a).prodMk (hasDerivAt_id b))
+    exact this.congr_deriv (by simp)
+
+/-- Constants are smooth in the sense of `ThirdMarketSmoothOn`. -/
+theorem thirdMarketSmoothOn_const (k : ℝ) (D E : Set ℝ) :
+    ThirdMarketSmoothOn (fun _ _ => k) (fun _ _ => 0) (fun _ _ => 0) D E := by
+  intro a _ b _
+  exact (hasFDerivAt_const k (a, b)).congr_fderiv (by simp)
+
+/-- `thirdMarket_equilibriumPath_hasDerivAt` with ordinary partial derivatives: writing
+`Δ = (Φ₁ + s₀X₁)G₂ - (Φ₂ + s₀X₂)G₁`, the path has `a' = -G₂X/Δ` and `b' = G₁X/Δ`. -/
+theorem thirdMarket_smoothPath_hasDerivAt {Φ Φ1 Φ2 X X1 X2 G G1 G2 : ℝ → ℝ → ℝ} {D E : Set ℝ}
+    {x xs : ℝ → ℝ} {s₀ Δ : ℝ} (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E)
+    (hEc : Convex ℝ E) (hΦ : ThirdMarketSmoothOn Φ Φ1 Φ2 D E) (hX : ThirdMarketSmoothOn X X1 X2 D E)
+    (hG : ThirdMarketSmoothOn G G1 G2 D E) (hsocs : ∀ a ∈ D, ∀ b ∈ E, G2 a b < 0)
+    (hstab : ∀ᶠ s in 𝓝 s₀, ∀ a ∈ D, ∀ b ∈ E,
+      0 < (Φ1 a b + s * X1 a b) * G2 a b - (Φ2 a b + s * X2 a b) * G1 a b)
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G a b = 0)
+    (hfoc : ∀ᶠ s in 𝓝 s₀, (x s ∈ D ∧ xs s ∈ E) ∧
+      Φ (x s) (xs s) + s * X (x s) (xs s) = 0 ∧ G (x s) (xs s) = 0)
+    (hΔ : Δ = (Φ1 (x s₀) (xs s₀) + s₀ * X1 (x s₀) (xs s₀)) * G2 (x s₀) (xs s₀) -
+      (Φ2 (x s₀) (xs s₀) + s₀ * X2 (x s₀) (xs s₀)) * G1 (x s₀) (xs s₀)) :
+    HasDerivAt x (-(G2 (x s₀) (xs s₀) * X (x s₀) (xs s₀)) / Δ) s₀ ∧
+      HasDerivAt xs (G1 (x s₀) (xs s₀) * X (x s₀) (xs s₀) / Δ) s₀ := by
+  have h0 := hfoc.self_of_nhds.1
+  have hg := (hsocs _ h0.1 _ h0.2).ne
+  obtain ⟨h1, h2⟩ := thirdMarket_equilibriumPath_hasDerivAt
+    (Φ := fun v => Φ v.1 v.2) (X := fun v => X v.1 v.2) (G := fun v => G v.1 v.2)
+    (Φ' := fun v => Φ1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Φ2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    (X' := fun v => X1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      X2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    (G' := fun v => G1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      G2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ) hDo hDc hEo hEc hΦ hX hG
+    (by simpa using hsocs) (by simpa using hstab) hbr hfoc
+  refine ⟨h1.congr_deriv (by simp [hΔ]), h2.congr_deriv ?_⟩
+  simp only [add_apply, smul_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+    smul_eq_mul, mul_one, mul_zero, add_zero, zero_add]
+  rw [← hΔ]
+  field_simp
+
+/-- `thirdMarket_equilibriumPath_exists` with ordinary partial derivatives. -/
+theorem thirdMarket_smoothPath_exists {Φ Φ1 Φ2 X X1 X2 G G1 G2 : ℝ → ℝ → ℝ} {D E : Set ℝ}
+    {s₀ a₀ b₀ : ℝ} (hDo : IsOpen D) (hEo : IsOpen E)
+    (hEc : Convex ℝ E) (hΦ : ThirdMarketSmoothOn Φ Φ1 Φ2 D E) (hX : ThirdMarketSmoothOn X X1 X2 D E)
+    (hG : ThirdMarketSmoothOn G G1 G2 D E) (hsocs : ∀ a ∈ D, ∀ b ∈ E, G2 a b < 0)
+    (hstab : ∀ᶠ s in 𝓝 s₀, ∀ a ∈ D, ∀ b ∈ E,
+      0 < (Φ1 a b + s * X1 a b) * G2 a b - (Φ2 a b + s * X2 a b) * G1 a b)
+    (ha₀ : a₀ ∈ D) (hb₀ : b₀ ∈ E) (h1 : Φ a₀ b₀ + s₀ * X a₀ b₀ = 0) (h2 : G a₀ b₀ = 0) :
+    ∃ δ > 0, Ioo (a₀ - δ) (a₀ + δ) ⊆ D ∧
+      (∀ a ∈ Ioo (a₀ - δ) (a₀ + δ), ∃ b ∈ E, G a b = 0) ∧
+      ∃ x xs : ℝ → ℝ, x s₀ = a₀ ∧ xs s₀ = b₀ ∧
+        (∀ᶠ s in 𝓝 s₀, (x s ∈ Ioo (a₀ - δ) (a₀ + δ) ∧ xs s ∈ E) ∧
+          Φ (x s) (xs s) + s * X (x s) (xs s) = 0 ∧ G (x s) (xs s) = 0) ∧
+        ∀ᶠ s in 𝓝 s₀, ∀ a ∈ Ioo (a₀ - δ) (a₀ + δ), ∀ b ∈ E, Φ a b + s * X a b = 0 →
+          G a b = 0 → a = x s ∧ b = xs s :=
+  thirdMarket_equilibriumPath_exists
+    (Φ := fun v => Φ v.1 v.2) (X := fun v => X v.1 v.2) (G := fun v => G v.1 v.2)
+    (Φ' := fun v => Φ1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Φ2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    (X' := fun v => X1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      X2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    (G' := fun v => G1 v.1 v.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      G2 v.1 v.2 • ContinuousLinearMap.snd ℝ ℝ ℝ) hDo hEo hEc hΦ hX hG
+    (by simpa using hsocs) (by simpa using hstab) ha₀ hb₀ h1 h2
+
+/-- Restriction of `ThirdMarketSmoothOn` to a smaller set of first arguments. -/
+theorem ThirdMarketSmoothOn.mono {f f1 f2 : ℝ → ℝ → ℝ} {D D' E : Set ℝ}
+    (h : ThirdMarketSmoothOn f f1 f2 D E) (hD : D' ⊆ D) : ThirdMarketSmoothOn f f1 f2 D' E :=
+  fun a ha b hb => h a (hD ha) b hb
+
+/-- Derivative of `W(a(s), b(s))` along a path at a point where the partial derivative of `W` in
+the home choice is zero (the home first-order condition without subsidy): only the strategic effect
+through the foreign choice remains. -/
+theorem thirdMarket_welfarePath_hasDerivAt {W : ℝ → ℝ → ℝ} {W2 x' xs' s₀ : ℝ} {x xs : ℝ → ℝ}
+    (hW : HasFDerivAt (fun v : ℝ × ℝ => W v.1 v.2)
+      ((0 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ + W2 • ContinuousLinearMap.snd ℝ ℝ ℝ)
+      (x s₀, xs s₀)) (hx : HasDerivAt x x' s₀) (hxs : HasDerivAt xs xs' s₀) :
+    HasDerivAt (fun s => W (x s) (xs s)) (W2 * xs') s₀ := by
+  have h := hW.comp_hasDerivAt (f := fun s => (x s, xs s)) s₀ (hx.prodMk hxs)
+  exact h.congr_deriv (by simp)
+
+end Feenstra.QuotasSubsidies
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Export subsidies under Cournot duopoly: equilibrium paths without assuming differentiability
+(Feenstra, Ch. 8, pp. 286–288 and the theorem of p. 291, part (a))
+
+The results of `ThirdMarketCournot` with the differentiability of the equilibrium path
+`(x(s), x*(s))` and of the foreign reaction curve `r*` proved. The foreign reaction curve is no
+longer a primitive: the foreign first-order condition is.
+
+* In terms of marginal profits `Φ` (home) and `G` (foreign): `thirdMarketCournot_dx_ds_solved`,
+  `thirdMarketCournot_dx_ds_exists`, `thirdMarketCournot_equilibrium_dx_ds_solved`,
+  `thirdMarket_path_hasDerivAt_solved`, `thirdMarketCournot_welfare_hasDerivAt_solved`,
+  `thirdMarketCournot_tangency_solved`.
+* In terms of inverse demands and costs: `ThirdMarketCournot` (the data), its `Regular` conditions
+  (smoothness, second-order conditions, stability on a range `D × E` of sales) and
+  `ThirdMarketCournot.IsNash` (each firm maximises profit); `ThirdMarketCournot.isNash_iff` says
+  that Nash equilibria are the solutions of the two first-order conditions.
+* `branderSpencer_cournot_solved`: along any path of Nash equilibria a small subsidy raises home
+  welfare. `branderSpencer_cournot_exists`: the same from one free-trade Nash equilibrium.
+* Instances: `branderSpencer_cournot_solved_example` (linear demand, constant marginal cost) and
+  `branderSpencer_cournot_exists_example` (cubic costs, `dx/ds = 4/15`, `dx*/ds = -1/15`).
+-/
+
+namespace Feenstra.QuotasSubsidies
+
+open Filter Topology Set
+open Feenstra.TariffsDumping Feenstra.TwoSectorModels
+
+/-- Feenstra p. 287, `dx/ds = -1/πₓₓ > 0`, with the differentiability of the path proved: if the
+second-order condition `φ' < 0` holds on the open interval `D` and `x(s) ∈ D` solves
+`φ(x) + s = 0` near `s₀`, then `x` is differentiable at `s₀`. -/
+theorem thirdMarketCournot_dx_ds_solved {φ φ' x : ℝ → ℝ} {D : Set ℝ} {s0 : ℝ} (hDo : IsOpen D)
+    (hDc : Convex ℝ D) (hφ : ∀ a ∈ D, HasDerivAt φ (φ' a) a) (hsoc : ∀ a ∈ D, φ' a < 0)
+    (hfoc : ∀ᶠ s in 𝓝 s0, x s ∈ D ∧ φ (x s) + s = 0) :
+    HasDerivAt x (-1 / φ' (x s0)) s0 ∧ 0 < -1 / φ' (x s0) := by
+  have h0 := hfoc.self_of_nhds.1
+  refine ⟨separablePath_hasDerivAt_of_strictAntiOn (s := fun s => -s) (hDo.mem_nhds h0)
+    (strictAntiOn_of_hasDerivAt_neg hDc hφ hsoc) (hfoc.mono fun s hs => hs.1)
+    (hfoc.mono fun s hs => by linarith [hs.2]) (hφ _ h0) (hasDerivAt_neg s0) (hsoc _ h0).ne,
+    div_pos_of_neg_of_neg (by norm_num) (hsoc _ h0)⟩
+
+/-- Existence of the path of `thirdMarketCournot_dx_ds_solved` near a best response `x₀` at `s₀`,
+and its uniqueness in `D`. -/
+theorem thirdMarketCournot_dx_ds_exists {φ φ' : ℝ → ℝ} {D : Set ℝ} {s0 x0 : ℝ} (hDo : IsOpen D)
+    (hDc : Convex ℝ D) (hφ : ∀ a ∈ D, HasDerivAt φ (φ' a) a) (hsoc : ∀ a ∈ D, φ' a < 0)
+    (hx0 : x0 ∈ D) (h0 : φ x0 + s0 = 0) :
+    ∃ x : ℝ → ℝ, x s0 = x0 ∧ (∀ᶠ s in 𝓝 s0, x s ∈ D ∧ φ (x s) + s = 0) ∧
+      HasDerivAt x (-1 / φ' x0) s0 ∧ ∀ᶠ s in 𝓝 s0, ∀ a ∈ D, φ a + s = 0 → a = x s := by
+  obtain ⟨x, h1, h2, h3, h4⟩ := separableAntitonePath_exists (s := fun s => -s) hDo
+    (strictAntiOn_of_hasDerivAt_neg hDc hφ hsoc)
+    (fun a ha => (hφ a ha).continuousAt.continuousWithinAt) hx0 (by linarith) (hφ _ hx0)
+    (hsoc _ hx0).ne (hasDerivAt_neg s0)
+  exact ⟨x, h1, h2.mono fun s hs => ⟨hs.1, by linarith [hs.2]⟩, h3,
+    h4.mono fun s hs a ha he => hs a ha (by linarith)⟩
+
+/-- Feenstra pp. 286–287, the equilibrium response to the subsidy, with the differentiability of
+the path and of the foreign reaction curve proved. On open intervals `D`, `E` of sales let both
+second-order conditions and stability `r' r*' < 1` hold, where `r' = -Φ_{x*}/Φ_x` and
+`r*' = -G_x/G_{x*}`, and let the foreign firm have a best response in `E` to each `x ∈ D`. If
+`(x(s), x*(s)) ∈ D × E` solves `Φ + s = 0` (8.27) and the foreign first-order condition `G = 0` near
+`s = 0`, then `dx/ds = -1/(πₓₓ(1 - r' r*')) > 0` and `dx*/ds = r*' dx/ds`. -/
+theorem thirdMarketCournot_equilibrium_dx_ds_solved {Φ G : ℝ × ℝ → ℝ}
+    {Φ' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {x xs : ℝ → ℝ} {rs' x' : ℝ}
+    (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΦ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Φ (Φ' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsoc : ∀ a ∈ D, ∀ b ∈ E, Φ' (a, b) (1, 0) < 0)
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ a ∈ D, ∀ b ∈ E, -Φ' (a, b) (0, 1) / Φ' (a, b) (1, 0) *
+      (-G' (a, b) (1, 0) / G' (a, b) (0, 1)) < 1)
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G (a, b) = 0)
+    (hfoc : ∀ᶠ s in 𝓝 0, (x s ∈ D ∧ xs s ∈ E) ∧ Φ (x s, xs s) + s = 0 ∧ G (x s, xs s) = 0)
+    (hrs' : rs' = -G' (x 0, xs 0) (1, 0) / G' (x 0, xs 0) (0, 1))
+    (hx' : x' = -1 / (Φ' (x 0, xs 0) (1, 0) *
+      (1 - -Φ' (x 0, xs 0) (0, 1) / Φ' (x 0, xs 0) (1, 0) * rs'))) :
+    HasDerivAt x x' 0 ∧ 0 < x' ∧ HasDerivAt xs (rs' * x') 0 := by
+  have h0 := hfoc.self_of_nhds.1
+  have ha := hsoc _ h0.1 _ h0.2
+  have hd := hsocs _ h0.1 _ h0.2
+  have hst := hstab _ h0.1 _ h0.2
+  obtain ⟨h1, h2⟩ := thirdMarket_equilibriumPath_hasDerivAt (X := fun _ => 1)
+    (X' := fun _ => 0) hDo hDc hEo hEc hΦ (fun a _ b _ => hasFDerivAt_const 1 (a, b)) hG hsocs
+    (Eventually.of_forall fun s a ha b hb => by
+      simpa using (thirdMarket_stability_iff (hsoc a ha b hb) (hsocs a ha b hb)).1
+        (hstab a ha b hb)) hbr (by simpa using hfoc)
+  have hΔ := (thirdMarket_stability_iff ha hd).1 hst
+  rw [← hrs'] at hst h2
+  have he : -(G' (x 0, xs 0) (0, 1) * 1) / ((Φ' (x 0, xs 0) (1, 0) + 0 *
+      (0 : ℝ × ℝ →L[ℝ] ℝ) (1, 0)) * G' (x 0, xs 0) (0, 1) - (Φ' (x 0, xs 0) (0, 1) + 0 *
+      (0 : ℝ × ℝ →L[ℝ] ℝ) (0, 1)) * G' (x 0, xs 0) (1, 0)) = x' := by
+    have hb : Φ' (x 0, xs 0) (1, 0) * (1 - -Φ' (x 0, xs 0) (0, 1) / Φ' (x 0, xs 0) (1, 0) * rs') =
+        (Φ' (x 0, xs 0) (1, 0) * G' (x 0, xs 0) (0, 1) -
+          Φ' (x 0, xs 0) (0, 1) * G' (x 0, xs 0) (1, 0)) / G' (x 0, xs 0) (0, 1) := by
+      rw [hrs']
+      have := ha.ne
+      have := hd.ne
+      field_simp
+    rw [hx', hb, div_div_eq_mul_div]
+    simp
+  rw [he] at h1 h2
+  refine ⟨h1, ?_, h2⟩
+  rw [hx']
+  exact div_pos_of_neg_of_neg (by norm_num) (mul_neg_of_neg_of_pos ha (by linarith))
+
+/-- The equilibrium path `s ↦ (x(s), x*(s))` has derivative `(x', r*' x')`, with the
+differentiability of the path and of the reaction curve proved
+(hypotheses of `thirdMarketCournot_equilibrium_dx_ds_solved`). -/
+theorem thirdMarket_path_hasDerivAt_solved {Φ G : ℝ × ℝ → ℝ}
+    {Φ' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {x xs : ℝ → ℝ} {rs' x' : ℝ}
+    (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΦ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Φ (Φ' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsoc : ∀ a ∈ D, ∀ b ∈ E, Φ' (a, b) (1, 0) < 0)
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ a ∈ D, ∀ b ∈ E, -Φ' (a, b) (0, 1) / Φ' (a, b) (1, 0) *
+      (-G' (a, b) (1, 0) / G' (a, b) (0, 1)) < 1)
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G (a, b) = 0)
+    (hfoc : ∀ᶠ s in 𝓝 0, (x s ∈ D ∧ xs s ∈ E) ∧ Φ (x s, xs s) + s = 0 ∧ G (x s, xs s) = 0)
+    (hrs' : rs' = -G' (x 0, xs 0) (1, 0) / G' (x 0, xs 0) (0, 1))
+    (hx' : x' = -1 / (Φ' (x 0, xs 0) (1, 0) *
+      (1 - -Φ' (x 0, xs 0) (0, 1) / Φ' (x 0, xs 0) (1, 0) * rs'))) :
+    HasDerivAt (fun s => (x s, xs s)) (x', rs' * x') 0 := by
+  obtain ⟨h1, -, h2⟩ := thirdMarketCournot_equilibrium_dx_ds_solved hDo hDc hEo hEc hΦ hG hsoc
+    hsocs hstab hbr hfoc hrs' hx'
+  exact h1.prodMk h2
+
+/-- Feenstra p. 288, `dW/ds = π_{x*} r*' dx/ds` at `s = 0`, with the differentiability of the path
+and of the reaction curve proved. The home first-order condition at `s = 0` is
+`π_x = Φ(x(0), x*(0)) = 0`. -/
+theorem thirdMarketCournot_welfare_hasDerivAt_solved {π Φ G : ℝ × ℝ → ℝ} {π' : ℝ × ℝ →L[ℝ] ℝ}
+    {Φ' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {x xs : ℝ → ℝ} {rs' x' : ℝ}
+    (hπ : HasFDerivAt π π' (x 0, xs 0)) (hpartial : π' (1, 0) = Φ (x 0, xs 0))
+    (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΦ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Φ (Φ' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsoc : ∀ a ∈ D, ∀ b ∈ E, Φ' (a, b) (1, 0) < 0)
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ a ∈ D, ∀ b ∈ E, -Φ' (a, b) (0, 1) / Φ' (a, b) (1, 0) *
+      (-G' (a, b) (1, 0) / G' (a, b) (0, 1)) < 1)
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G (a, b) = 0)
+    (hfoc : ∀ᶠ s in 𝓝 0, (x s ∈ D ∧ xs s ∈ E) ∧ Φ (x s, xs s) + s = 0 ∧ G (x s, xs s) = 0)
+    (hrs' : rs' = -G' (x 0, xs 0) (1, 0) / G' (x 0, xs 0) (0, 1))
+    (hx' : x' = -1 / (Φ' (x 0, xs 0) (1, 0) *
+      (1 - -Φ' (x 0, xs 0) (0, 1) / Φ' (x 0, xs 0) (1, 0) * rs'))) :
+    HasDerivAt (fun s => π (x s, xs s)) (π' (0, 1) * rs' * x') 0 := by
+  have hc := thirdMarket_path_hasDerivAt_solved hDo hDc hEo hEc hΦ hG hsoc hsocs hstab hbr hfoc
+    hrs' hx'
+  have h := hπ.comp_hasDerivAt (x := 0) (f := fun s => (x s, xs s)) hc
+  have h0 : π' (1, 0) = 0 := by
+    rw [hpartial]
+    simpa using hfoc.self_of_nhds.2.1
+  refine h.congr_deriv ?_
+  rw [thirdMarket_clm_apply, h0]
+  ring
+
+/-- Feenstra p. 288, Figure 8.9, the tangency at the optimal subsidy, with the differentiability of
+the foreign reaction curve proved: `r*(x) ∈ E` solves the foreign first-order condition `G = 0` for
+`x ∈ D`, the foreign second-order condition holds on `D × E`, and `x̂ ∈ D` is a local maximum of
+the leader's welfare `π(x, r*(x))`. Then the slope `-π_x/π_{x*}` of the iso-welfare contour equals
+the slope `-G_x/G_{x*}` of the foreign reaction curve. -/
+theorem thirdMarketCournot_tangency_solved {π G : ℝ × ℝ → ℝ} {π' : ℝ × ℝ →L[ℝ] ℝ}
+    {G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {rs : ℝ → ℝ} {xh : ℝ} (hDo : IsOpen D)
+    (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hrs : ∀ a ∈ D, rs a ∈ E ∧ G (a, rs a) = 0) (hxh : xh ∈ D)
+    (hmax : IsLocalMax (fun x => π (x, rs x)) xh) (hπ : HasFDerivAt π π' (xh, rs xh))
+    (hne : π' (0, 1) ≠ 0) :
+    HasDerivAt rs (-G' (xh, rs xh) (1, 0) / G' (xh, rs xh) (0, 1)) xh ∧
+      -π' (1, 0) / π' (0, 1) = -G' (xh, rs xh) (1, 0) / G' (xh, rs xh) (0, 1) := by
+  have h := thirdMarket_reaction_hasDerivAt hDo hEo hEc hG hsocs hrs hxh
+  exact ⟨h, (thirdMarketCournot_tangency hmax hπ h hne).2⟩
+
+/-- Data of the Cournot duopoly in a third market, Feenstra pp. 286–287: home inverse demand
+`p(x, x*)` with partial derivatives `p1 = pₓ`, `p2 = p_{x*}`, `p11 = pₓₓ`, `p12 = p_{xx*}`; foreign
+inverse demand `ps = p*(x, x*)` with partials `ps1`, `ps2` and `ps21`, `ps22` those of `ps2`; costs
+with first and second derivatives; and open ranges `D`, `E` of home and foreign sales. -/
+structure ThirdMarketCournot where
+  p : ℝ → ℝ → ℝ
+  p1 : ℝ → ℝ → ℝ
+  p2 : ℝ → ℝ → ℝ
+  p11 : ℝ → ℝ → ℝ
+  p12 : ℝ → ℝ → ℝ
+  C : ℝ → ℝ
+  dC : ℝ → ℝ
+  d2C : ℝ → ℝ
+  ps : ℝ → ℝ → ℝ
+  ps1 : ℝ → ℝ → ℝ
+  ps2 : ℝ → ℝ → ℝ
+  ps21 : ℝ → ℝ → ℝ
+  ps22 : ℝ → ℝ → ℝ
+  Cs : ℝ → ℝ
+  dCs : ℝ → ℝ
+  d2Cs : ℝ → ℝ
+  D : Set ℝ
+  E : Set ℝ
+
+/-- Home marginal profit without subsidy, the left side of (8.25): `p + x pₓ - C'(x)`. -/
+def ThirdMarketCournot.homeMarginal (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.p x xs + x * M.p1 x xs - M.dC x
+
+/-- `πₓₓ = 2pₓ + x pₓₓ - C''`, Feenstra p. 286. -/
+def ThirdMarketCournot.homeOwn (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  2 * M.p1 x xs + x * M.p11 x xs - M.d2C x
+
+/-- `π_{xx*} = p_{x*} + x p_{xx*}`. -/
+def ThirdMarketCournot.homeCross (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.p2 x xs + x * M.p12 x xs
+
+/-- Foreign profit `p*(x, x*) x* - C*(x*)`. -/
+def ThirdMarketCournot.foreignProfit (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.ps x xs * xs - M.Cs xs
+
+/-- Foreign marginal profit `p* + x* p*_{x*} - C*'(x*)`. -/
+def ThirdMarketCournot.foreignMarginal (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.ps x xs + xs * M.ps2 x xs - M.dCs xs
+
+/-- `π*_{x*x*} = 2p*_{x*} + x* p*_{x*x*} - C*''`. -/
+def ThirdMarketCournot.foreignOwn (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  2 * M.ps2 x xs + xs * M.ps22 x xs - M.d2Cs xs
+
+/-- `π*_{x*x} = p*_x + x* p*_{x*x}`; negative iff the foreign reaction curve slopes down. -/
+def ThirdMarketCournot.foreignCross (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.ps1 x xs + xs * M.ps21 x xs
+
+/-- The determinant `πₓₓ π*_{x*x*} - π_{xx*} π*_{x*x}`; it is positive iff `r' r*' < 1` (the home
+reaction curve cuts the foreign one from above, Feenstra p. 286), by `thirdMarket_stability_iff`. -/
+def ThirdMarketCournot.stability (M : ThirdMarketCournot) (x xs : ℝ) : ℝ :=
+  M.homeOwn x xs * M.foreignOwn x xs - M.homeCross x xs * M.foreignCross x xs
+
+/-- Smoothness of demands and costs, both second-order conditions, and stability, on the range
+`D × E` of sales. -/
+structure ThirdMarketCournot.Regular (M : ThirdMarketCournot) : Prop where
+  isOpen_home : IsOpen M.D
+  convex_home : Convex ℝ M.D
+  isOpen_foreign : IsOpen M.E
+  convex_foreign : Convex ℝ M.E
+  demand : ThirdMarketSmoothOn M.p M.p1 M.p2 M.D M.E
+  demand_own : ThirdMarketSmoothOn M.p1 M.p11 M.p12 M.D M.E
+  demands : ThirdMarketSmoothOn M.ps M.ps1 M.ps2 M.D M.E
+  demands_own : ThirdMarketSmoothOn M.ps2 M.ps21 M.ps22 M.D M.E
+  cost : ∀ a ∈ M.D, HasDerivAt M.C (M.dC a) a
+  cost2 : ∀ a ∈ M.D, HasDerivAt M.dC (M.d2C a) a
+  costs : ∀ b ∈ M.E, HasDerivAt M.Cs (M.dCs b) b
+  costs2 : ∀ b ∈ M.E, HasDerivAt M.dCs (M.d2Cs b) b
+  soc : ∀ a ∈ M.D, ∀ b ∈ M.E, M.homeOwn a b < 0
+  socs : ∀ a ∈ M.D, ∀ b ∈ M.E, M.foreignOwn a b < 0
+  stable : ∀ a ∈ M.D, ∀ b ∈ M.E, 0 < M.stability a b
+
+/-- Cournot–Nash equilibrium with export subsidy `s`, on the ranges `D`, `E` of sales: each firm's
+sales maximise its profit given the other's (home profit is (8.26)). -/
+def ThirdMarketCournot.IsNash (M : ThirdMarketCournot) (s x xs : ℝ) : Prop :=
+  (x ∈ M.D ∧ xs ∈ M.E) ∧
+    (∀ a ∈ M.D, thirdMarketCournotProfit M.p M.C s a xs ≤ thirdMarketCournotProfit M.p M.C s x xs) ∧
+    ∀ b ∈ M.E, M.foreignProfit x b ≤ M.foreignProfit x xs
+
+/-- The home marginal profit is differentiable with partials `πₓₓ`, `π_{xx*}`. -/
+theorem ThirdMarketCournot.Regular.home_smooth {M : ThirdMarketCournot} (H : M.Regular) :
+    ThirdMarketSmoothOn M.homeMarginal M.homeOwn M.homeCross M.D M.E := by
+  intro a ha b hb
+  have hfst := hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have h := ((H.demand a ha b hb).add (hfst.mul (H.demand_own a ha b hb))).sub
+    ((H.cost2 a ha).comp_hasFDerivAt (a, b) hfst)
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketCournot.homeOwn]
+    ring
+  · simp [ThirdMarketCournot.homeCross]
+
+/-- The foreign marginal profit is differentiable with partials `π*_{x*x}`, `π*_{x*x*}`. -/
+theorem ThirdMarketCournot.Regular.foreign_smooth {M : ThirdMarketCournot} (H : M.Regular) :
+    ThirdMarketSmoothOn M.foreignMarginal M.foreignCross M.foreignOwn M.D M.E := by
+  intro a ha b hb
+  have hsnd := hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have h := ((H.demands a ha b hb).add (hsnd.mul (H.demands_own a ha b hb))).sub
+    ((H.costs2 b hb).comp_hasFDerivAt (a, b) hsnd)
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketCournot.foreignCross]
+  · simp [ThirdMarketCournot.foreignOwn]
+    ring
+
+/-- The foreign firm's best responses in `E` are the solutions of its first-order condition. -/
+theorem ThirdMarketCournot.Regular.foreign_max_iff {M : ThirdMarketCournot} (H : M.Regular)
+    {x xs : ℝ} (hx : x ∈ M.D) (hxs : xs ∈ M.E) :
+    (∀ b ∈ M.E, M.foreignProfit x b ≤ M.foreignProfit x xs) ↔ M.foreignMarginal x xs = 0 := by
+  refine thirdMarket_max_iff (f' := fun b => M.foreignMarginal x b)
+    (f'' := fun b => M.foreignOwn x b) H.isOpen_foreign H.convex_foreign (fun b hb => ?_)
+    (fun b hb => (H.foreign_smooth.partials hx hb).2) (fun b hb => H.socs x hx b hb) hxs
+  have h := ((H.demands.partials hx hb).2.mul (hasDerivAt_id b)).sub (H.costs b hb)
+  refine h.congr_deriv ?_
+  simp only [id, ThirdMarketCournot.foreignMarginal]
+  ring
+
+/-- Feenstra (8.27), p. 287, and its foreign counterpart: under the second-order conditions the
+Nash equilibria are the solutions of the two first-order conditions
+`p + s + x pₓ - C' = 0` and `p* + x* p*_{x*} - C*' = 0`. -/
+theorem ThirdMarketCournot.isNash_iff {M : ThirdMarketCournot} (H : M.Regular) {s x xs : ℝ} :
+    M.IsNash s x xs ↔ (x ∈ M.D ∧ xs ∈ M.E) ∧ M.homeMarginal x xs + s = 0 ∧
+      M.foreignMarginal x xs = 0 := by
+  refine and_congr_right fun ⟨hx, hxs⟩ => and_congr ?_ (H.foreign_max_iff hx hxs)
+  refine thirdMarket_max_iff (f' := fun a => M.homeMarginal a xs + s)
+    (f'' := fun a => M.homeOwn a xs) H.isOpen_home H.convex_home (fun a ha => ?_)
+    (fun a ha => (H.home_smooth.partials ha hxs).1.add_const s) (fun a ha => H.soc a ha xs hxs) hx
+  have h := (((H.demand.partials ha hxs).1.add_const s).mul (hasDerivAt_id a)).sub (H.cost a ha)
+  refine h.congr_deriv ?_
+  simp only [id, ThirdMarketCournot.homeMarginal]
+  ring
+
+/-- Welfare (8.28) as a function of `(x, x*)`: its partials are the home marginal profit and
+`x p_{x*}`. -/
+theorem ThirdMarketCournot.Regular.welfare_hasFDerivAt {M : ThirdMarketCournot} (H : M.Regular)
+    {x xs : ℝ} (hx : x ∈ M.D) (hxs : xs ∈ M.E) :
+    HasFDerivAt (fun v : ℝ × ℝ => thirdMarketCournotProfit M.p M.C 0 v.1 v.2)
+      (M.homeMarginal x xs • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (x * M.p2 x xs) • ContinuousLinearMap.snd ℝ ℝ ℝ) (x, xs) := by
+  have hfst := hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (x, xs))
+  have h := (((H.demand x hx xs hxs).add_const 0).mul hfst).sub
+    ((H.cost x hx).comp_hasFDerivAt (x, xs) hfst)
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketCournot.homeMarginal]
+  · simp
+
+/-- **Theorem (Brander and Spencer 1985), part (a)**, Feenstra p. 291, from primitives and
+equilibrium only. Let demands and costs satisfy the second-order conditions and stability on the
+range `D × E` of sales (`ThirdMarketCournot.Regular`), let the foreign firm have a best response in
+`E` to every `x ∈ D`, and let `(x(s), x*(s))` be a Nash equilibrium for each subsidy `s` near `0`.
+If at free trade `x > 0`, `p_{x*} < 0` and the foreign reaction curve slopes down
+(`p*_x + x* p*_{x*x} < 0`), then `x` rises and `x*` falls with the subsidy, and a small subsidy
+raises home welfare (8.28). Neither continuity nor differentiability of the path or of the reaction
+curves is assumed. -/
+theorem branderSpencer_cournot_solved {M : ThirdMarketCournot} (H : M.Regular) {x xs : ℝ → ℝ}
+    (hbr : ∀ a ∈ M.D, ∃ b ∈ M.E, ∀ b' ∈ M.E, M.foreignProfit a b' ≤ M.foreignProfit a b)
+    (hN : ∀ᶠ s in 𝓝 0, M.IsNash s (x s) (xs s)) (hx0 : 0 < x 0) (hp2 : M.p2 (x 0) (xs 0) < 0)
+    (hdown : M.foreignCross (x 0) (xs 0) < 0) :
+    (HasDerivAt x (-M.foreignOwn (x 0) (xs 0) / M.stability (x 0) (xs 0)) 0 ∧
+        0 < -M.foreignOwn (x 0) (xs 0) / M.stability (x 0) (xs 0)) ∧
+      (HasDerivAt xs (M.foreignCross (x 0) (xs 0) / M.stability (x 0) (xs 0)) 0 ∧
+        M.foreignCross (x 0) (xs 0) / M.stability (x 0) (xs 0) < 0) ∧
+      ∃ ε > 0, ∀ s, 0 < s → s < ε →
+        thirdMarketCournotWelfare M.p M.C 0 (x 0) (xs 0) <
+          thirdMarketCournotWelfare M.p M.C s (x s) (xs s) := by
+  have hfoc := hN.mono fun s hs => (ThirdMarketCournot.isNash_iff H).1 hs
+  obtain ⟨⟨hD, hE⟩, h0, -⟩ := hfoc.self_of_nhds
+  have hst := H.stable _ hD _ hE
+  have hso := H.socs _ hD _ hE
+  obtain ⟨h1, h2⟩ := thirdMarket_smoothPath_hasDerivAt (s₀ := 0)
+    (Δ := M.stability (x 0) (xs 0)) H.isOpen_home
+    H.convex_home H.isOpen_foreign H.convex_foreign H.home_smooth
+    (thirdMarketSmoothOn_const 1 M.D M.E) H.foreign_smooth H.socs
+    (Eventually.of_forall fun s a ha b hb => by
+      simpa [ThirdMarketCournot.stability] using H.stable a ha b hb)
+    (fun a ha => by
+      obtain ⟨b, hb, h⟩ := hbr a ha
+      exact ⟨b, hb, (H.foreign_max_iff ha hb).1 h⟩)
+    (by simpa using hfoc) (by simp [ThirdMarketCournot.stability])
+  rw [mul_one] at h1 h2
+  have hneg : M.foreignCross (x 0) (xs 0) / M.stability (x 0) (xs 0) < 0 :=
+    div_neg_of_neg_of_pos hdown hst
+  refine ⟨⟨h1, div_pos (by linarith) hst⟩, ⟨h2, hneg⟩, ?_⟩
+  have hW := H.welfare_hasFDerivAt hD hE
+  rw [add_zero] at h0
+  rw [h0] at hW
+  obtain ⟨ε, hε, h3, -⟩ := thirdMarket_local_increase
+    (thirdMarket_welfarePath_hasDerivAt hW h1 h2)
+    (mul_pos_of_neg_of_neg (mul_neg_of_pos_of_neg hx0 hp2) hneg)
+  refine ⟨ε, hε, fun s hs hsε => ?_⟩
+  rw [equation_8_28, equation_8_28]
+  exact h3 s hs (by linarith)
+
+/-- **Theorem (Brander and Spencer 1985), part (a)**, Feenstra p. 291, from one free-trade Nash
+equilibrium `(x₀, x₀*)` only: with demands and costs as in `branderSpencer_cournot_solved` (the
+foreign best responses need not be assumed to exist), a path of Nash equilibria exists for
+subsidies near `0`, it is the only one with home sales within `δ` of `x₀`, home sales rise, foreign
+sales fall, and a small subsidy raises home welfare. -/
+theorem branderSpencer_cournot_exists {M : ThirdMarketCournot} (H : M.Regular) {x0 xs0 : ℝ}
+    (h0 : M.IsNash 0 x0 xs0) (hx0 : 0 < x0) (hp2 : M.p2 x0 xs0 < 0)
+    (hdown : M.foreignCross x0 xs0 < 0) :
+    ∃ x xs : ℝ → ℝ, x 0 = x0 ∧ xs 0 = xs0 ∧ (∀ᶠ s in 𝓝 0, M.IsNash s (x s) (xs s)) ∧
+      (∃ δ > 0, ∀ᶠ s in 𝓝 0, ∀ a b, |a - x0| < δ → M.IsNash s a b → a = x s ∧ b = xs s) ∧
+      (HasDerivAt x (-M.foreignOwn x0 xs0 / M.stability x0 xs0) 0 ∧
+        0 < -M.foreignOwn x0 xs0 / M.stability x0 xs0) ∧
+      (HasDerivAt xs (M.foreignCross x0 xs0 / M.stability x0 xs0) 0 ∧
+        M.foreignCross x0 xs0 / M.stability x0 xs0 < 0) ∧
+      ∃ ε > 0, ∀ s, 0 < s → s < ε →
+        thirdMarketCournotWelfare M.p M.C 0 (x 0) (xs 0) <
+          thirdMarketCournotWelfare M.p M.C s (x s) (xs s) := by
+  obtain ⟨⟨hD, hE⟩, e1, e2⟩ := (ThirdMarketCournot.isNash_iff H).1 h0
+  have hstab : ∀ᶠ s : ℝ in 𝓝 0, ∀ a ∈ M.D, ∀ b ∈ M.E,
+      0 < (M.homeOwn a b + s * 0) * M.foreignOwn a b -
+        (M.homeCross a b + s * 0) * M.foreignCross a b :=
+    Eventually.of_forall fun s a ha b hb => by
+      simpa [ThirdMarketCournot.stability] using H.stable a ha b hb
+  obtain ⟨δ, hδ, hsub, hbr, x, xs, hx, hxs, hfoc, huniq⟩ := thirdMarket_smoothPath_exists
+    (s₀ := 0) H.isOpen_home H.isOpen_foreign H.convex_foreign H.home_smooth
+    (thirdMarketSmoothOn_const 1 M.D M.E) H.foreign_smooth H.socs hstab hD hE (by simpa using e1) e2
+  set M' : ThirdMarketCournot := { M with D := Ioo (x0 - δ) (x0 + δ) } with hM'
+  have H' : M'.Regular :=
+    { isOpen_home := isOpen_Ioo
+      convex_home := convex_Ioo _ _
+      isOpen_foreign := H.isOpen_foreign
+      convex_foreign := H.convex_foreign
+      demand := H.demand.mono hsub
+      demand_own := H.demand_own.mono hsub
+      demands := H.demands.mono hsub
+      demands_own := H.demands_own.mono hsub
+      cost := fun a ha => H.cost a (hsub ha)
+      cost2 := fun a ha => H.cost2 a (hsub ha)
+      costs := H.costs
+      costs2 := H.costs2
+      soc := fun a ha => H.soc a (hsub ha)
+      socs := fun a ha => H.socs a (hsub ha)
+      stable := fun a ha => H.stable a (hsub ha) }
+  have key := branderSpencer_cournot_solved H' (x := x) (xs := xs)
+    (fun a ha => by
+      obtain ⟨b, hb, h⟩ := hbr a ha
+      exact ⟨b, hb, (H'.foreign_max_iff ha hb).2 h⟩)
+    (hfoc.mono fun s hs => (ThirdMarketCournot.isNash_iff H').2
+      ⟨hs.1, (by simpa using hs.2.1 : M.homeMarginal (x s) (xs s) + s = 0), hs.2.2⟩)
+    (by rwa [hx]) (by rwa [hx, hxs]) (by rwa [hx, hxs])
+  have hN : ∀ᶠ s in 𝓝 0, M.IsNash s (x s) (xs s) := hfoc.mono fun s hs =>
+    (ThirdMarketCournot.isNash_iff H).2 ⟨⟨hsub hs.1.1, hs.1.2⟩, by simpa using hs.2.1, hs.2.2⟩
+  refine ⟨x, xs, hx, hxs, hN, ⟨δ, hδ, huniq.mono fun s hs a b ha hab => ?_⟩, ?_⟩
+  · obtain ⟨⟨-, hb⟩, e3, e4⟩ := (ThirdMarketCournot.isNash_iff H).1 hab
+    rw [abs_lt] at ha
+    exact hs a ⟨by linarith, by linarith⟩ b hb (by simpa using e3) e4
+  · rw [hx, hxs] at key
+    rw [hx, hxs]
+    exact key
+
+/-- The linear model `p = p* = α - x - x*` with marginal cost `c` in both countries, on sales in
+`(0, α - c)`. -/
+def thirdMarketCournotLinModel (α c : ℝ) : ThirdMarketCournot where
+  p := thirdMarketCournotLinP α
+  p1 := fun _ _ => -1
+  p2 := fun _ _ => -1
+  p11 := fun _ _ => 0
+  p12 := fun _ _ => 0
+  C := fun q => c * q
+  dC := fun _ => c
+  d2C := fun _ => 0
+  ps := thirdMarketCournotLinP α
+  ps1 := fun _ _ => -1
+  ps2 := fun _ _ => -1
+  ps21 := fun _ _ => 0
+  ps22 := fun _ _ => 0
+  Cs := fun q => c * q
+  dCs := fun _ => c
+  d2Cs := fun _ => 0
+  D := Ioo 0 (α - c)
+  E := Ioo 0 (α - c)
+
+/-- The linear inverse demand is smooth, with both partial derivatives `-1`. -/
+theorem thirdMarketCournotLinP_smooth (α : ℝ) (D E : Set ℝ) :
+    ThirdMarketSmoothOn (thirdMarketCournotLinP α) (fun _ _ => -1) (fun _ _ => -1) D E := by
+  intro a ha b hb
+  have h := thirdMarketSmoothOn_bilinear α (-1) (-1) 0 D E a ha b hb
+  refine (h.congr_fderiv (by simp)).congr_of_eventuallyEq (Eventually.of_forall fun v => ?_)
+  simp only [thirdMarketCournotLinP]
+  ring
+
+/-- The linear model satisfies all conditions of `ThirdMarketCournot.Regular`. -/
+theorem thirdMarketCournotLinModel_regular (α c : ℝ) :
+    (thirdMarketCournotLinModel α c).Regular where
+  isOpen_home := isOpen_Ioo
+  convex_home := convex_Ioo _ _
+  isOpen_foreign := isOpen_Ioo
+  convex_foreign := convex_Ioo _ _
+  demand := thirdMarketCournotLinP_smooth α _ _
+  demand_own := thirdMarketSmoothOn_const _ _ _
+  demands := thirdMarketCournotLinP_smooth α _ _
+  demands_own := thirdMarketSmoothOn_const _ _ _
+  cost := fun a _ => ((hasDerivAt_id a).const_mul c).congr_deriv (mul_one c)
+  cost2 := fun a _ => hasDerivAt_const a c
+  costs := fun a _ => ((hasDerivAt_id a).const_mul c).congr_deriv (mul_one c)
+  costs2 := fun a _ => hasDerivAt_const a c
+  soc := fun a _ b _ => by norm_num [ThirdMarketCournot.homeOwn, thirdMarketCournotLinModel]
+  socs := fun a _ b _ => by norm_num [ThirdMarketCournot.foreignOwn, thirdMarketCournotLinModel]
+  stable := fun a _ b _ => by
+    norm_num [ThirdMarketCournot.stability, ThirdMarketCournot.homeOwn,
+      ThirdMarketCournot.foreignOwn, ThirdMarketCournot.homeCross, ThirdMarketCournot.foreignCross,
+      thirdMarketCournotLinModel]
+
+/-- An instance of `branderSpencer_cournot_solved`: in the linear model with `α > c`, for any path
+of Nash equilibria, `dx/ds = 2/3`, `dx*/ds = -1/3` and a small subsidy raises home welfare. That
+there is such a path is part of the statement: `x = (α - c + 2s)/3`, `x* = (α - c - s)/3`. -/
+theorem branderSpencer_cournot_solved_example {α c : ℝ} (hA : 0 < α - c) :
+    (∀ᶠ s in 𝓝 0, (thirdMarketCournotLinModel α c).IsNash s ((α - c + 2 * s) / 3)
+        ((α - c - s) / 3)) ∧
+      ∀ x xs : ℝ → ℝ, (∀ᶠ s in 𝓝 0, (thirdMarketCournotLinModel α c).IsNash s (x s) (xs s)) →
+        HasDerivAt x (2 / 3) 0 ∧ HasDerivAt xs (-1 / 3) 0 ∧ ∃ ε > 0, ∀ s, 0 < s → s < ε →
+          thirdMarketCournotWelfare (thirdMarketCournotLinP α) (fun q => c * q) 0 (x 0) (xs 0) <
+            thirdMarketCournotWelfare (thirdMarketCournotLinP α) (fun q => c * q) s
+              (x s) (xs s) := by
+  have H := thirdMarketCournotLinModel_regular α c
+  refine ⟨?_, fun x xs hN => ?_⟩
+  · filter_upwards [Ioo_mem_nhds (show -((α - c) / 2) < 0 by linarith)
+      (show 0 < (α - c) / 2 by linarith)] with s hs
+    refine (ThirdMarketCournot.isNash_iff H).2 ⟨⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩, ?_, ?_⟩
+    · linarith [hs.1]
+    · linarith [hs.2]
+    · linarith [hs.2]
+    · linarith [hs.1]
+    · simp only [ThirdMarketCournot.homeMarginal, thirdMarketCournotLinModel,
+        thirdMarketCournotLinP]
+      ring
+    · simp only [ThirdMarketCournot.foreignMarginal, thirdMarketCournotLinModel,
+        thirdMarketCournotLinP]
+      ring
+  · have hD := hN.self_of_nhds.1.1
+    obtain ⟨⟨h1, -⟩, ⟨h2, -⟩, h3⟩ := branderSpencer_cournot_solved H
+      (fun a ha => ⟨(α - c - a) / 2, ⟨by linarith [ha.2], by linarith [ha.1]⟩,
+        (H.foreign_max_iff ha ⟨by linarith [ha.2], by linarith [ha.1]⟩).2 (by
+          simp only [ThirdMarketCournot.foreignMarginal, thirdMarketCournotLinModel,
+            thirdMarketCournotLinP]
+          ring)⟩) hN hD.1 (by norm_num [thirdMarketCournotLinModel])
+      (by norm_num [ThirdMarketCournot.foreignCross, thirdMarketCournotLinModel])
+    refine ⟨h1.congr_deriv ?_, h2.congr_deriv ?_, h3⟩ <;>
+    norm_num [ThirdMarketCournot.stability, ThirdMarketCournot.homeOwn,
+      ThirdMarketCournot.foreignOwn, ThirdMarketCournot.homeCross, ThirdMarketCournot.foreignCross,
+      thirdMarketCournotLinModel]
+
+/-- A nonlinear model: `p = p* = 4 - x - x*` and costs `q³/3` in both countries, on positive
+sales. -/
+noncomputable def thirdMarketCournotCubicModel : ThirdMarketCournot where
+  p := thirdMarketCournotLinP 4
+  p1 := fun _ _ => -1
+  p2 := fun _ _ => -1
+  p11 := fun _ _ => 0
+  p12 := fun _ _ => 0
+  C := fun q => q ^ 3 / 3
+  dC := fun q => q ^ 2
+  d2C := fun q => 2 * q
+  ps := thirdMarketCournotLinP 4
+  ps1 := fun _ _ => -1
+  ps2 := fun _ _ => -1
+  ps21 := fun _ _ => 0
+  ps22 := fun _ _ => 0
+  Cs := fun q => q ^ 3 / 3
+  dCs := fun q => q ^ 2
+  d2Cs := fun q => 2 * q
+  D := Ioi 0
+  E := Ioi 0
+
+/-- The derivatives of the cost `q³/3`. -/
+theorem thirdMarket_cubicCost_hasDerivAt (a : ℝ) :
+    HasDerivAt (fun q : ℝ => q ^ 3 / 3) (a ^ 2) a ∧
+      HasDerivAt (fun q : ℝ => q ^ 2) (2 * a) a := by
+  constructor
+  · refine ((hasDerivAt_pow 3 a).div_const 3).congr_deriv ?_
+    norm_num
+  · refine (hasDerivAt_pow 2 a).congr_deriv ?_
+    norm_num
+
+/-- The nonlinear model satisfies all conditions of `ThirdMarketCournot.Regular`. -/
+theorem thirdMarketCournotCubicModel_regular : thirdMarketCournotCubicModel.Regular where
+  isOpen_home := isOpen_Ioi
+  convex_home := convex_Ioi _
+  isOpen_foreign := isOpen_Ioi
+  convex_foreign := convex_Ioi _
+  demand := thirdMarketCournotLinP_smooth 4 _ _
+  demand_own := thirdMarketSmoothOn_const _ _ _
+  demands := thirdMarketCournotLinP_smooth 4 _ _
+  demands_own := thirdMarketSmoothOn_const _ _ _
+  cost := fun a _ => (thirdMarket_cubicCost_hasDerivAt a).1
+  cost2 := fun a _ => (thirdMarket_cubicCost_hasDerivAt a).2
+  costs := fun a _ => (thirdMarket_cubicCost_hasDerivAt a).1
+  costs2 := fun a _ => (thirdMarket_cubicCost_hasDerivAt a).2
+  soc := fun a ha b _ => by
+    have : (0 : ℝ) < a := ha
+    simp only [ThirdMarketCournot.homeOwn, thirdMarketCournotCubicModel]
+    linarith
+  socs := fun a _ b hb => by
+    have : (0 : ℝ) < b := hb
+    simp only [ThirdMarketCournot.foreignOwn, thirdMarketCournotCubicModel]
+    linarith
+  stable := fun a ha b hb => by
+    have h1 : (0 : ℝ) < a := ha
+    have h2 : (0 : ℝ) < b := hb
+    simp only [ThirdMarketCournot.stability, ThirdMarketCournot.homeOwn,
+      ThirdMarketCournot.foreignOwn, ThirdMarketCournot.homeCross, ThirdMarketCournot.foreignCross,
+      thirdMarketCournotCubicModel]
+    nlinarith [mul_pos h1 h2]
+
+/-- `x = x* = 1` is a free-trade Nash equilibrium of the nonlinear model. -/
+theorem thirdMarketCournotCubicModel_nash : thirdMarketCournotCubicModel.IsNash 0 1 1 :=
+  (ThirdMarketCournot.isNash_iff thirdMarketCournotCubicModel_regular).2
+    ⟨⟨show (0 : ℝ) < 1 by norm_num, show (0 : ℝ) < 1 by norm_num⟩,
+      by norm_num [ThirdMarketCournot.homeMarginal, thirdMarketCournotCubicModel,
+        thirdMarketCournotLinP],
+      by norm_num [ThirdMarketCournot.foreignMarginal, thirdMarketCournotCubicModel,
+        thirdMarketCournotLinP]⟩
+
+/-- An instance of `branderSpencer_cournot_exists` with nonlinear first-order conditions: demands
+`4 - x - x*`, costs `q³/3`, free-trade equilibrium `x = x* = 1`. The equilibrium path exists,
+`dx/ds = 4/15`, `dx*/ds = -1/15`, and a small subsidy raises home welfare. -/
+theorem branderSpencer_cournot_exists_example :
+    ∃ x xs : ℝ → ℝ, x 0 = 1 ∧ xs 0 = 1 ∧
+      (∀ᶠ s in 𝓝 0, thirdMarketCournotCubicModel.IsNash s (x s) (xs s)) ∧
+      HasDerivAt x (4 / 15) 0 ∧ HasDerivAt xs (-1 / 15) 0 ∧ ∃ ε > 0, ∀ s, 0 < s → s < ε →
+        thirdMarketCournotWelfare (thirdMarketCournotLinP 4) (fun q => q ^ 3 / 3) 0 (x 0) (xs 0) <
+          thirdMarketCournotWelfare (thirdMarketCournotLinP 4) (fun q => q ^ 3 / 3) s
+            (x s) (xs s) := by
+  obtain ⟨x, xs, hx, hxs, hN, -, ⟨h1, -⟩, ⟨h2, -⟩, h3⟩ := branderSpencer_cournot_exists
+    thirdMarketCournotCubicModel_regular thirdMarketCournotCubicModel_nash one_pos
+    (by norm_num [thirdMarketCournotCubicModel])
+    (by norm_num [ThirdMarketCournot.foreignCross, thirdMarketCournotCubicModel])
+  refine ⟨x, xs, hx, hxs, hN, h1.congr_deriv ?_, h2.congr_deriv ?_, h3⟩ <;>
+  norm_num [ThirdMarketCournot.stability, ThirdMarketCournot.homeOwn,
+    ThirdMarketCournot.foreignOwn, ThirdMarketCournot.homeCross, ThirdMarketCournot.foreignCross,
+    thirdMarketCournotCubicModel]
+
+end Feenstra.QuotasSubsidies
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Export subsidies under Bertrand duopoly: equilibrium paths without assuming differentiability
+(Feenstra, Ch. 8, pp. 289–291 and the theorem of p. 291)
+
+The results of `ThirdMarketBertrand` with the differentiability of the equilibrium prices
+`(p(s), p*(s))` and of the foreign reaction curve `p* = r*(p)` proved; the foreign first-order
+condition replaces the reaction curve as the primitive.
+
+* In terms of marginal profits: `equation_8_31_solved`, `equation_8_31_exists`,
+  `thirdMarketBertrand_equilibrium_dp_ds_solved`.
+* In terms of demands and costs: `ThirdMarketBertrand` (the data), its `Regular` conditions
+  (smoothness, second-order conditions, stability on a range `D × E` of prices) and
+  `ThirdMarketBertrand.IsNash`; `ThirdMarketBertrand.isNash_iff` characterises Nash equilibria by
+  the two first-order conditions (8.30).
+* `eatonGrossman_bertrand_solved`: along any path of Nash equilibria a small subsidy lowers home
+  welfare and a small export tax raises it. `eatonGrossman_bertrand_exists`: the same from one
+  free-trade Nash equilibrium. `p > C'` is derived from (8.30), not assumed.
+* `branderSpencerEatonGrossman_solved`, `branderSpencerEatonGrossman_exists`: parts (a) and (b).
+* Instances: `eatonGrossman_bertrand_solved_example` (linear demand, constant marginal cost),
+  `eatonGrossman_bertrand_exists_example` (cubic costs, `dp/ds = -16/55`) and
+  `branderSpencerEatonGrossman_exists_example`.
+-/
+
+namespace Feenstra.QuotasSubsidies
+
+open Filter Topology Set
+open Feenstra.TariffsDumping Feenstra.TwoSectorModels
+
+/-- Feenstra (8.31), p. 290, `dp/ds = -x_p/π_pp < 0`, with the differentiability of the path proved:
+if the second-order condition `φ' + s ψ' < 0` holds on the open interval `D` for `s` near `s₀`, and
+`p(s) ∈ D` solves `φ(p) + s ψ(p) = 0` (`ψ = x_p`) near `s₀`, then `p` is differentiable at `s₀`. -/
+theorem equation_8_31_solved {φ φ' ψ ψ' p : ℝ → ℝ} {D : Set ℝ} {s0 : ℝ} (hDo : IsOpen D)
+    (hDc : Convex ℝ D) (hφ : ∀ a ∈ D, HasDerivAt φ (φ' a) a) (hψ : ∀ a ∈ D, HasDerivAt ψ (ψ' a) a)
+    (hsoc : ∀ᶠ s in 𝓝 s0, ∀ a ∈ D, φ' a + s * ψ' a < 0)
+    (hfoc : ∀ᶠ s in 𝓝 s0, p s ∈ D ∧ φ (p s) + s * ψ (p s) = 0) (hxp : ψ (p s0) < 0) :
+    HasDerivAt p (-ψ (p s0) / (φ' (p s0) + s0 * ψ' (p s0))) s0 ∧
+      -ψ (p s0) / (φ' (p s0) + s0 * ψ' (p s0)) < 0 := by
+  have h0 := hfoc.self_of_nhds.1
+  have hs := hsoc.self_of_nhds _ h0
+  have hH : ∀ s, ∀ a ∈ D, HasDerivAt (fun a => φ a + s * ψ a) (φ' a + s * ψ' a) a :=
+    fun s a ha => (hφ a ha).add ((hψ a ha).const_mul s)
+  have hsnd : DifferentiableAt ℝ (Prod.snd : ℝ × ℝ → ℝ) (s0, p s0) := differentiableAt_snd
+  have h := scalarPath_hasDerivAt_of_strictAntiOn
+    (F := fun v : ℝ × ℝ => φ v.2 + v.1 * ψ v.2) (D := D) (p := p) (t₀ := s0) (a := ψ (p s0))
+    (hDo.mem_nhds h0)
+    (hsoc.mono fun s hs => strictAntiOn_of_hasDerivAt_neg hDc (hH s) hs)
+    (fun a _ => continuousAt_const.add (continuousAt_id.mul continuousAt_const))
+    (hfoc.mono fun s hs => hs.1) (hfoc.mono fun s hs => hs.2)
+    ((DifferentiableAt.comp (s0, p s0) (g := φ) (hφ _ h0).differentiableAt hsnd).add
+      (differentiableAt_fst.mul
+        (DifferentiableAt.comp (s0, p s0) (g := ψ) (hψ _ h0).differentiableAt hsnd)))
+    ((((hasDerivAt_id s0).mul_const (ψ (p s0))).const_add (φ (p s0))).congr_deriv (one_mul _))
+    (hH s0 _ h0) hs.ne
+  rw [← neg_div] at h
+  exact ⟨h, div_neg_of_pos_of_neg (by linarith) hs⟩
+
+/-- Existence of the path of `equation_8_31_solved` near a best response `p₀` at `s₀`, and its
+uniqueness in `D`. -/
+theorem equation_8_31_exists {φ φ' ψ ψ' : ℝ → ℝ} {D : Set ℝ} {s0 p0 : ℝ} (hDo : IsOpen D)
+    (hDc : Convex ℝ D) (hφ : ∀ a ∈ D, HasDerivAt φ (φ' a) a) (hψ : ∀ a ∈ D, HasDerivAt ψ (ψ' a) a)
+    (hsoc : ∀ᶠ s in 𝓝 s0, ∀ a ∈ D, φ' a + s * ψ' a < 0) (hp0 : p0 ∈ D)
+    (h0 : φ p0 + s0 * ψ p0 = 0) (hxp : ψ p0 < 0) :
+    ∃ p : ℝ → ℝ, p s0 = p0 ∧ (∀ᶠ s in 𝓝 s0, p s ∈ D ∧ φ (p s) + s * ψ (p s) = 0) ∧
+      HasDerivAt p (-ψ p0 / (φ' p0 + s0 * ψ' p0)) s0 ∧
+      ∀ᶠ s in 𝓝 s0, ∀ a ∈ D, φ a + s * ψ a = 0 → a = p s := by
+  have hH : ∀ s, ∀ a ∈ D, HasDerivAt (fun a => φ a + s * ψ a) (φ' a + s * ψ' a) a :=
+    fun s a ha => (hφ a ha).add ((hψ a ha).const_mul s)
+  obtain ⟨p, h1, h2, -, h4⟩ := antitonePath_exists (F := fun s a => φ a + s * ψ a)
+    (D := fun _ => D) (t₀ := s0) (p₀ := p0)
+    (hsoc.mono fun s hs => strictAntiOn_of_hasDerivAt_neg hDc (hH s) hs)
+    (continuousAt_snd.eventually (hDo.mem_nhds hp0))
+    (Eventually.of_forall fun s a ha => (hH s a ha).continuousAt.continuousWithinAt)
+    (Eventually.of_forall fun a => continuousAt_const.add
+      (continuousAt_id.mul continuousAt_const)) h0
+  have h := (equation_8_31_solved hDo hDc hφ hψ hsoc h2 (by rwa [h1])).1
+  rw [h1] at h
+  exact ⟨p, h1, h2, h, h4⟩
+
+/-- Feenstra pp. 289–290, the equilibrium response of the home price to the subsidy, with the
+differentiability of the path and of the foreign reaction curve proved. On open intervals `D`, `E`
+of prices let the foreign second-order condition hold, the home one hold at `s = 0`, the determinant
+`Δ(s)` of the two first-order conditions be positive for `s` near `0` (stability, `r' r*' < 1`), and
+let the foreign firm have a best response in `E` to each `p ∈ D`. If `(p(s), p*(s)) ∈ D × E` solves
+(8.30), `Ψ + s x_p = 0`, and the foreign first-order condition `G = 0` near `s = 0`, then
+`dp/ds = -x_p/(π_pp(1 - r' r*')) < 0` and `dp*/ds = r*' dp/ds`, with `r*' = -G_p/G_{p*}`. -/
+theorem thirdMarketBertrand_equilibrium_dp_ds_solved {Ψ X G : ℝ × ℝ → ℝ}
+    {Ψ' X' G' : ℝ × ℝ → ℝ × ℝ →L[ℝ] ℝ} {D E : Set ℝ} {p ps : ℝ → ℝ} {rs' p' : ℝ}
+    (hDo : IsOpen D) (hDc : Convex ℝ D) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hΨ : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt Ψ (Ψ' (a, b)) (a, b))
+    (hX : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt X (X' (a, b)) (a, b))
+    (hG : ∀ a ∈ D, ∀ b ∈ E, HasFDerivAt G (G' (a, b)) (a, b))
+    (hsoc : ∀ a ∈ D, ∀ b ∈ E, Ψ' (a, b) (1, 0) < 0)
+    (hsocs : ∀ a ∈ D, ∀ b ∈ E, G' (a, b) (0, 1) < 0)
+    (hstab : ∀ᶠ s in 𝓝 0, ∀ a ∈ D, ∀ b ∈ E,
+      0 < (Ψ' (a, b) (1, 0) + s * X' (a, b) (1, 0)) * G' (a, b) (0, 1) -
+        (Ψ' (a, b) (0, 1) + s * X' (a, b) (0, 1)) * G' (a, b) (1, 0))
+    (hbr : ∀ a ∈ D, ∃ b ∈ E, G (a, b) = 0)
+    (hfoc : ∀ᶠ s in 𝓝 0, (p s ∈ D ∧ ps s ∈ E) ∧
+      Ψ (p s, ps s) + s * X (p s, ps s) = 0 ∧ G (p s, ps s) = 0)
+    (hxp : X (p 0, ps 0) < 0)
+    (hrs' : rs' = -G' (p 0, ps 0) (1, 0) / G' (p 0, ps 0) (0, 1))
+    (hp' : p' = -X (p 0, ps 0) / (Ψ' (p 0, ps 0) (1, 0) *
+      (1 - -Ψ' (p 0, ps 0) (0, 1) / Ψ' (p 0, ps 0) (1, 0) * rs'))) :
+    HasDerivAt p p' 0 ∧ p' < 0 ∧ HasDerivAt ps (rs' * p') 0 ∧
+      -Ψ' (p 0, ps 0) (0, 1) / Ψ' (p 0, ps 0) (1, 0) * rs' < 1 := by
+  have h0 := hfoc.self_of_nhds.1
+  have ha := hsoc _ h0.1 _ h0.2
+  have hd := hsocs _ h0.1 _ h0.2
+  have hΔ := hstab.self_of_nhds _ h0.1 _ h0.2
+  obtain ⟨h1, h2⟩ := thirdMarket_equilibriumPath_hasDerivAt hDo hDc hEo hEc hΨ hX hG hsocs
+    hstab hbr hfoc
+  simp only [zero_mul, add_zero] at hΔ h1 h2
+  have hst := (thirdMarket_stability_iff ha hd).2 hΔ
+  rw [← hrs'] at hst h2
+  have he : -(G' (p 0, ps 0) (0, 1) * X (p 0, ps 0)) / (Ψ' (p 0, ps 0) (1, 0) *
+      G' (p 0, ps 0) (0, 1) - Ψ' (p 0, ps 0) (0, 1) * G' (p 0, ps 0) (1, 0)) = p' := by
+    have hb : Ψ' (p 0, ps 0) (1, 0) * (1 - -Ψ' (p 0, ps 0) (0, 1) / Ψ' (p 0, ps 0) (1, 0) * rs') =
+        (Ψ' (p 0, ps 0) (1, 0) * G' (p 0, ps 0) (0, 1) -
+          Ψ' (p 0, ps 0) (0, 1) * G' (p 0, ps 0) (1, 0)) / G' (p 0, ps 0) (0, 1) := by
+      rw [hrs']
+      have := ha.ne
+      have := hd.ne
+      field_simp
+    rw [hp', hb, div_div_eq_mul_div]
+    ring
+  rw [he] at h1 h2
+  refine ⟨h1, ?_, h2, hst⟩
+  rw [hp']
+  exact div_neg_of_pos_of_neg (by linarith) (mul_neg_of_neg_of_pos ha (by linarith))
+
+/-- Data of the Bertrand duopoly in a third market, Feenstra p. 289: home demand `x(p, p*)` with
+partial derivatives `x1 = x_p`, `x2 = x_{p*}`, `x11`, `x12` those of `x_p`; foreign demand
+`xs = x*(p, p*)` with partials `xs1`, `xs2` and `xs21`, `xs22` those of `xs2 = x*_{p*}`; costs with
+first and second derivatives; and open ranges `D`, `E` of home and foreign prices. -/
+structure ThirdMarketBertrand where
+  x : ℝ → ℝ → ℝ
+  x1 : ℝ → ℝ → ℝ
+  x2 : ℝ → ℝ → ℝ
+  x11 : ℝ → ℝ → ℝ
+  x12 : ℝ → ℝ → ℝ
+  C : ℝ → ℝ
+  dC : ℝ → ℝ
+  d2C : ℝ → ℝ
+  xs : ℝ → ℝ → ℝ
+  xs1 : ℝ → ℝ → ℝ
+  xs2 : ℝ → ℝ → ℝ
+  xs21 : ℝ → ℝ → ℝ
+  xs22 : ℝ → ℝ → ℝ
+  Cs : ℝ → ℝ
+  dCs : ℝ → ℝ
+  d2Cs : ℝ → ℝ
+  D : Set ℝ
+  E : Set ℝ
+
+/-- Home marginal profit, the left side of (8.30): `x + (p + s) x_p - C'(x) x_p`. -/
+def ThirdMarketBertrand.homeMarginal (M : ThirdMarketBertrand) (s p ps : ℝ) : ℝ :=
+  M.x p ps + (p + s - M.dC (M.x p ps)) * M.x1 p ps
+
+/-- `π_pp = 2x_p + (p + s - C') x_pp - C'' x_p²`. -/
+def ThirdMarketBertrand.homeOwn (M : ThirdMarketBertrand) (s p ps : ℝ) : ℝ :=
+  2 * M.x1 p ps + (p + s - M.dC (M.x p ps)) * M.x11 p ps - M.d2C (M.x p ps) * M.x1 p ps ^ 2
+
+/-- `π_{pp*} = x_{p*} + (p + s - C') x_{pp*} - C'' x_p x_{p*}`. -/
+def ThirdMarketBertrand.homeCross (M : ThirdMarketBertrand) (s p ps : ℝ) : ℝ :=
+  M.x2 p ps + (p + s - M.dC (M.x p ps)) * M.x12 p ps - M.d2C (M.x p ps) * M.x1 p ps * M.x2 p ps
+
+/-- Foreign profit `p* x* - C*(x*)`. -/
+def ThirdMarketBertrand.foreignProfit (M : ThirdMarketBertrand) (p ps : ℝ) : ℝ :=
+  ps * M.xs p ps - M.Cs (M.xs p ps)
+
+/-- Foreign marginal profit `x* + (p* - C*'(x*)) x*_{p*}`. -/
+def ThirdMarketBertrand.foreignMarginal (M : ThirdMarketBertrand) (p ps : ℝ) : ℝ :=
+  M.xs p ps + (ps - M.dCs (M.xs p ps)) * M.xs2 p ps
+
+/-- `π*_{p*p*} = 2x*_{p*} + (p* - C*') x*_{p*p*} - C*'' x*_{p*}²`. -/
+def ThirdMarketBertrand.foreignOwn (M : ThirdMarketBertrand) (p ps : ℝ) : ℝ :=
+  2 * M.xs2 p ps + (ps - M.dCs (M.xs p ps)) * M.xs22 p ps - M.d2Cs (M.xs p ps) * M.xs2 p ps ^ 2
+
+/-- `π*_{p*p} = x*_p + (p* - C*') x*_{p*p} - C*'' x*_p x*_{p*}`; positive iff the foreign reaction
+curve slopes up. -/
+def ThirdMarketBertrand.foreignCross (M : ThirdMarketBertrand) (p ps : ℝ) : ℝ :=
+  M.xs1 p ps + (ps - M.dCs (M.xs p ps)) * M.xs21 p ps -
+    M.d2Cs (M.xs p ps) * M.xs1 p ps * M.xs2 p ps
+
+/-- The determinant `π_pp π*_{p*p*} - π_{pp*} π*_{p*p}`; it is positive iff `r' r*' < 1`, by
+`thirdMarket_stability_iff`, which follows from the elasticity conditions of Feenstra p. 289
+(`thirdMarketBertrand_stability_of_elasticities`). -/
+def ThirdMarketBertrand.stability (M : ThirdMarketBertrand) (s p ps : ℝ) : ℝ :=
+  M.homeOwn s p ps * M.foreignOwn p ps - M.homeCross s p ps * M.foreignCross p ps
+
+/-- Smoothness of demands and costs, both second-order conditions, and stability, on the range
+`D × E` of prices; those that involve the subsidy hold for `s` near `0`. -/
+structure ThirdMarketBertrand.Regular (M : ThirdMarketBertrand) : Prop where
+  isOpen_home : IsOpen M.D
+  convex_home : Convex ℝ M.D
+  isOpen_foreign : IsOpen M.E
+  convex_foreign : Convex ℝ M.E
+  demand : ThirdMarketSmoothOn M.x M.x1 M.x2 M.D M.E
+  demand_own : ThirdMarketSmoothOn M.x1 M.x11 M.x12 M.D M.E
+  demands : ThirdMarketSmoothOn M.xs M.xs1 M.xs2 M.D M.E
+  demands_own : ThirdMarketSmoothOn M.xs2 M.xs21 M.xs22 M.D M.E
+  cost : ∀ a ∈ M.D, ∀ b ∈ M.E, HasDerivAt M.C (M.dC (M.x a b)) (M.x a b)
+  cost2 : ∀ a ∈ M.D, ∀ b ∈ M.E, HasDerivAt M.dC (M.d2C (M.x a b)) (M.x a b)
+  costs : ∀ a ∈ M.D, ∀ b ∈ M.E, HasDerivAt M.Cs (M.dCs (M.xs a b)) (M.xs a b)
+  costs2 : ∀ a ∈ M.D, ∀ b ∈ M.E, HasDerivAt M.dCs (M.d2Cs (M.xs a b)) (M.xs a b)
+  soc : ∀ᶠ s in 𝓝 0, ∀ a ∈ M.D, ∀ b ∈ M.E, M.homeOwn s a b < 0
+  socs : ∀ a ∈ M.D, ∀ b ∈ M.E, M.foreignOwn a b < 0
+  stable : ∀ᶠ s in 𝓝 0, ∀ a ∈ M.D, ∀ b ∈ M.E, 0 < M.stability s a b
+
+/-- Bertrand–Nash equilibrium with export subsidy `s`, on the ranges `D`, `E` of prices: each firm's
+price maximises its profit given the other's (home profit is (8.29)). -/
+def ThirdMarketBertrand.IsNash (M : ThirdMarketBertrand) (s p ps : ℝ) : Prop :=
+  (p ∈ M.D ∧ ps ∈ M.E) ∧
+    (∀ a ∈ M.D,
+      thirdMarketBertrandProfit M.x M.C s a ps ≤ thirdMarketBertrandProfit M.x M.C s p ps) ∧
+    ∀ b ∈ M.E, M.foreignProfit p b ≤ M.foreignProfit p ps
+
+/-- The home marginal profit is differentiable with partials `π_pp`, `π_{pp*}`. -/
+theorem ThirdMarketBertrand.Regular.home_smooth {M : ThirdMarketBertrand} (H : M.Regular) (s : ℝ) :
+    ThirdMarketSmoothOn (M.homeMarginal s) (M.homeOwn s) (M.homeCross s) M.D M.E := by
+  intro a ha b hb
+  have hfst := hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have hc := (H.cost2 a ha b hb).comp_hasFDerivAt (a, b) (H.demand a ha b hb)
+  have h := (H.demand a ha b hb).add
+    (((hfst.add_const s).sub hc).mul (H.demand_own a ha b hb))
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketBertrand.homeOwn]
+    ring
+  · simp [ThirdMarketBertrand.homeCross]
+    ring
+
+/-- The foreign marginal profit is differentiable with partials `π*_{p*p}`, `π*_{p*p*}`. -/
+theorem ThirdMarketBertrand.Regular.foreign_smooth {M : ThirdMarketBertrand} (H : M.Regular) :
+    ThirdMarketSmoothOn M.foreignMarginal M.foreignCross M.foreignOwn M.D M.E := by
+  intro a ha b hb
+  have hsnd := hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (a, b))
+  have hc := (H.costs2 a ha b hb).comp_hasFDerivAt (a, b) (H.demands a ha b hb)
+  have h := (H.demands a ha b hb).add ((hsnd.sub hc).mul (H.demands_own a ha b hb))
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketBertrand.foreignCross]
+    ring
+  · simp [ThirdMarketBertrand.foreignOwn]
+    ring
+
+/-- The foreign firm's best responses in `E` are the solutions of its first-order condition. -/
+theorem ThirdMarketBertrand.Regular.foreign_max_iff {M : ThirdMarketBertrand} (H : M.Regular)
+    {p ps : ℝ} (hp : p ∈ M.D) (hps : ps ∈ M.E) :
+    (∀ b ∈ M.E, M.foreignProfit p b ≤ M.foreignProfit p ps) ↔ M.foreignMarginal p ps = 0 := by
+  refine thirdMarket_max_iff (f' := fun b => M.foreignMarginal p b)
+    (f'' := fun b => M.foreignOwn p b) H.isOpen_foreign H.convex_foreign (fun b hb => ?_)
+    (fun b hb => (H.foreign_smooth.partials hp hb).2) (fun b hb => H.socs p hp b hb) hps
+  have hd := (H.demands.partials hp hb).2
+  have h := ((hasDerivAt_id b).mul hd).sub ((H.costs p hp b hb).comp b hd)
+  refine h.congr_deriv ?_
+  simp only [id, ThirdMarketBertrand.foreignMarginal]
+  ring
+
+/-- Feenstra (8.30), p. 289, and its foreign counterpart: for a subsidy `s` at which the home
+second-order condition holds, the Nash equilibria are the solutions of the two first-order
+conditions. -/
+theorem ThirdMarketBertrand.isNash_iff {M : ThirdMarketBertrand} (H : M.Regular) {s p ps : ℝ}
+    (hsoc : ∀ a ∈ M.D, ∀ b ∈ M.E, M.homeOwn s a b < 0) :
+    M.IsNash s p ps ↔ (p ∈ M.D ∧ ps ∈ M.E) ∧ M.homeMarginal s p ps = 0 ∧
+      M.foreignMarginal p ps = 0 := by
+  refine and_congr_right fun ⟨hp, hps⟩ => and_congr ?_ (H.foreign_max_iff hp hps)
+  refine thirdMarket_max_iff (f' := fun a => M.homeMarginal s a ps)
+    (f'' := fun a => M.homeOwn s a ps) H.isOpen_home H.convex_home (fun a ha => ?_)
+    (fun a ha => ((H.home_smooth s).partials ha hps).1) (fun a ha => hsoc a ha ps hps) hp
+  have hd := (H.demand.partials ha hps).1
+  have h := (((hasDerivAt_id a).add_const s).mul hd).sub ((H.cost a ha ps hps).comp a hd)
+  refine h.congr_deriv ?_
+  simp only [id, ThirdMarketBertrand.homeMarginal]
+  ring
+
+/-- Welfare (8.32) as a function of `(p, p*)`: its partials are the home marginal profit at `s = 0`
+and `(p - C') x_{p*}`. -/
+theorem ThirdMarketBertrand.Regular.welfare_hasFDerivAt {M : ThirdMarketBertrand} (H : M.Regular)
+    {p ps : ℝ} (hp : p ∈ M.D) (hps : ps ∈ M.E) :
+    HasFDerivAt (fun v : ℝ × ℝ => thirdMarketBertrandProfit M.x M.C 0 v.1 v.2)
+      (M.homeMarginal 0 p ps • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        ((p - M.dC (M.x p ps)) * M.x2 p ps) • ContinuousLinearMap.snd ℝ ℝ ℝ) (p, ps) := by
+  have hfst := hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (p, ps))
+  have hd := H.demand p hp ps hps
+  have h := ((hfst.add_const 0).mul hd).sub
+    ((H.cost p hp ps hps).comp_hasFDerivAt (p, ps) hd)
+  refine h.congr_fderiv ?_
+  ext
+  · simp [ThirdMarketBertrand.homeMarginal]
+    ring
+  · simp
+    ring
+
+/-- The home first-order condition is linear in the subsidy: `π_p(s) = π_p(0) + s x_p`. -/
+theorem ThirdMarketBertrand.homeMarginal_eq (M : ThirdMarketBertrand) (s p ps : ℝ) :
+    M.homeMarginal s p ps = M.homeMarginal 0 p ps + s * M.x1 p ps := by
+  unfold ThirdMarketBertrand.homeMarginal
+  ring
+
+/-- The stability determinant written with the derivatives of `π_p(0)` and of `x_p`. -/
+theorem ThirdMarketBertrand.stability_eq (M : ThirdMarketBertrand) (s p ps : ℝ) :
+    M.stability s p ps = (M.homeOwn 0 p ps + s * M.x11 p ps) * M.foreignOwn p ps -
+      (M.homeCross 0 p ps + s * M.x12 p ps) * M.foreignCross p ps := by
+  unfold ThirdMarketBertrand.stability ThirdMarketBertrand.homeOwn ThirdMarketBertrand.homeCross
+  ring
+
+/-- **Theorem (Eaton and Grossman 1986), part (b)**, Feenstra p. 291, from primitives and
+equilibrium only. Let demands and costs satisfy the second-order conditions and stability on the
+range `D × E` of prices (`ThirdMarketBertrand.Regular`), let the foreign firm have a best response
+in `E` to every `p ∈ D`, and let `(p(s), p*(s))` be a Nash equilibrium for each subsidy `s` near
+`0`. If at free trade home sales are positive, `x_p < 0 < x_{p*}` and the foreign reaction curve
+slopes up, then both prices fall with the subsidy, a small subsidy lowers home welfare (8.32) and a
+small export tax raises it. Neither continuity nor differentiability of the path or of the reaction
+curves is assumed, and `p > C'` is derived. -/
+theorem eatonGrossman_bertrand_solved {M : ThirdMarketBertrand} (H : M.Regular) {p ps : ℝ → ℝ}
+    (hbr : ∀ a ∈ M.D, ∃ b ∈ M.E, ∀ b' ∈ M.E, M.foreignProfit a b' ≤ M.foreignProfit a b)
+    (hN : ∀ᶠ s in 𝓝 0, M.IsNash s (p s) (ps s)) (hx0 : 0 < M.x (p 0) (ps 0))
+    (hx1 : M.x1 (p 0) (ps 0) < 0) (hx2 : 0 < M.x2 (p 0) (ps 0))
+    (hup : 0 < M.foreignCross (p 0) (ps 0)) :
+    (HasDerivAt p (-(M.foreignOwn (p 0) (ps 0) * M.x1 (p 0) (ps 0)) /
+          M.stability 0 (p 0) (ps 0)) 0 ∧
+        -(M.foreignOwn (p 0) (ps 0) * M.x1 (p 0) (ps 0)) / M.stability 0 (p 0) (ps 0) < 0) ∧
+      (HasDerivAt ps (M.foreignCross (p 0) (ps 0) * M.x1 (p 0) (ps 0) /
+          M.stability 0 (p 0) (ps 0)) 0 ∧
+        M.foreignCross (p 0) (ps 0) * M.x1 (p 0) (ps 0) / M.stability 0 (p 0) (ps 0) < 0) ∧
+      ∃ ε > 0,
+        (∀ s, 0 < s → s < ε → thirdMarketBertrandWelfare M.x M.C s (p s) (ps s) <
+          thirdMarketBertrandWelfare M.x M.C 0 (p 0) (ps 0)) ∧
+        (∀ s, -ε < s → s < 0 → thirdMarketBertrandWelfare M.x M.C 0 (p 0) (ps 0) <
+          thirdMarketBertrandWelfare M.x M.C s (p s) (ps s)) := by
+  have hfoc : ∀ᶠ s in 𝓝 0, (p s ∈ M.D ∧ ps s ∈ M.E) ∧
+      M.homeMarginal 0 (p s) (ps s) + s * M.x1 (p s) (ps s) = 0 ∧
+      M.foreignMarginal (p s) (ps s) = 0 := by
+    filter_upwards [hN, H.soc] with s hs hsoc
+    rw [← ThirdMarketBertrand.homeMarginal_eq]
+    exact (ThirdMarketBertrand.isNash_iff H hsoc).1 hs
+  obtain ⟨⟨hD, hE⟩, h0, -⟩ := hfoc.self_of_nhds
+  rw [zero_mul, add_zero] at h0
+  have hst := H.stable.self_of_nhds _ hD _ hE
+  have hso := H.socs _ hD _ hE
+  obtain ⟨h1, h2⟩ := thirdMarket_smoothPath_hasDerivAt (s₀ := 0)
+    (Δ := M.stability 0 (p 0) (ps 0)) H.isOpen_home
+    H.convex_home H.isOpen_foreign H.convex_foreign (H.home_smooth 0)
+    H.demand_own H.foreign_smooth H.socs
+    (H.stable.mono fun s hs a ha b hb => by
+      rw [← ThirdMarketBertrand.stability_eq]
+      exact hs a ha b hb)
+    (fun a ha => by
+      obtain ⟨b, hb, h⟩ := hbr a ha
+      exact ⟨b, hb, (H.foreign_max_iff ha hb).1 h⟩)
+    hfoc (M.stability_eq 0 (p 0) (ps 0))
+  have hneg : M.foreignCross (p 0) (ps 0) * M.x1 (p 0) (ps 0) / M.stability 0 (p 0) (ps 0) < 0 :=
+    div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hup hx1) hst
+  have hneg' : -(M.foreignOwn (p 0) (ps 0) * M.x1 (p 0) (ps 0)) / M.stability 0 (p 0) (ps 0) < 0 :=
+    div_neg_of_neg_of_pos (neg_neg_of_pos (mul_pos_of_neg_of_neg hso hx1)) hst
+  refine ⟨⟨h1, hneg'⟩, ⟨h2, hneg⟩, ?_⟩
+  have hmarkup : 0 < p 0 - M.dC (M.x (p 0) (ps 0)) := by
+    unfold ThirdMarketBertrand.homeMarginal at h0
+    rw [add_zero] at h0
+    by_contra hc
+    have := mul_nonneg_of_nonpos_of_nonpos (not_lt.1 hc) hx1.le
+    linarith
+  have hW := H.welfare_hasFDerivAt hD hE
+  rw [h0] at hW
+  obtain ⟨ε, hε, h3, h4⟩ := thirdMarket_local_decrease
+    (thirdMarket_welfarePath_hasDerivAt hW h1 h2)
+    (mul_neg_of_pos_of_neg (mul_pos hmarkup hx2) hneg)
+  refine ⟨ε, hε, fun s hs hsε => ?_, fun s hs hs0 => ?_⟩
+  · rw [equation_8_32, equation_8_32]
+    exact h3 s hs (by linarith)
+  · rw [equation_8_32, equation_8_32]
+    exact h4 s (by linarith) hs0
+
+/-- **Theorem (Eaton and Grossman 1986), part (b)**, Feenstra p. 291, from one free-trade Nash
+equilibrium `(p₀, p₀*)` only: with demands and costs as in `eatonGrossman_bertrand_solved` (the
+foreign best responses need not be assumed to exist), a path of Nash equilibria exists for
+subsidies near `0`, it is the only one with home prices within `δ` of `p₀`, both prices fall with
+the subsidy, a small subsidy lowers home welfare and a small export tax raises it. -/
+theorem eatonGrossman_bertrand_exists {M : ThirdMarketBertrand} (H : M.Regular) {p0 ps0 : ℝ}
+    (h0 : M.IsNash 0 p0 ps0) (hx0 : 0 < M.x p0 ps0) (hx1 : M.x1 p0 ps0 < 0)
+    (hx2 : 0 < M.x2 p0 ps0) (hup : 0 < M.foreignCross p0 ps0) :
+    ∃ p ps : ℝ → ℝ, p 0 = p0 ∧ ps 0 = ps0 ∧ (∀ᶠ s in 𝓝 0, M.IsNash s (p s) (ps s)) ∧
+      (∃ δ > 0, ∀ᶠ s in 𝓝 0, ∀ a b, |a - p0| < δ → M.IsNash s a b → a = p s ∧ b = ps s) ∧
+      (HasDerivAt p (-(M.foreignOwn p0 ps0 * M.x1 p0 ps0) / M.stability 0 p0 ps0) 0 ∧
+        -(M.foreignOwn p0 ps0 * M.x1 p0 ps0) / M.stability 0 p0 ps0 < 0) ∧
+      (HasDerivAt ps (M.foreignCross p0 ps0 * M.x1 p0 ps0 / M.stability 0 p0 ps0) 0 ∧
+        M.foreignCross p0 ps0 * M.x1 p0 ps0 / M.stability 0 p0 ps0 < 0) ∧
+      ∃ ε > 0,
+        (∀ s, 0 < s → s < ε → thirdMarketBertrandWelfare M.x M.C s (p s) (ps s) <
+          thirdMarketBertrandWelfare M.x M.C 0 (p 0) (ps 0)) ∧
+        (∀ s, -ε < s → s < 0 → thirdMarketBertrandWelfare M.x M.C 0 (p 0) (ps 0) <
+          thirdMarketBertrandWelfare M.x M.C s (p s) (ps s)) := by
+  obtain ⟨⟨hD, hE⟩, e1, e2⟩ := (ThirdMarketBertrand.isNash_iff H H.soc.self_of_nhds).1 h0
+  obtain ⟨δ, hδ, hsub, hbr, p, ps, hp, hps, hfoc, huniq⟩ := thirdMarket_smoothPath_exists
+    (s₀ := 0) H.isOpen_home H.isOpen_foreign H.convex_foreign (H.home_smooth 0)
+    H.demand_own H.foreign_smooth H.socs
+    (H.stable.mono fun s hs a ha b hb => by
+      rw [← ThirdMarketBertrand.stability_eq]
+      exact hs a ha b hb) hD hE (by simpa using e1) e2
+  set M' : ThirdMarketBertrand := { M with D := Ioo (p0 - δ) (p0 + δ) } with hM'
+  have H' : M'.Regular :=
+    { isOpen_home := isOpen_Ioo
+      convex_home := convex_Ioo _ _
+      isOpen_foreign := H.isOpen_foreign
+      convex_foreign := H.convex_foreign
+      demand := H.demand.mono hsub
+      demand_own := H.demand_own.mono hsub
+      demands := H.demands.mono hsub
+      demands_own := H.demands_own.mono hsub
+      cost := fun a ha => H.cost a (hsub ha)
+      cost2 := fun a ha => H.cost2 a (hsub ha)
+      costs := fun a ha => H.costs a (hsub ha)
+      costs2 := fun a ha => H.costs2 a (hsub ha)
+      soc := H.soc.mono fun s hs a ha => hs a (hsub ha)
+      socs := fun a ha => H.socs a (hsub ha)
+      stable := H.stable.mono fun s hs a ha => hs a (hsub ha) }
+  have key := eatonGrossman_bertrand_solved H' (p := p) (ps := ps)
+    (fun a ha => by
+      obtain ⟨b, hb, h⟩ := hbr a ha
+      exact ⟨b, hb, (H'.foreign_max_iff ha hb).2 h⟩)
+    (by
+      filter_upwards [hfoc, H'.soc] with s hs hsoc
+      exact (ThirdMarketBertrand.isNash_iff H' hsoc).2
+        ⟨hs.1, (M.homeMarginal_eq s _ _).trans hs.2.1, hs.2.2⟩)
+    (by rwa [hp, hps]) (by rwa [hp, hps]) (by rwa [hp, hps]) (by rwa [hp, hps])
+  have hN : ∀ᶠ s in 𝓝 0, M.IsNash s (p s) (ps s) := by
+    filter_upwards [hfoc, H.soc] with s hs hsoc
+    exact (ThirdMarketBertrand.isNash_iff H hsoc).2
+      ⟨⟨hsub hs.1.1, hs.1.2⟩, (M.homeMarginal_eq s _ _).trans hs.2.1, hs.2.2⟩
+  refine ⟨p, ps, hp, hps, hN, ⟨δ, hδ, ?_⟩, ?_⟩
+  · filter_upwards [huniq, H.soc] with s hs hsoc a b ha hab
+    obtain ⟨⟨-, hb⟩, e3, e4⟩ := (ThirdMarketBertrand.isNash_iff H hsoc).1 hab
+    rw [abs_lt] at ha
+    exact hs a ⟨by linarith, by linarith⟩ b hb ((M.homeMarginal_eq s _ _).symm.trans e3) e4
+  · rw [hp, hps] at key
+    rw [hp, hps]
+    exact key
+
+/-- **Theorem (Brander and Spencer 1985; Eaton and Grossman 1986)**, Feenstra p. 291, from
+primitives and equilibrium only. (a) For any path of Cournot–Nash equilibria under export subsidies,
+with the second-order conditions, stability, `p_{x*} < 0` and a downward-sloping foreign reaction
+curve, a small export subsidy raises home welfare. (b) For any path of Bertrand–Nash equilibria,
+with the second-order conditions, stability, `x_p < 0 < x_{p*}` and an upward-sloping foreign
+reaction curve, a small export tax raises home welfare. No path or reaction curve is assumed
+continuous or differentiable. -/
+theorem branderSpencerEatonGrossman_solved
+    -- Cournot
+    {M : ThirdMarketCournot} (H : M.Regular) {x xs : ℝ → ℝ}
+    (hbr : ∀ a ∈ M.D, ∃ b ∈ M.E, ∀ b' ∈ M.E, M.foreignProfit a b' ≤ M.foreignProfit a b)
+    (hN : ∀ᶠ s in 𝓝 0, M.IsNash s (x s) (xs s)) (hx0 : 0 < x 0) (hp2 : M.p2 (x 0) (xs 0) < 0)
+    (hdown : M.foreignCross (x 0) (xs 0) < 0)
+    -- Bertrand
+    {B : ThirdMarketBertrand} (HB : B.Regular) {p ps : ℝ → ℝ}
+    (hbrB : ∀ a ∈ B.D, ∃ b ∈ B.E, ∀ b' ∈ B.E, B.foreignProfit a b' ≤ B.foreignProfit a b)
+    (hNB : ∀ᶠ s in 𝓝 0, B.IsNash s (p s) (ps s)) (hxB : 0 < B.x (p 0) (ps 0))
+    (hx1 : B.x1 (p 0) (ps 0) < 0) (hx2 : 0 < B.x2 (p 0) (ps 0))
+    (hup : 0 < B.foreignCross (p 0) (ps 0)) :
+    (∃ ε > 0, ∀ s, 0 < s → s < ε →
+      thirdMarketCournotWelfare M.p M.C 0 (x 0) (xs 0) <
+        thirdMarketCournotWelfare M.p M.C s (x s) (xs s)) ∧
+    (∃ ε > 0, ∀ s, -ε < s → s < 0 → thirdMarketBertrandWelfare B.x B.C 0 (p 0) (ps 0) <
+        thirdMarketBertrandWelfare B.x B.C s (p s) (ps s)) := by
+  obtain ⟨-, -, ε, hε, -, h⟩ := eatonGrossman_bertrand_solved HB hbrB hNB hxB hx1 hx2 hup
+  exact ⟨(branderSpencer_cournot_solved H hbr hN hx0 hp2 hdown).2.2, ε, hε, h⟩
+
+/-- **Theorem (Brander and Spencer 1985; Eaton and Grossman 1986)**, Feenstra p. 291, from one
+free-trade equilibrium in each case. (a) Through a free-trade Cournot–Nash equilibrium there is a
+path of Nash equilibria along which a small export subsidy raises home welfare. (b) Through a
+free-trade Bertrand–Nash equilibrium there is a path of Nash equilibria along which a small export
+tax raises home welfare. -/
+theorem branderSpencerEatonGrossman_exists
+    -- Cournot
+    {M : ThirdMarketCournot} (H : M.Regular) {x0 xs0 : ℝ} (h0 : M.IsNash 0 x0 xs0)
+    (hx0 : 0 < x0) (hp2 : M.p2 x0 xs0 < 0) (hdown : M.foreignCross x0 xs0 < 0)
+    -- Bertrand
+    {B : ThirdMarketBertrand} (HB : B.Regular) {p0 ps0 : ℝ} (h0B : B.IsNash 0 p0 ps0)
+    (hxB : 0 < B.x p0 ps0) (hx1 : B.x1 p0 ps0 < 0) (hx2 : 0 < B.x2 p0 ps0)
+    (hup : 0 < B.foreignCross p0 ps0) :
+    (∃ x xs : ℝ → ℝ, x 0 = x0 ∧ xs 0 = xs0 ∧ (∀ᶠ s in 𝓝 0, M.IsNash s (x s) (xs s)) ∧
+      ∃ ε > 0, ∀ s, 0 < s → s < ε → thirdMarketCournotWelfare M.p M.C 0 (x 0) (xs 0) <
+        thirdMarketCournotWelfare M.p M.C s (x s) (xs s)) ∧
+    (∃ p ps : ℝ → ℝ, p 0 = p0 ∧ ps 0 = ps0 ∧ (∀ᶠ s in 𝓝 0, B.IsNash s (p s) (ps s)) ∧
+      ∃ ε > 0, ∀ s, -ε < s → s < 0 → thirdMarketBertrandWelfare B.x B.C 0 (p 0) (ps 0) <
+        thirdMarketBertrandWelfare B.x B.C s (p s) (ps s)) := by
+  obtain ⟨x, xs, hx, hxs, hN, -, -, -, h⟩ := branderSpencer_cournot_exists H h0 hx0 hp2 hdown
+  obtain ⟨p, ps, hp, hps, hNB, -, -, -, ε, hε, -, hB⟩ :=
+    eatonGrossman_bertrand_exists HB h0B hxB hx1 hx2 hup
+  exact ⟨⟨x, xs, hx, hxs, hN, h⟩, p, ps, hp, hps, hNB, ε, hε, hB⟩
+
+/-- The linear model with demands `x = a - p + d p*`, `x* = a - p* + d p` and marginal cost `c` in
+both countries, on prices above `c`. -/
+def thirdMarketBertrandLinModel (a c d : ℝ) : ThirdMarketBertrand where
+  x := thirdMarketBertrandLinX a d
+  x1 := fun _ _ => -1
+  x2 := fun _ _ => d
+  x11 := fun _ _ => 0
+  x12 := fun _ _ => 0
+  C := fun q => c * q
+  dC := fun _ => c
+  d2C := fun _ => 0
+  xs := fun p ps => thirdMarketBertrandLinX a d ps p
+  xs1 := fun _ _ => d
+  xs2 := fun _ _ => -1
+  xs21 := fun _ _ => 0
+  xs22 := fun _ _ => 0
+  Cs := fun q => c * q
+  dCs := fun _ => c
+  d2Cs := fun _ => 0
+  D := Ioi c
+  E := Ioi c
+
+/-- The linear demands are smooth. -/
+theorem thirdMarketBertrandLinX_smooth (a d : ℝ) (D E : Set ℝ) :
+    ThirdMarketSmoothOn (thirdMarketBertrandLinX a d) (fun _ _ => -1) (fun _ _ => d) D E ∧
+      ThirdMarketSmoothOn (fun p ps => thirdMarketBertrandLinX a d ps p) (fun _ _ => d)
+        (fun _ _ => -1) D E := by
+  constructor <;> intro u hu v hv
+  · have h := thirdMarketSmoothOn_bilinear a (-1) d 0 D E u hu v hv
+    refine (h.congr_fderiv (by simp)).congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
+    simp only [thirdMarketBertrandLinX]
+    ring
+  · have h := thirdMarketSmoothOn_bilinear a d (-1) 0 D E u hu v hv
+    refine (h.congr_fderiv (by simp)).congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
+    simp only [thirdMarketBertrandLinX]
+    ring
+
+/-- For `0 < d < 1` the linear model satisfies all conditions of `ThirdMarketBertrand.Regular`. -/
+theorem thirdMarketBertrandLinModel_regular {a c d : ℝ} (hd0 : 0 < d) (hd1 : d < 1) :
+    (thirdMarketBertrandLinModel a c d).Regular where
+  isOpen_home := isOpen_Ioi
+  convex_home := convex_Ioi _
+  isOpen_foreign := isOpen_Ioi
+  convex_foreign := convex_Ioi _
+  demand := (thirdMarketBertrandLinX_smooth a d _ _).1
+  demand_own := thirdMarketSmoothOn_const _ _ _
+  demands := (thirdMarketBertrandLinX_smooth a d _ _).2
+  demands_own := thirdMarketSmoothOn_const _ _ _
+  cost := fun _ _ _ _ => ((hasDerivAt_id _).const_mul c).congr_deriv (mul_one c)
+  cost2 := fun _ _ _ _ => hasDerivAt_const _ c
+  costs := fun _ _ _ _ => ((hasDerivAt_id _).const_mul c).congr_deriv (mul_one c)
+  costs2 := fun _ _ _ _ => hasDerivAt_const _ c
+  soc := Eventually.of_forall fun s u _ v _ => by
+    norm_num [ThirdMarketBertrand.homeOwn, thirdMarketBertrandLinModel]
+  socs := fun u _ v _ => by
+    norm_num [ThirdMarketBertrand.foreignOwn, thirdMarketBertrandLinModel]
+  stable := Eventually.of_forall fun s u _ v _ => by
+    simp only [ThirdMarketBertrand.stability, ThirdMarketBertrand.homeOwn,
+      ThirdMarketBertrand.foreignOwn, ThirdMarketBertrand.homeCross,
+      ThirdMarketBertrand.foreignCross, thirdMarketBertrandLinModel]
+    nlinarith
+
+/-- An instance of `eatonGrossman_bertrand_solved`: in the linear model with `0 < d < 1` and
+`0 ≤ c < a`, for any path of Nash equilibria, `dp/ds = -2/(4 - d²)`, a small subsidy lowers home
+welfare and a small export tax raises it. That there is such a path is part of the statement:
+`p = ((2 + d)(a + c) - 2s)/(4 - d²)`, `p* = (a + c + d p)/2`. -/
+theorem eatonGrossman_bertrand_solved_example {a c d : ℝ} (hd0 : 0 < d) (hd1 : d < 1) (hc : 0 ≤ c)
+    (hca : c < a) :
+    (∀ᶠ s in 𝓝 0, (thirdMarketBertrandLinModel a c d).IsNash s
+        (((2 + d) * (a + c) - 2 * s) / (4 - d ^ 2))
+        ((a + c + d * (((2 + d) * (a + c) - 2 * s) / (4 - d ^ 2))) / 2)) ∧
+      ∀ p ps : ℝ → ℝ, (∀ᶠ s in 𝓝 0, (thirdMarketBertrandLinModel a c d).IsNash s (p s) (ps s)) →
+        HasDerivAt p (-2 / (4 - d ^ 2)) 0 ∧ ∃ ε > 0,
+          (∀ s, 0 < s → s < ε →
+            thirdMarketBertrandWelfare (thirdMarketBertrandLinX a d) (fun q => c * q) s
+                (p s) (ps s) <
+              thirdMarketBertrandWelfare (thirdMarketBertrandLinX a d) (fun q => c * q) 0
+                (p 0) (ps 0)) ∧
+          (∀ s, -ε < s → s < 0 →
+            thirdMarketBertrandWelfare (thirdMarketBertrandLinX a d) (fun q => c * q) 0
+                (p 0) (ps 0) <
+              thirdMarketBertrandWelfare (thirdMarketBertrandLinX a d) (fun q => c * q) s
+                (p s) (ps s)) := by
+  have H := thirdMarketBertrandLinModel_regular (a := a) (c := c) hd0 hd1
+  have h4 : 0 < 4 - d ^ 2 := by nlinarith
+  have hbr : ∀ u, c < u → c < (a + c + d * u) / 2 := fun u hu => by
+    nlinarith [mul_pos hd0 (lt_of_le_of_lt hc hu)]
+  refine ⟨?_, fun p ps hN => ?_⟩
+  · have hcont : ContinuousAt (fun s : ℝ => ((2 + d) * (a + c) - 2 * s) / (4 - d ^ 2)) 0 := by
+      fun_prop
+    have hp0 : c < ((2 + d) * (a + c) - 2 * 0) / (4 - d ^ 2) := by
+      rw [lt_div_iff₀ h4]
+      nlinarith [mul_pos hd0 hd0]
+    filter_upwards [hcont.eventually (lt_mem_nhds hp0), H.soc] with s hs hsoc
+    refine (ThirdMarketBertrand.isNash_iff H hsoc).2 ⟨⟨hs, hbr _ hs⟩, ?_, ?_⟩
+    · simp only [ThirdMarketBertrand.homeMarginal, thirdMarketBertrandLinModel,
+        thirdMarketBertrandLinX]
+      have := h4.ne'
+      field_simp
+      ring
+    · simp only [ThirdMarketBertrand.foreignMarginal, thirdMarketBertrandLinModel,
+        thirdMarketBertrandLinX]
+      ring
+  · obtain ⟨⟨hD, hE⟩, e1, -⟩ :=
+      (ThirdMarketBertrand.isNash_iff H H.soc.self_of_nhds).1 hN.self_of_nhds
+    have hD' : c < p 0 := hD
+    obtain ⟨⟨h1, -⟩, -, h3⟩ := eatonGrossman_bertrand_solved H
+      (fun u hu => ⟨(a + c + d * u) / 2, hbr u hu, (H.foreign_max_iff hu (hbr u hu)).2 (by
+        simp only [ThirdMarketBertrand.foreignMarginal, thirdMarketBertrandLinModel,
+          thirdMarketBertrandLinX]
+        ring)⟩) hN
+      (by
+        simp only [ThirdMarketBertrand.homeMarginal, thirdMarketBertrandLinModel] at e1 ⊢
+        linarith)
+      (by norm_num [thirdMarketBertrandLinModel]) hd0
+      (by simpa [ThirdMarketBertrand.foreignCross, thirdMarketBertrandLinModel] using hd0)
+    refine ⟨h1.congr_deriv ?_, h3⟩
+    simp only [ThirdMarketBertrand.stability, ThirdMarketBertrand.homeOwn,
+      ThirdMarketBertrand.foreignOwn, ThirdMarketBertrand.homeCross,
+      ThirdMarketBertrand.foreignCross, thirdMarketBertrandLinModel]
+    congr 1 <;> ring
+
+/-- A nonlinear model: demands `x = 2 - p + p*/2`, `x* = 2 - p* + p/2` and costs `q³/3` in both
+countries, on prices in `(1, 5/2)`, where both demands are positive. -/
+noncomputable def thirdMarketBertrandCubicModel : ThirdMarketBertrand where
+  x := thirdMarketBertrandLinX 2 (1 / 2)
+  x1 := fun _ _ => -1
+  x2 := fun _ _ => 1 / 2
+  x11 := fun _ _ => 0
+  x12 := fun _ _ => 0
+  C := fun q => q ^ 3 / 3
+  dC := fun q => q ^ 2
+  d2C := fun q => 2 * q
+  xs := fun p ps => thirdMarketBertrandLinX 2 (1 / 2) ps p
+  xs1 := fun _ _ => 1 / 2
+  xs2 := fun _ _ => -1
+  xs21 := fun _ _ => 0
+  xs22 := fun _ _ => 0
+  Cs := fun q => q ^ 3 / 3
+  dCs := fun q => q ^ 2
+  d2Cs := fun q => 2 * q
+  D := Ioo 1 (5 / 2)
+  E := Ioo 1 (5 / 2)
+
+/-- The nonlinear model satisfies all conditions of `ThirdMarketBertrand.Regular`. -/
+theorem thirdMarketBertrandCubicModel_regular : thirdMarketBertrandCubicModel.Regular where
+  isOpen_home := isOpen_Ioo
+  convex_home := convex_Ioo _ _
+  isOpen_foreign := isOpen_Ioo
+  convex_foreign := convex_Ioo _ _
+  demand := (thirdMarketBertrandLinX_smooth 2 (1 / 2) _ _).1
+  demand_own := thirdMarketSmoothOn_const _ _ _
+  demands := (thirdMarketBertrandLinX_smooth 2 (1 / 2) _ _).2
+  demands_own := thirdMarketSmoothOn_const _ _ _
+  cost := fun _ _ _ _ => (thirdMarket_cubicCost_hasDerivAt _).1
+  cost2 := fun _ _ _ _ => (thirdMarket_cubicCost_hasDerivAt _).2
+  costs := fun _ _ _ _ => (thirdMarket_cubicCost_hasDerivAt _).1
+  costs2 := fun _ _ _ _ => (thirdMarket_cubicCost_hasDerivAt _).2
+  soc := Eventually.of_forall fun s u hu v hv => by
+    have h1 : 1 < v := hv.1
+    have h2 : u < 5 / 2 := hu.2
+    simp only [ThirdMarketBertrand.homeOwn, thirdMarketBertrandCubicModel, thirdMarketBertrandLinX]
+    linarith
+  socs := fun u hu v hv => by
+    have h1 : 1 < u := hu.1
+    have h2 : v < 5 / 2 := hv.2
+    simp only [ThirdMarketBertrand.foreignOwn, thirdMarketBertrandCubicModel,
+      thirdMarketBertrandLinX]
+    linarith
+  stable := Eventually.of_forall fun s u hu v hv => by
+    have h1 : 0 < 2 - u + 1 / 2 * v := by linarith [hu.2, hv.1]
+    have h2 : 0 < 2 - v + 1 / 2 * u := by linarith [hv.2, hu.1]
+    simp only [ThirdMarketBertrand.stability, ThirdMarketBertrand.homeOwn,
+      ThirdMarketBertrand.foreignOwn, ThirdMarketBertrand.homeCross,
+      ThirdMarketBertrand.foreignCross, thirdMarketBertrandCubicModel, thirdMarketBertrandLinX]
+    nlinarith [mul_pos h1 h2]
+
+/-- `p = p* = 2` is a free-trade Nash equilibrium of the nonlinear model. -/
+theorem thirdMarketBertrandCubicModel_nash : thirdMarketBertrandCubicModel.IsNash 0 2 2 := by
+  have H := thirdMarketBertrandCubicModel_regular
+  refine (ThirdMarketBertrand.isNash_iff H H.soc.self_of_nhds).2 ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  · change (2 : ℝ) ∈ Ioo 1 (5 / 2)
+    constructor <;> norm_num
+  · change (2 : ℝ) ∈ Ioo 1 (5 / 2)
+    constructor <;> norm_num
+  · norm_num [ThirdMarketBertrand.homeMarginal, thirdMarketBertrandCubicModel,
+      thirdMarketBertrandLinX]
+  · norm_num [ThirdMarketBertrand.foreignMarginal, thirdMarketBertrandCubicModel,
+      thirdMarketBertrandLinX]
+
+/-- An instance of `eatonGrossman_bertrand_exists` with nonlinear first-order conditions: demands
+`2 - p + p*/2`, costs `q³/3`, free-trade equilibrium `p = p* = 2`. The equilibrium path exists,
+`dp/ds = -16/55`, `dp*/ds = -6/55`, and a small export tax raises home welfare. -/
+theorem eatonGrossman_bertrand_exists_example :
+    ∃ p ps : ℝ → ℝ, p 0 = 2 ∧ ps 0 = 2 ∧
+      (∀ᶠ s in 𝓝 0, thirdMarketBertrandCubicModel.IsNash s (p s) (ps s)) ∧
+      HasDerivAt p (-16 / 55) 0 ∧ HasDerivAt ps (-6 / 55) 0 ∧ ∃ ε > 0, ∀ s, -ε < s → s < 0 →
+        thirdMarketBertrandWelfare (thirdMarketBertrandLinX 2 (1 / 2)) (fun q => q ^ 3 / 3) 0
+            (p 0) (ps 0) <
+          thirdMarketBertrandWelfare (thirdMarketBertrandLinX 2 (1 / 2)) (fun q => q ^ 3 / 3) s
+            (p s) (ps s) := by
+  obtain ⟨p, ps, hp, hps, hN, -, ⟨h1, -⟩, ⟨h2, -⟩, ε, hε, -, h3⟩ := eatonGrossman_bertrand_exists
+    thirdMarketBertrandCubicModel_regular thirdMarketBertrandCubicModel_nash
+    (by norm_num [thirdMarketBertrandCubicModel, thirdMarketBertrandLinX])
+    (by norm_num [thirdMarketBertrandCubicModel])
+    (by norm_num [thirdMarketBertrandCubicModel])
+    (by norm_num [ThirdMarketBertrand.foreignCross, thirdMarketBertrandCubicModel,
+      thirdMarketBertrandLinX])
+  refine ⟨p, ps, hp, hps, hN, h1.congr_deriv ?_, h2.congr_deriv ?_, ε, hε, h3⟩ <;>
+  norm_num [ThirdMarketBertrand.stability, ThirdMarketBertrand.homeOwn,
+    ThirdMarketBertrand.foreignOwn, ThirdMarketBertrand.homeCross, ThirdMarketBertrand.foreignCross,
+    thirdMarketBertrandCubicModel, thirdMarketBertrandLinX]
+
+/-- An instance of `branderSpencerEatonGrossman_exists`, with the nonlinear Cournot and Bertrand
+models: all hypotheses of the theorem of p. 291 hold together. -/
+theorem branderSpencerEatonGrossman_exists_example :
+    (∃ x xs : ℝ → ℝ, x 0 = 1 ∧ xs 0 = 1 ∧
+      (∀ᶠ s in 𝓝 0, thirdMarketCournotCubicModel.IsNash s (x s) (xs s)) ∧
+      ∃ ε > 0, ∀ s, 0 < s → s < ε →
+        thirdMarketCournotWelfare (thirdMarketCournotLinP 4) (fun q => q ^ 3 / 3) 0 (x 0) (xs 0) <
+          thirdMarketCournotWelfare (thirdMarketCournotLinP 4) (fun q => q ^ 3 / 3) s
+            (x s) (xs s)) ∧
+    (∃ p ps : ℝ → ℝ, p 0 = 2 ∧ ps 0 = 2 ∧
+      (∀ᶠ s in 𝓝 0, thirdMarketBertrandCubicModel.IsNash s (p s) (ps s)) ∧
+      ∃ ε > 0, ∀ s, -ε < s → s < 0 →
+        thirdMarketBertrandWelfare (thirdMarketBertrandLinX 2 (1 / 2)) (fun q => q ^ 3 / 3) 0
+            (p 0) (ps 0) <
+          thirdMarketBertrandWelfare (thirdMarketBertrandLinX 2 (1 / 2)) (fun q => q ^ 3 / 3) s
+            (p s) (ps s)) :=
+  branderSpencerEatonGrossman_exists thirdMarketCournotCubicModel_regular
+    thirdMarketCournotCubicModel_nash one_pos
+    (by norm_num [thirdMarketCournotCubicModel])
+    (by norm_num [ThirdMarketCournot.foreignCross, thirdMarketCournotCubicModel])
+    thirdMarketBertrandCubicModel_regular thirdMarketBertrandCubicModel_nash
+    (by norm_num [thirdMarketBertrandCubicModel, thirdMarketBertrandLinX])
+    (by norm_num [thirdMarketBertrandCubicModel])
+    (by norm_num [thirdMarketBertrandCubicModel])
+    (by norm_num [ThirdMarketBertrand.foreignCross, thirdMarketBertrandCubicModel,
+      thirdMarketBertrandLinX])
+
+end Feenstra.QuotasSubsidies
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The envelope theorem and the markup under a voluntary export restraint, without assumed
+differentiability (Feenstra, Ch. 8, pp. 267–270)
+
+Equation (8.16) gives the change in the quality-adjusted prices `qᵢ = μ (gᵢ(zᵢ) + λ)/f(zᵢ)` with the
+shadow price `λ` of the export restraint. `VER.ver_envelope` and `VER.equation_8_16` assume that the
+minimised cost `m(λ) = min_z (g(z) + λ)/f(z)` and the markup `μ(λ)` are differentiable. Here both
+are derived.
+
+* `ver_envelope_of_quality`: `m' = 1/f(z)` whenever the chosen quality `f(z(λ))` is continuous.
+* `ver_quality_continuousAt`: it is continuous when the characteristics lie in a compact set, `f`
+  and `g` are continuous, and all minimisers at `λ₀` have the same quality.
+* `ver_envelope_solved`, `ver_envelope_exists`; `ver_envelope_needs_unique`: if two minimisers have
+  different qualities, `m` has a kink.
+* `verMarkup_iff`: with CES demands, the markup equation (8.8)–(8.9) of a firm selling the goods
+  `F`, given the rivals' prices, is `A(λ) = B ((σ - 1)μ - σ) μ^(σ - 1)`, whose right side is
+  strictly increasing for `μ > 1`; hence `verMarkup_hasDerivAt`, `verMarkup_exists`.
+  `IsVERMarkup.foc`: such a markup solves the first-order conditions of (8.11).
+* `equation_8_16_solved`, `equation_8_16_exists`: (8.16) from primitives, with `dμ/dλ < 0`;
+  `equation_8_16_exists_example`.
+-/
+
+namespace Feenstra.QuotasSubsidies
+
+open Filter Topology Set
+open Feenstra.TariffsDumping Feenstra.TwoSectorModels
+
+/-- The cost inclusive of the shadow price per unit of quality, `(g(z) + λ)/f(z)`, which the
+characteristics minimise under the export restraint (Feenstra p. 268, after (8.11)). -/
+noncomputable def verUnitCost {Z : Type*} (f g : Z → ℝ) (lam : ℝ) (z : Z) : ℝ := (g z + lam) / f z
+
+/-- Feenstra, envelope theorem, p. 270: if `z(λ)` minimises `(g + λ)/f` on `K` for `λ` near `λ₀`,
+`f > 0` on `K`, and the chosen quality `f(z(λ))` is continuous at `λ₀`, then the minimised cost is
+differentiable at `λ₀` with derivative `1/f(z(λ₀))`. No smoothness of `f`, `g` or `z` is needed. -/
+theorem ver_envelope_of_quality {Z : Type*} {f g : Z → ℝ} {K : Set Z} {z : ℝ → Z} {lam0 : ℝ}
+    (hf : ∀ v ∈ K, 0 < f v)
+    (hmin : ∀ᶠ lam in 𝓝 lam0, z lam ∈ K ∧
+      ∀ v ∈ K, verUnitCost f g lam (z lam) ≤ verUnitCost f g lam v)
+    (hq : ContinuousAt (fun lam => f (z lam)) lam0) :
+    HasDerivAt (fun lam => verUnitCost f g lam (z lam)) (1 / f (z lam0)) lam0 := by
+  obtain ⟨h0, h0min⟩ := hmin.self_of_nhds
+  have hf0 := hf _ h0
+  have hinv : ContinuousAt (fun lam => 1 / f (z lam)) lam0 := continuousAt_const.div hq hf0.ne'
+  rw [hasDerivAt_iff_isLittleO, Asymptotics.isLittleO_iff]
+  intro c hc
+  filter_upwards [hmin, Metric.continuousAt_iff'.1 hinv c hc] with lam hlam hcl
+  obtain ⟨h1, h1min⟩ := hlam
+  have e1 := h1min _ h0
+  have e2 := h0min _ h1
+  have hsplit : ∀ v l, verUnitCost f g l v = verUnitCost f g lam0 v + (l - lam0) * (1 / f v) :=
+    fun v l => by
+      unfold verUnitCost
+      ring
+  rw [hsplit (z lam) lam, hsplit (z lam0) lam] at e1
+  rw [Real.dist_eq] at hcl
+  have hlow : (lam - lam0) * (1 / f (z lam) - 1 / f (z lam0)) ≤ verUnitCost f g lam (z lam) -
+      verUnitCost f g lam0 (z lam0) - (lam - lam0) • (1 / f (z lam0)) := by
+    rw [hsplit (z lam) lam, smul_eq_mul]
+    linarith
+  have hup : verUnitCost f g lam (z lam) - verUnitCost f g lam0 (z lam0) -
+      (lam - lam0) • (1 / f (z lam0)) ≤ 0 := by
+    rw [hsplit (z lam) lam, smul_eq_mul]
+    linarith
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonpos hup]
+  have h3 : -((lam - lam0) * (1 / f (z lam) - 1 / f (z lam0))) ≤ c * |lam - lam0| := by
+    refine (neg_le_abs _).trans ?_
+    rw [abs_mul, mul_comm]
+    exact mul_le_mul_of_nonneg_right hcl.le (abs_nonneg _)
+  linarith
+
+/-- The quality of the chosen characteristics is continuous at `λ₀` if characteristics lie in a
+compact set `K` on which `f > 0` and `g` are continuous, and all minimisers at `λ₀` have the same
+quality (for example, if the minimiser is unique). -/
+theorem ver_quality_continuousAt {Z : Type*} [TopologicalSpace Z] {f g : Z → ℝ} {K : Set Z}
+    {z : ℝ → Z} {lam0 : ℝ} (hK : IsCompact K) (hfc : ContinuousOn f K) (hgc : ContinuousOn g K)
+    (hf : ∀ v ∈ K, 0 < f v)
+    (hmin : ∀ᶠ lam in 𝓝 lam0, z lam ∈ K ∧
+      ∀ v ∈ K, verUnitCost f g lam (z lam) ≤ verUnitCost f g lam v)
+    (huniq : ∀ v ∈ K, (∀ w ∈ K, verUnitCost f g lam0 v ≤ verUnitCost f g lam0 w) →
+      f v = f (z lam0)) :
+    ContinuousAt (fun lam => f (z lam)) lam0 := by
+  rw [ContinuousAt, tendsto_iff_ultrafilter]
+  intro U hU
+  have hmin' : ∀ᶠ lam in (U : Filter ℝ), z lam ∈ K ∧
+      ∀ v ∈ K, verUnitCost f g lam (z lam) ≤ verUnitCost f g lam v := hU hmin
+  have hUK : ((U.map z : Ultrafilter Z) : Filter Z) ≤ 𝓟 K := by
+    rw [le_principal_iff]
+    exact hmin'.mono fun lam h => h.1
+  obtain ⟨w, hw, hle⟩ := isCompact_iff_ultrafilter_le_nhds.1 hK (U.map z) hUK
+  have hz : Tendsto z U (𝓝[K] w) := le_inf hle hUK
+  have hfz : Tendsto (fun lam => f (z lam)) U (𝓝 (f w)) := (hfc w hw).tendsto.comp hz
+  have hgz : Tendsto (fun lam => g (z lam)) U (𝓝 (g w)) := (hgc w hw).tendsto.comp hz
+  have hid : Tendsto (fun lam : ℝ => lam) U (𝓝 lam0) := hU
+  rw [← huniq w hw fun v hv => ?_]
+  · exact hfz
+  · refine le_of_tendsto_of_tendsto ((hgz.add hid).div hfz (hf w hw).ne')
+      ((tendsto_const_nhds.add hid).div_const (f v)) (hmin'.mono fun lam h => h.2 v hv)
+
+/-- Feenstra, envelope theorem, p. 270, from primitives: `f > 0` and `g` continuous on a compact set
+`K` of characteristics, `z(λ)` any minimisers of `(g + λ)/f` near `λ₀`, and one quality among the
+minimisers at `λ₀`. Then `m(λ) = min_z (g + λ)/f` has derivative `1/f(z(λ₀))` at `λ₀`: the
+characteristics can be held fixed. -/
+theorem ver_envelope_solved {Z : Type*} [TopologicalSpace Z] {f g : Z → ℝ} {K : Set Z}
+    {z : ℝ → Z} {lam0 : ℝ} (hK : IsCompact K) (hfc : ContinuousOn f K) (hgc : ContinuousOn g K)
+    (hf : ∀ v ∈ K, 0 < f v)
+    (hmin : ∀ᶠ lam in 𝓝 lam0, z lam ∈ K ∧
+      ∀ v ∈ K, verUnitCost f g lam (z lam) ≤ verUnitCost f g lam v)
+    (huniq : ∀ v ∈ K, (∀ w ∈ K, verUnitCost f g lam0 v ≤ verUnitCost f g lam0 w) →
+      f v = f (z lam0)) :
+    HasDerivAt (fun lam => verUnitCost f g lam (z lam)) (1 / f (z lam0)) lam0 :=
+  ver_envelope_of_quality hf hmin (ver_quality_continuousAt hK hfc hgc hf hmin huniq)
+
+/-- Existence for `ver_envelope_solved`: with `f > 0` and `g` continuous on the compact set `K`, and
+`z₀ ∈ K` the unique minimiser at `λ₀` up to quality, minimisers `z(λ)` exist for every `λ`, with
+`z(λ₀) = z₀`, and the minimised cost has derivative `1/f(z₀)`. -/
+theorem ver_envelope_exists {Z : Type*} [TopologicalSpace Z] {f g : Z → ℝ} {K : Set Z}
+    {z0 : Z} {lam0 : ℝ} (hK : IsCompact K) (hfc : ContinuousOn f K) (hgc : ContinuousOn g K)
+    (hf : ∀ v ∈ K, 0 < f v) (hz0 : z0 ∈ K)
+    (h0 : ∀ v ∈ K, verUnitCost f g lam0 z0 ≤ verUnitCost f g lam0 v)
+    (huniq : ∀ v ∈ K, (∀ w ∈ K, verUnitCost f g lam0 v ≤ verUnitCost f g lam0 w) → f v = f z0) :
+    ∃ z : ℝ → Z, z lam0 = z0 ∧
+      (∀ lam, z lam ∈ K ∧ ∀ v ∈ K, verUnitCost f g lam (z lam) ≤ verUnitCost f g lam v) ∧
+      HasDerivAt (fun lam => verUnitCost f g lam (z lam)) (1 / f z0) lam0 := by
+  have hex : ∀ lam, ∃ v ∈ K, ∀ w ∈ K, verUnitCost f g lam v ≤ verUnitCost f g lam w :=
+    fun lam => hK.exists_isMinOn ⟨z0, hz0⟩ ((hgc.add continuousOn_const).div hfc
+      fun v hv => (hf v hv).ne')
+  choose y hy using hex
+  have hz : ∀ lam, Function.update y lam0 z0 lam ∈ K ∧ ∀ v ∈ K,
+      verUnitCost f g lam (Function.update y lam0 z0 lam) ≤ verUnitCost f g lam v := fun lam => by
+    rcases eq_or_ne lam lam0 with rfl | h
+    · rw [Function.update_self]
+      exact ⟨hz0, h0⟩
+    · rw [Function.update_of_ne h]
+      exact hy lam
+  refine ⟨Function.update y lam0 z0, Function.update_self _ _ _, hz, ?_⟩
+  have h := ver_envelope_solved (z := Function.update y lam0 z0) (lam0 := lam0) hK hfc hgc hf
+    (Eventually.of_forall hz) (by rwa [Function.update_self])
+  rwa [Function.update_self] at h
+
+/-- The condition of `ver_envelope_solved` that all minimisers at `λ₀` have the same quality is
+needed: with two possible products, `(g, f) = (1, 1)` and `(3, 2)`, both minimise `(g + λ)/f` at
+`λ = 1`, and `m(λ) = min{λ + 1, (λ + 3)/2}` is not differentiable there. -/
+theorem ver_envelope_needs_unique :
+    ¬DifferentiableAt ℝ (fun lam : ℝ => min ((1 + lam) / 1) ((3 + lam) / 2)) 1 := by
+  intro h
+  have h1 := ver_envelope (gz := 1) (fz := 1) (fun lam => min_le_left _ _) (by norm_num)
+    h.hasDerivAt
+  have h2 := ver_envelope (gz := 3) (fz := 2) (fun lam => min_le_right _ _) (by norm_num)
+    h.hasDerivAt
+  rw [h1] at h2
+  norm_num at h2
+
+/-- The function `φ(μ) = ((σ - 1)μ - σ) μ^(σ - 1)` of the markup equation has derivative
+`σ(σ - 1)(μ - 1) μ^(σ - 2)`, positive for `μ > 1`. -/
+theorem verMarkup_fun_hasDerivAt {σ μ : ℝ} (hσ : 1 < σ) (hμ : 1 < μ) :
+    HasDerivAt (fun μ => ((σ - 1) * μ - σ) * μ ^ (σ - 1))
+      (σ * (σ - 1) * (μ - 1) * μ ^ (σ - 1 - 1)) μ ∧
+      0 < σ * (σ - 1) * (μ - 1) * μ ^ (σ - 1 - 1) := by
+  have hμ0 : 0 < μ := by linarith
+  constructor
+  · have h := (((hasDerivAt_id μ).const_mul (σ - 1)).sub_const σ).mul
+      ((hasDerivAt_id μ).rpow_const (p := σ - 1) (Or.inl hμ0.ne'))
+    refine h.congr_deriv ?_
+    have e : μ ^ (σ - 1) = μ ^ (σ - 1 - 1) * μ := by
+      rw [Real.rpow_sub_one hμ0.ne' (σ - 1)]
+      field_simp
+    simp only [id]
+    rw [e]
+    ring
+  · have := Real.rpow_pos_of_pos hμ0 (σ - 1 - 1)
+    have h1 : 0 < σ - 1 := by linarith
+    have h2 : 0 < μ - 1 := by linarith
+    positivity
+
+/-- The markup equation (8.8)–(8.9) when the firm's market share is
+`μ^(1 - σ) A/(μ^(1 - σ) A + B)`: for `μ > 1` it says `A = B ((σ - 1)μ - σ) μ^(σ - 1)`. -/
+theorem verMarkup_iff {σ μ A B : ℝ} (hμ : 1 < μ) (hA : 0 < A) (hB : 0 ≤ B) :
+    (μ - 1) / μ * (σ + (1 - σ) * (μ ^ (1 - σ) * A / (μ ^ (1 - σ) * A + B))) = 1 ↔
+      A = B * (((σ - 1) * μ - σ) * μ ^ (σ - 1)) := by
+  have hμ0 : 0 < μ := by linarith
+  have hw : 0 < μ ^ (1 - σ) := Real.rpow_pos_of_pos hμ0 _
+  have hinv : μ ^ (σ - 1) * μ ^ (1 - σ) = 1 := by
+    rw [← Real.rpow_add hμ0]
+    norm_num
+  have hden : 0 < μ ^ (1 - σ) * A + B := by positivity
+  have hv : 0 < μ ^ (σ - 1) := Real.rpow_pos_of_pos hμ0 _
+  have h1 : (μ - 1) / μ * (σ + (1 - σ) * (μ ^ (1 - σ) * A / (μ ^ (1 - σ) * A + B))) - 1 =
+      (B * ((σ - 1) * μ - σ) - μ ^ (1 - σ) * A) / (μ * (μ ^ (1 - σ) * A + B)) := by
+    field_simp
+    ring
+  rw [← sub_eq_zero, h1, div_eq_zero_iff, or_iff_left (mul_pos hμ0 hden).ne', sub_eq_zero]
+  constructor
+  · intro h
+    calc A = μ ^ (σ - 1) * μ ^ (1 - σ) * A := by rw [hinv, one_mul]
+      _ = B * (((σ - 1) * μ - σ) * μ ^ (σ - 1)) := by
+        rw [mul_assoc, ← h]
+        ring
+  · intro h
+    rw [h]
+    linear_combination (-(B * ((σ - 1) * μ - σ))) * hinv
+
+/-- The markup as a function of the shadow price: let `A(λ) > 0` be differentiable at `λ₀` and
+`μ(λ) > 1` solve the markup equation near `λ₀`. Then `B > 0` and `μ` is differentiable at `λ₀` with
+`μ' = A'/(B σ(σ - 1)(μ - 1) μ^(σ - 2))`. Continuity of `μ` is not assumed. -/
+theorem verMarkup_hasDerivAt {σ B A' lam0 : ℝ} {A μ : ℝ → ℝ} (hσ : 1 < σ) (hB : 0 ≤ B)
+    (hA : HasDerivAt A A' lam0) (hA0 : 0 < A lam0)
+    (hμ : ∀ᶠ lam in 𝓝 lam0, 1 < μ lam ∧ (μ lam - 1) / μ lam *
+      (σ + (1 - σ) * (μ lam ^ (1 - σ) * A lam / (μ lam ^ (1 - σ) * A lam + B))) = 1) :
+    0 < B ∧ HasDerivAt μ (A' / B / (σ * (σ - 1) * (μ lam0 - 1) * μ lam0 ^ (σ - 1 - 1))) lam0 := by
+  have hApos : ∀ᶠ lam in 𝓝 lam0, 0 < A lam := hA.continuousAt.eventually (lt_mem_nhds hA0)
+  obtain ⟨h1, he⟩ := hμ.self_of_nhds
+  have he' := (verMarkup_iff h1 hA0 hB).1 he
+  have hB0 : 0 < B := lt_of_le_of_ne hB fun h => by
+    rw [← h, zero_mul] at he'
+    exact hA0.ne' he'
+  refine ⟨hB0, separablePath_hasDerivAt_of_strictMonoOn (D := Ioi 1)
+    (φ := fun μ => ((σ - 1) * μ - σ) * μ ^ (σ - 1)) (s := fun lam => A lam / B)
+    (isOpen_Ioi.mem_nhds h1)
+    (strictMonoOn_of_hasDerivAt_pos (convex_Ioi 1) (fun m hm => (verMarkup_fun_hasDerivAt hσ hm).1)
+      fun m hm => (verMarkup_fun_hasDerivAt hσ hm).2) (hμ.mono fun lam h => h.1) ?_
+    (verMarkup_fun_hasDerivAt hσ h1).1 (hA.div_const B) (verMarkup_fun_hasDerivAt hσ h1).2.ne'⟩
+  filter_upwards [hμ, hApos] with lam h hAl
+  rw [eq_div_iff hB0.ne', mul_comm]
+  exact ((verMarkup_iff h.1 hAl hB).1 h.2).symm
+
+/-- Existence of the markup path of `verMarkup_hasDerivAt` near a markup `μ₀ > 1` that solves the
+markup equation at `λ₀`, and its uniqueness among markups above one. -/
+theorem verMarkup_exists {σ B A' lam0 μ0 : ℝ} {A : ℝ → ℝ} (hσ : 1 < σ) (hB : 0 ≤ B)
+    (hA : HasDerivAt A A' lam0) (hA0 : 0 < A lam0) (hμ0 : 1 < μ0)
+    (h0 : (μ0 - 1) / μ0 *
+      (σ + (1 - σ) * (μ0 ^ (1 - σ) * A lam0 / (μ0 ^ (1 - σ) * A lam0 + B))) = 1) :
+    ∃ μ : ℝ → ℝ, μ lam0 = μ0 ∧
+      (∀ᶠ lam in 𝓝 lam0, 1 < μ lam ∧ (μ lam - 1) / μ lam *
+        (σ + (1 - σ) * (μ lam ^ (1 - σ) * A lam / (μ lam ^ (1 - σ) * A lam + B))) = 1) ∧
+      ∀ᶠ lam in 𝓝 lam0, ∀ m, 1 < m → (m - 1) / m *
+        (σ + (1 - σ) * (m ^ (1 - σ) * A lam / (m ^ (1 - σ) * A lam + B))) = 1 → m = μ lam := by
+  have hApos : ∀ᶠ lam in 𝓝 lam0, 0 < A lam := hA.continuousAt.eventually (lt_mem_nhds hA0)
+  have h0' := (verMarkup_iff hμ0 hA0 hB).1 h0
+  have hB0 : 0 < B := lt_of_le_of_ne hB fun h => by
+    rw [← h, zero_mul] at h0'
+    exact hA0.ne' h0'
+  have hd := fun m (hm : m ∈ Ioi (1 : ℝ)) => verMarkup_fun_hasDerivAt hσ hm
+  obtain ⟨μ, h1, h2, -, h4⟩ := separableMonotonePath_exists (s := fun lam => A lam / B) isOpen_Ioi
+    (strictMonoOn_of_hasDerivAt_pos (convex_Ioi 1) (fun m hm => (hd m hm).1)
+      fun m hm => (hd m hm).2) (fun m hm => (hd m hm).1.continuousAt.continuousWithinAt) hμ0
+    (by rw [eq_div_iff hB0.ne', mul_comm]; exact h0'.symm) (hd μ0 hμ0).1 (hd μ0 hμ0).2.ne'
+    (hA.div_const B)
+  refine ⟨μ, h1, ?_, ?_⟩
+  · filter_upwards [h2, hApos] with lam h hAl
+    refine ⟨h.1, (verMarkup_iff h.1 hAl hB).2 ?_⟩
+    have := h.2
+    rw [eq_div_iff hB0.ne', mul_comm] at this
+    exact this.symm
+  · filter_upwards [h4, hApos] with lam h hAl m hm he
+    refine h m hm ?_
+    rw [eq_div_iff hB0.ne', mul_comm]
+    exact ((verMarkup_iff hm hAl hB).1 he).symm
+
+/-- The numerator `A(λ) = ∑_{j∈F} (aⱼ/mⱼ)^σ mⱼ` of the firm's market share falls when all its unit
+costs `mⱼ` rise, for `σ > 1`. -/
+theorem verShare_hasDerivAt {ι : Type*} {σ lam0 : ℝ} {a : ι → ℝ} {m : ι → ℝ → ℝ} {m' : ι → ℝ}
+    {F : Finset ι} (hσ : 1 < σ) (ha : ∀ i, 0 < a i) (hF : F.Nonempty) (hm0 : ∀ i ∈ F, 0 < m i lam0)
+    (hm : ∀ i ∈ F, HasDerivAt (m i) (m' i) lam0) (hm' : ∀ i ∈ F, 0 < m' i) :
+    0 < ∑ j ∈ F, (a j / m j lam0) ^ σ * m j lam0 ∧ ∃ A' < 0,
+      HasDerivAt (fun lam => ∑ j ∈ F, (a j / m j lam) ^ σ * m j lam) A' lam0 := by
+  have hw : ∀ i ∈ F, 0 < (a i / m i lam0) ^ σ := fun i hi =>
+    Real.rpow_pos_of_pos (div_pos (ha i) (hm0 i hi)) _
+  refine ⟨Finset.sum_pos (fun i hi => mul_pos (hw i hi) (hm0 i hi)) hF,
+    ∑ i ∈ F, (1 - σ) * (a i / m i lam0) ^ σ * m' i, ?_, HasDerivAt.fun_sum fun i hi => ?_⟩
+  · refine Finset.sum_neg (fun i hi => ?_) hF
+    exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by linarith) (hw i hi)) (hm' i hi)
+  · have h1 := (ces_weight_hasDerivAt (σ := σ) (ha i) (hm0 i hi)).mul (hasDerivAt_id (m i lam0))
+    refine (h1.comp lam0 (hm i hi)).congr_deriv ?_
+    have := (hm0 i hi).ne'
+    simp only [id]
+    field_simp
+    ring
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- Quality-adjusted prices of all goods: `μ mᵢ` for the goods `i ∈ F` of the restrained firm, with
+`mᵢ = (gᵢ + λ)/f` (Feenstra (8.15), p. 269, divided by `f`), and given prices `q̄ᵢ` of the rivals'
+goods. -/
+def verPrices (F : Finset ι) (qr : ι → ℝ) (μ : ℝ) (m : ι → ℝ) (i : ι) : ℝ :=
+  if i ∈ F then μ * m i else qr i
+
+/-- The markup equation of the firm, Feenstra (8.8) and (8.9), pp. 266–267: the Lerner index
+`(μ - 1)/μ` times `σ + (1 - σ)`(market share of the firm) equals one, as in `equation_8_15`. -/
+def IsVERMarkup (σ I : ℝ) (a : ι → ℝ) (F : Finset ι) (qr m : ι → ℝ) (μ : ℝ) : Prop :=
+  1 < μ ∧ (μ - 1) / μ * (σ + (1 - σ) *
+    ∑ j ∈ F, verPrices F qr μ m j * cesDemand σ a I (verPrices F qr μ m) j / I) = 1
+
+/-- A markup that solves `IsVERMarkup` satisfies the first-order conditions of the Lagrangian (8.11)
+in the firm's quality-adjusted prices (`equation_8_15`, with unit costs `mᵢ` inclusive of the shadow
+price). -/
+theorem IsVERMarkup.foc {σ I μ lam Xbar : ℝ} {a qr m : ι → ℝ} {F : Finset ι} {i : ι}
+    (h : IsVERMarkup σ I a F qr m μ) (hi : i ∈ F) (ha : ∀ i, 0 < a i) (hI : I ≠ 0)
+    (hm : ∀ i ∈ F, 0 < m i) (hqr : ∀ i ∉ F, 0 < qr i) :
+    HasDerivAt
+      (fun t => ∑ j ∈ F, (Function.update (verPrices F qr μ m) i t j - m j) *
+        cesDemand σ a I (Function.update (verPrices F qr μ m) i t) j + lam * Xbar)
+      0 (verPrices F qr μ m i) := by
+  have hμ0 : 0 < μ := by linarith [h.1]
+  have hp : ∀ i, 0 < verPrices F qr μ m i := fun i => by
+    unfold verPrices
+    split_ifs with hi
+    · exact mul_pos hμ0 (hm i hi)
+    · exact hqr i hi
+  have key := equation_8_15 (μ := μ) (Xbar := Xbar) (gz := fun j => m j - lam) (lam := lam)
+    (fz := fun _ => 1) hi ha (fun _ => one_pos) hp hI hμ0.ne' (by simpa using h.2)
+    (fun j hj => by simp [verPrices, hj])
+  simpa using key
+
+/-- The market share of the firm as a function of its common markup:
+`μ^(1 - σ) A/(μ^(1 - σ) A + B)`, with `A = ∑_{j∈F} (aⱼ/mⱼ)^σ mⱼ` and `B` the same sum over the
+rivals' prices. -/
+theorem verPrices_share {σ I μ : ℝ} {a qr m : ι → ℝ} {F : Finset ι} (hI : I ≠ 0) (hμ : 0 < μ)
+    (ha : ∀ i, 0 < a i) (hm : ∀ i ∈ F, 0 < m i) :
+    ∑ j ∈ F, verPrices F qr μ m j * cesDemand σ a I (verPrices F qr μ m) j / I =
+      μ ^ (1 - σ) * (∑ j ∈ F, (a j / m j) ^ σ * m j) /
+        (μ ^ (1 - σ) * (∑ j ∈ F, (a j / m j) ^ σ * m j) + ∑ j ∈ Fᶜ, (a j / qr j) ^ σ * qr j) := by
+  have hF : ∑ j ∈ F, (a j / verPrices F qr μ m j) ^ σ * verPrices F qr μ m j =
+      μ ^ (1 - σ) * ∑ j ∈ F, (a j / m j) ^ σ * m j := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    simp only [verPrices, ite_eq_left hj]
+    rw [show a j / (μ * m j) = a j / m j / μ by rw [div_div, mul_comm],
+      Real.div_rpow (div_pos (ha j) (hm j hj)).le hμ.le, Real.rpow_sub hμ, Real.rpow_one]
+    ring
+  have hFc : ∑ j ∈ Fᶜ, (a j / verPrices F qr μ m j) ^ σ * verPrices F qr μ m j =
+      ∑ j ∈ Fᶜ, (a j / qr j) ^ σ * qr j :=
+    Finset.sum_congr rfl fun j hj => by
+      simp only [verPrices, ite_eq_right (Finset.mem_compl.1 hj)]
+  have hP : cesPriceSum σ a (verPrices F qr μ m) =
+      μ ^ (1 - σ) * (∑ j ∈ F, (a j / m j) ^ σ * m j) + ∑ j ∈ Fᶜ, (a j / qr j) ^ σ * qr j := by
+    unfold cesPriceSum
+    rw [← Finset.sum_add_sum_compl F, hF, hFc]
+  rw [← hP, ← hF, Finset.sum_div]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  unfold cesDemand
+  field_simp
+
+/-- Feenstra, (8.16), p. 270, from primitives and the firm's optimality conditions only. The firm
+sells the goods `F`; the characteristics of good `i` lie in a compact set `Kᵢ` on which `f > 0` and
+`gᵢ` are continuous; near `λ₀`, `zᵢ(λ)` minimises `(gᵢ + λ)/f`, with one quality among the
+minimisers at `λ₀`; and the common markup `μ(λ) > 1` solves (8.8)–(8.9) with CES demands
+(`σ > 1`), the rivals' prices and expenditure `I` held fixed. Then the markup is differentiable and
+falls, `dμ/dλ < 0`, and `d ln qᵢ/dλ = d ln μ/dλ + μ/pᵢ` with `pᵢ = μ(gᵢ + λ)`. -/
+theorem equation_8_16_solved {Z : Type*} [TopologicalSpace Z] {f : Z → ℝ} {g : ι → Z → ℝ}
+    {K : ι → Set Z} {z : ι → ℝ → Z} {μ : ℝ → ℝ} {σ I lam0 : ℝ} {a qr : ι → ℝ} {F : Finset ι}
+    (hσ : 1 < σ) (hI : I ≠ 0) (ha : ∀ i, 0 < a i) (hqr : ∀ i ∉ F, 0 < qr i) (hF : F.Nonempty)
+    (hK : ∀ i ∈ F, IsCompact (K i)) (hfc : ∀ i ∈ F, ContinuousOn f (K i))
+    (hgc : ∀ i ∈ F, ContinuousOn (g i) (K i)) (hf : ∀ i ∈ F, ∀ v ∈ K i, 0 < f v)
+    (hg : ∀ i ∈ F, ∀ v ∈ K i, 0 < g i v + lam0)
+    (hmin : ∀ i ∈ F, ∀ᶠ lam in 𝓝 lam0, z i lam ∈ K i ∧
+      ∀ v ∈ K i, verUnitCost f (g i) lam (z i lam) ≤ verUnitCost f (g i) lam v)
+    (huniq : ∀ i ∈ F, ∀ v ∈ K i,
+      (∀ w ∈ K i, verUnitCost f (g i) lam0 v ≤ verUnitCost f (g i) lam0 w) →
+        f v = f (z i lam0))
+    (hμ : ∀ᶠ lam in 𝓝 lam0,
+      IsVERMarkup σ I a F qr (fun i => verUnitCost f (g i) lam (z i lam)) (μ lam)) :
+    ∃ μ' < 0, HasDerivAt μ μ' lam0 ∧ ∀ i ∈ F,
+      HasDerivAt (fun lam => Real.log (μ lam * verUnitCost f (g i) lam (z i lam)))
+        (μ' / μ lam0 + μ lam0 / (μ lam0 * (g i (z i lam0) + lam0))) lam0 := by
+  have hz0 : ∀ i ∈ F, z i lam0 ∈ K i := fun i hi => (hmin i hi).self_of_nhds.1
+  have hf0 : ∀ i ∈ F, 0 < f (z i lam0) := fun i hi => hf i hi _ (hz0 i hi)
+  have hm := fun i (hi : i ∈ F) =>
+    ver_envelope_solved (hK i hi) (hfc i hi) (hgc i hi) (hf i hi) (hmin i hi) (huniq i hi)
+  have hm0 : ∀ i ∈ F, 0 < verUnitCost f (g i) lam0 (z i lam0) := fun i hi =>
+    div_pos (hg i hi _ (hz0 i hi)) (hf0 i hi)
+  have hmpos : ∀ᶠ lam in 𝓝 lam0, ∀ i ∈ F, 0 < verUnitCost f (g i) lam (z i lam) :=
+    (Finset.eventually_all F).2 fun i hi =>
+      (hm i hi).continuousAt.eventually (lt_mem_nhds (hm0 i hi))
+  obtain ⟨hA0, A', hA', hA⟩ := verShare_hasDerivAt
+    (m := fun i lam => verUnitCost f (g i) lam (z i lam)) hσ ha hF hm0 hm
+    fun i hi => one_div_pos.2 (hf0 i hi)
+  have hB : 0 ≤ ∑ j ∈ Fᶜ, (a j / qr j) ^ σ * qr j := Finset.sum_nonneg fun j hj => by
+    have := hqr j (Finset.mem_compl.1 hj)
+    exact mul_nonneg (Real.rpow_nonneg (div_pos (ha j) this).le _) this.le
+  obtain ⟨hB0, hμd⟩ := verMarkup_hasDerivAt (μ := μ) hσ hB hA hA0 (by
+    filter_upwards [hμ, hmpos] with lam h hl
+    refine ⟨h.1, ?_⟩
+    rw [← verPrices_share hI (by linarith [h.1]) ha hl]
+    exact h.2)
+  have h1 := hμ.self_of_nhds.1
+  refine ⟨_, div_neg_of_neg_of_pos (div_neg_of_neg_of_pos hA' hB0)
+    (verMarkup_fun_hasDerivAt hσ h1).2, hμd, fun i hi => ?_⟩
+  have hμ0 : 0 < μ lam0 := by linarith
+  refine ((hμd.mul (hm i hi)).log (mul_pos hμ0 (hm0 i hi)).ne').congr_deriv ?_
+  have h2 := hf0 i hi
+  have h3 := hg i hi _ (hz0 i hi)
+  rw [Pi.mul_apply]
+  unfold verUnitCost
+  field_simp
+
+/-- Feenstra, (8.16), p. 270, from the optimum at one shadow price `λ₀` only: with primitives as in
+`equation_8_16_solved`, characteristics `z⁰ᵢ` that minimise `(gᵢ + λ₀)/f`, uniquely up to quality,
+and a markup `μ₀ > 1` that solves (8.8)–(8.9) at `λ₀`, there are minimising characteristics
+`zᵢ(λ)` for every `λ` and a markup path `μ(λ)` solving (8.8)–(8.9) near `λ₀`, and (8.16) holds with
+`dμ/dλ < 0`. -/
+theorem equation_8_16_exists {Z : Type*} [TopologicalSpace Z] {f : Z → ℝ} {g : ι → Z → ℝ}
+    {K : ι → Set Z} {z0 : ι → Z} {μ0 σ I lam0 : ℝ} {a qr : ι → ℝ} {F : Finset ι}
+    (hσ : 1 < σ) (hI : I ≠ 0) (ha : ∀ i, 0 < a i) (hqr : ∀ i ∉ F, 0 < qr i) (hF : F.Nonempty)
+    (hK : ∀ i ∈ F, IsCompact (K i)) (hfc : ∀ i ∈ F, ContinuousOn f (K i))
+    (hgc : ∀ i ∈ F, ContinuousOn (g i) (K i)) (hf : ∀ i ∈ F, ∀ v ∈ K i, 0 < f v)
+    (hg : ∀ i ∈ F, ∀ v ∈ K i, 0 < g i v + lam0)
+    (hz0 : ∀ i ∈ F, z0 i ∈ K i ∧
+      ∀ v ∈ K i, verUnitCost f (g i) lam0 (z0 i) ≤ verUnitCost f (g i) lam0 v)
+    (huniq : ∀ i ∈ F, ∀ v ∈ K i,
+      (∀ w ∈ K i, verUnitCost f (g i) lam0 v ≤ verUnitCost f (g i) lam0 w) → f v = f (z0 i))
+    (hμ0 : IsVERMarkup σ I a F qr (fun i => verUnitCost f (g i) lam0 (z0 i)) μ0) :
+    ∃ (z : ι → ℝ → Z) (μ : ℝ → ℝ), (∀ i ∈ F, z i lam0 = z0 i) ∧ μ lam0 = μ0 ∧
+      (∀ i ∈ F, ∀ lam, z i lam ∈ K i ∧
+        ∀ v ∈ K i, verUnitCost f (g i) lam (z i lam) ≤ verUnitCost f (g i) lam v) ∧
+      (∀ᶠ lam in 𝓝 lam0,
+        IsVERMarkup σ I a F qr (fun i => verUnitCost f (g i) lam (z i lam)) (μ lam)) ∧
+      ∃ μ' < 0, HasDerivAt μ μ' lam0 ∧ ∀ i ∈ F,
+        HasDerivAt (fun lam => Real.log (μ lam * verUnitCost f (g i) lam (z i lam)))
+          (μ' / μ0 + μ0 / (μ0 * (g i (z0 i) + lam0))) lam0 := by
+  have hex : ∀ i, ∃ y : ℝ → Z, i ∈ F → y lam0 = z0 i ∧
+      (∀ lam, y lam ∈ K i ∧
+        ∀ v ∈ K i, verUnitCost f (g i) lam (y lam) ≤ verUnitCost f (g i) lam v) ∧
+      HasDerivAt (fun lam => verUnitCost f (g i) lam (y lam)) (1 / f (z0 i)) lam0 := fun i => by
+    by_cases hi : i ∈ F
+    · obtain ⟨y, h⟩ := ver_envelope_exists (hK i hi) (hfc i hi) (hgc i hi) (hf i hi) (hz0 i hi).1
+        (hz0 i hi).2 (huniq i hi)
+      exact ⟨y, fun _ => h⟩
+    · exact ⟨fun _ => z0 i, fun h => absurd h hi⟩
+  choose z hz using hex
+  have hm := fun i (hi : i ∈ F) => (hz i hi).2.2
+  have hm0' : ∀ i ∈ F, 0 < verUnitCost f (g i) lam0 (z0 i) := fun i hi =>
+    div_pos (hg i hi _ (hz0 i hi).1) (hf i hi _ (hz0 i hi).1)
+  have hm0 : ∀ i ∈ F, 0 < verUnitCost f (g i) lam0 (z i lam0) := fun i hi => by
+    rw [(hz i hi).1]
+    exact hm0' i hi
+  have hmpos : ∀ᶠ lam in 𝓝 lam0, ∀ i ∈ F, 0 < verUnitCost f (g i) lam (z i lam) :=
+    (Finset.eventually_all F).2 fun i hi =>
+      (hm i hi).continuousAt.eventually (lt_mem_nhds (hm0 i hi))
+  obtain ⟨hA0, A', hA', hA⟩ := verShare_hasDerivAt
+    (m := fun i lam => verUnitCost f (g i) lam (z i lam)) hσ ha hF hm0 hm
+    fun i hi => one_div_pos.2 (hf i hi _ (hz0 i hi).1)
+  have hB : 0 ≤ ∑ j ∈ Fᶜ, (a j / qr j) ^ σ * qr j := Finset.sum_nonneg fun j hj => by
+    have := hqr j (Finset.mem_compl.1 hj)
+    exact mul_nonneg (Real.rpow_nonneg (div_pos (ha j) this).le _) this.le
+  have hA00 : ∑ j ∈ F, (a j / verUnitCost f (g j) lam0 (z j lam0)) ^ σ *
+      verUnitCost f (g j) lam0 (z j lam0) =
+      ∑ j ∈ F, (a j / verUnitCost f (g j) lam0 (z0 j)) ^ σ * verUnitCost f (g j) lam0 (z0 j) :=
+    Finset.sum_congr rfl fun j hj => by rw [(hz j hj).1]
+  obtain ⟨μ, h1, h2, -⟩ := verMarkup_exists hσ hB hA hA0 hμ0.1 (by
+    have h := hμ0.2
+    rw [verPrices_share hI (by linarith [hμ0.1]) ha hm0', ← hA00] at h
+    exact h)
+  have hμ : ∀ᶠ lam in 𝓝 lam0,
+      IsVERMarkup σ I a F qr (fun i => verUnitCost f (g i) lam (z i lam)) (μ lam) := by
+    filter_upwards [h2, hmpos] with lam h hl
+    refine ⟨h.1, ?_⟩
+    rw [verPrices_share hI (by linarith [h.1]) ha hl]
+    exact h.2
+  refine ⟨z, μ, fun i hi => (hz i hi).1, h1, fun i hi => (hz i hi).2.1, hμ, ?_⟩
+  obtain ⟨μ', hμ', h3, h4⟩ := equation_8_16_solved hσ hI ha hqr hF hK hfc hgc hf hg
+    (fun i hi => Eventually.of_forall (hz i hi).2.1)
+    (fun i hi v hv hw => by rw [(hz i hi).1]; exact huniq i hi v hv hw) hμ
+  refine ⟨μ', hμ', h3, fun i hi => ?_⟩
+  have h := h4 i hi
+  rwa [h1, (hz i hi).1] at h
+
+/-- An instance of `equation_8_16_exists`: two goods with `σ = 2`, `a = (1, 1)`, `I = 1`; the firm
+sells good `0`, whose scalar characteristic lies in `[1/2, 2]` with `f(z) = z`, `g(z) = z²`; the
+rival's price is `6`. At `λ₀ = 1` the optimum is `z = 1` with markup `μ₀ = 3`. The paths exist, the
+markup falls with `λ`, and `d ln q/dλ = μ'/3 + 1/2`. -/
+theorem equation_8_16_exists_example :
+    ∃ z μ : ℝ → ℝ, z 1 = 1 ∧ μ 1 = 3 ∧ ∃ μ' < 0, HasDerivAt μ μ' 1 ∧
+      HasDerivAt (fun lam => Real.log (μ lam * ((z lam ^ 2 + lam) / z lam)))
+        (μ' / 3 + 1 / 2) 1 := by
+  have hc : ∀ v ∈ Icc (1 / 2 : ℝ) 2, (0 : ℝ) < v := fun v hv => by linarith [hv.1]
+  obtain ⟨z, μ, h1, h2, -, -, μ', h3, h4, h5⟩ := equation_8_16_exists (ι := Fin 2) (Z := ℝ)
+    (f := fun v => v) (g := fun _ v => v ^ 2) (K := fun _ => Icc (1 / 2) 2) (z0 := fun _ => 1)
+    (μ0 := 3) (σ := 2) (I := 1) (lam0 := 1) (a := fun _ => 1) (qr := fun _ => 6) (F := {0})
+    (by norm_num) one_ne_zero (fun _ => one_pos) (fun _ _ => by norm_num) ⟨0, by simp⟩
+    (fun _ _ => isCompact_Icc) (fun _ _ => continuousOn_id) (fun _ _ => by fun_prop)
+    (fun _ _ => hc) (fun _ _ v _ => by positivity)
+    (fun _ _ => ⟨by constructor <;> norm_num, fun v hv => by
+      have := hc v hv
+      unfold verUnitCost
+      rw [div_le_div_iff₀ one_pos this]
+      nlinarith [sq_nonneg (v - 1)]⟩)
+    (fun _ _ v hv h => by
+      have hv0 := hc v hv
+      have h' := h 1 (by constructor <;> norm_num)
+      unfold verUnitCost at h'
+      rw [div_le_div_iff₀ hv0 one_pos] at h'
+      have : (v - 1) ^ 2 ≤ 0 := by nlinarith
+      have := pow_eq_zero_iff (two_ne_zero) |>.1 (le_antisymm this (sq_nonneg _))
+      linarith)
+    (by
+      refine ⟨by norm_num, ?_⟩
+      rw [verPrices_share one_ne_zero (by norm_num) (fun _ => one_pos)
+        (fun _ _ => by norm_num [verUnitCost])]
+      have e : (({0} : Finset (Fin 2))ᶜ) = {1} := by decide
+      rw [e, Finset.sum_singleton, Finset.sum_singleton, show (1 - 2 : ℝ) = -1 by norm_num,
+        Real.rpow_neg_one]
+      norm_num [verUnitCost])
+  refine ⟨z 0, μ, h1 0 (by simp), h2, μ', h3, h4, (h5 0 (by simp)).congr_deriv ?_⟩
+  norm_num
+
+end Feenstra.QuotasSubsidies
+
 set_option linter.style.longLine false
 #print axioms Feenstra.QuotasSubsidies.quotaImportDemand
 #print axioms Feenstra.QuotasSubsidies.quotaPrice_unique
@@ -3313,3 +5548,172 @@ set_option linter.style.longLine false
 #print axioms Feenstra.QuotasSubsidies.problem_8_5_equilibrium
 #print axioms Feenstra.QuotasSubsidies.problem_8_5_bestResponse
 #print axioms Feenstra.QuotasSubsidies.problem_8_5
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_stability_iff
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_reaction_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_alongReaction_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_equilibriumPath_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_equilibriumPath_exists
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_max_iff
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketSmoothOn
+#print axioms Feenstra.QuotasSubsidies.thirdMarketSmoothOn_bilinear
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketSmoothOn.partials
+#print axioms Feenstra.QuotasSubsidies.thirdMarketSmoothOn_const
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_smoothPath_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_smoothPath_exists
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketSmoothOn.mono
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_welfarePath_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournot_dx_ds_solved
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournot_dx_ds_exists
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournot_equilibrium_dx_ds_solved
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_path_hasDerivAt_solved
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournot_welfare_hasDerivAt_solved
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournot_tangency_solved
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.mk
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.p
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.p1
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.p2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.p11
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.p12
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.C
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.dC
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.d2C
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.ps
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.ps1
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.ps2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.ps21
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.ps22
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Cs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.dCs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.d2Cs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.D
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.E
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.homeMarginal
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.homeOwn
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.homeCross
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.foreignProfit
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.foreignMarginal
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.foreignOwn
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.foreignCross
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.stability
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.mk
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.isOpen_home
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.convex_home
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.isOpen_foreign
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.convex_foreign
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.demand
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.demand_own
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.demands
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.demands_own
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.cost
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.cost2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.costs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.costs2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.soc
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.socs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.stable
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.IsNash
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.home_smooth
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.foreign_smooth
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.foreign_max_iff
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.isNash_iff
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketCournot.Regular.welfare_hasFDerivAt
+#print axioms Feenstra.QuotasSubsidies.branderSpencer_cournot_solved
+#print axioms Feenstra.QuotasSubsidies.branderSpencer_cournot_exists
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotLinModel
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotLinP_smooth
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotLinModel_regular
+#print axioms Feenstra.QuotasSubsidies.branderSpencer_cournot_solved_example
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotCubicModel
+#print axioms Feenstra.QuotasSubsidies.thirdMarket_cubicCost_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotCubicModel_regular
+#print axioms Feenstra.QuotasSubsidies.thirdMarketCournotCubicModel_nash
+#print axioms Feenstra.QuotasSubsidies.branderSpencer_cournot_exists_example
+#print axioms Feenstra.QuotasSubsidies.equation_8_31_solved
+#print axioms Feenstra.QuotasSubsidies.equation_8_31_exists
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrand_equilibrium_dp_ds_solved
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.mk
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.x
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.x1
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.x2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.x11
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.x12
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.C
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.dC
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.d2C
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.xs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.xs1
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.xs2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.xs21
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.xs22
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Cs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.dCs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.d2Cs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.D
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.E
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.homeMarginal
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.homeOwn
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.homeCross
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.foreignProfit
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.foreignMarginal
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.foreignOwn
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.foreignCross
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.stability
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.mk
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.isOpen_home
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.convex_home
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.isOpen_foreign
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.convex_foreign
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.demand
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.demand_own
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.demands
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.demands_own
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.cost
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.cost2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.costs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.costs2
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.soc
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.socs
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.stable
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.IsNash
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.home_smooth
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.foreign_smooth
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.foreign_max_iff
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.isNash_iff
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.Regular.welfare_hasFDerivAt
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.homeMarginal_eq
+#print axioms Feenstra.QuotasSubsidies.ThirdMarketBertrand.stability_eq
+#print axioms Feenstra.QuotasSubsidies.eatonGrossman_bertrand_solved
+#print axioms Feenstra.QuotasSubsidies.eatonGrossman_bertrand_exists
+#print axioms Feenstra.QuotasSubsidies.branderSpencerEatonGrossman_solved
+#print axioms Feenstra.QuotasSubsidies.branderSpencerEatonGrossman_exists
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandLinModel
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandLinX_smooth
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandLinModel_regular
+#print axioms Feenstra.QuotasSubsidies.eatonGrossman_bertrand_solved_example
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandCubicModel
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandCubicModel_regular
+#print axioms Feenstra.QuotasSubsidies.thirdMarketBertrandCubicModel_nash
+#print axioms Feenstra.QuotasSubsidies.eatonGrossman_bertrand_exists_example
+#print axioms Feenstra.QuotasSubsidies.branderSpencerEatonGrossman_exists_example
+#print axioms Feenstra.QuotasSubsidies.verUnitCost
+#print axioms Feenstra.QuotasSubsidies.ver_envelope_of_quality
+#print axioms Feenstra.QuotasSubsidies.ver_quality_continuousAt
+#print axioms Feenstra.QuotasSubsidies.ver_envelope_solved
+#print axioms Feenstra.QuotasSubsidies.ver_envelope_exists
+#print axioms Feenstra.QuotasSubsidies.ver_envelope_needs_unique
+#print axioms Feenstra.QuotasSubsidies.verMarkup_fun_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.verMarkup_iff
+#print axioms Feenstra.QuotasSubsidies.verMarkup_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.verMarkup_exists
+#print axioms Feenstra.QuotasSubsidies.verShare_hasDerivAt
+#print axioms Feenstra.QuotasSubsidies.verPrices
+#print axioms Feenstra.QuotasSubsidies.IsVERMarkup
+#print axioms Feenstra.QuotasSubsidies.IsVERMarkup.foc
+#print axioms Feenstra.QuotasSubsidies.verPrices_share
+#print axioms Feenstra.QuotasSubsidies.equation_8_16_solved
+#print axioms Feenstra.QuotasSubsidies.equation_8_16_exists
+#print axioms Feenstra.QuotasSubsidies.equation_8_16_exists_example
