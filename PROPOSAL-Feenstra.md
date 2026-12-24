@@ -131,5 +131,11 @@ time: base project with declared dependencies, two or three section agents in sc
 merge with clash checks, docs, `verify.py` in the real project, a commit on a stacked branch, the
 README row and this proposal's status updated.
 
-Status: proposal written and all nine decisions settled 2026-12-24; Phase 0 in progress on
-branch `feenstra-scaffold`.
+Status: proposal written and all nine decisions settled 2026-12-24. Phase 0 done (scaffold
+commit). The whole book is done 2026-12-24: 1,916 theorems in thirteen projects, one stacked
+branch per chapter in the order 1, 2, 3, A, 4, 5, 6, B, 7, 8, 9, 10, 11 (Appendix B was finished before
+Chapter 7), each passing `verify.py`. Open items are listed in each project's
+`docs/corrections.md` under "Not formalised and limitations"; the main ones are the general GEV
+probability law (Appendix B), the Bernheim–Whinston truthful equilibrium for several lobbies
+(Chapter 9, a hypothesis with proved instances), and the direction of footnote 18 in Chapter 10,
+to be checked against Feenstra (1996).

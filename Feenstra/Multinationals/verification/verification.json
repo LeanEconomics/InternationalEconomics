@@ -1,0 +1,1736 @@
+{
+  "checked_at_utc": "2026-12-24T01:13:24.856172+00:00",
+  "theorems": 141,
+  "module_theorems": {
+    "FeenstraMultinationals/CapitalFlows.lean": 9,
+    "FeenstraMultinationals/Mundell.lean": 10,
+    "FeenstraMultinationals/VerticalMultinationals.lean": 12,
+    "FeenstraMultinationals/HorizontalMultinationals.lean": 23,
+    "FeenstraMultinationals/KnowledgeCapital.lean": 7,
+    "FeenstraMultinationals/MatchingJointVenture.lean": 12,
+    "FeenstraMultinationals/RauchTrindade.lean": 54,
+    "FeenstraMultinationals/ProblemsF2.lean": 14
+  },
+  "audited_declarations": 169,
+  "declarations": [
+    {
+      "name": "Feenstra.Multinationals.capitalFlowNetGain",
+      "kind": "def",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlowForeignPayment",
+      "kind": "def",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlowRedistribution",
+      "kind": "def",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_1",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_welfareGain",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_netGain_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_netGain_pos",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_rental_falls",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_11_3",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_11_3_labour_gains",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_sqrt_strictAnti",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.capitalFlow_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/CapitalFlows.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_swap_c",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_tariff_raises_rental",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_rentals_differ",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_tariff_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_inflow_reduces_trade",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_inflow_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_diagonal_inflow",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_end_state",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_end_state_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.mundell_rental_unchanged",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/Mundell.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.verticalFactorUse",
+      "kind": "def",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.verticalZonotope",
+      "kind": "def",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_vertical_AY",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_sector2_splits",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_parallelogram_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_parallelogram_subset_zonotope",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_zonotope_strictly_larger",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_zonotope_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_trade_pattern",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_hq_export",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_current_account",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_11_7",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.vertical_trade_pattern_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/VerticalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_2",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_3",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontalExportProfit",
+      "kind": "def",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontalPlantProfit",
+      "kind": "def",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontalPlantBeatsExport",
+      "kind": "def",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontalProductCondition",
+      "kind": "def",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_4",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontalExportProfit_eq_priceProfit",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.horizontal_optimal_price",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_5",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_5_prime",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_5_prime_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_6",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_7",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_7_not_sufficient",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_11_12_transport",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_11_12_fixedCost",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_a",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_b",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_c_size",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_c_similar_symmetric",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_c_similarity_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_c_similarity_11_7_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_8",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_dispersion_le",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.markusenVenables_dispersion_eq_half_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_7_prime",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/HorizontalMultinationals.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapitalSales",
+      "kind": "def",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapitalHorizontal",
+      "kind": "def",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapitalVertical",
+      "kind": "def",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_predictions_exclusive",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_horizontal_sum",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_horizontal_dispersion",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_horizontal_skill",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_vertical_sum",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_vertical_skill",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.knowledgeCapital_instances",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/KnowledgeCapital.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVentureProfit",
+      "kind": "def",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVentureProfitSet",
+      "kind": "def",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVentureProfitSet_scale",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_10",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVenture_argmax_scale",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVenture_envelope",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingJointVenture_convexOn",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProfit",
+      "kind": "def",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLaborDemand",
+      "kind": "def",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProfit_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLaborDemand_pos",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLaborDemand_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingCobbDouglas",
+      "kind": "def",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.matchingCobbDouglas_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_4",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_4_isoElastic",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_4_laborDemand",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/MatchingJointVenture.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_rpow_solve",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLaborDemand_lt_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLaborDemand_ratio",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_11",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_11_compare",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_11_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeZbar",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProb",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_12",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_12_isoElastic",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_u_le_one",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_u_lt_one",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_u_strictAnti",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeZbar_le_half_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_13",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProb_mem_Icc_iff",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProb_antitone",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeDomain",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeH",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeProb_zbar",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_integral",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_eq",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeDomain_pos",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeH_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeH_pos",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeH_strictAnti",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeH_strictAnti_k",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeDomain_u",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_eq_of_domain",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_one",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_23",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeDomain_iff_of_lt_half",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeDomain_iff_of_half_le",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_unbounded",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_a_ratio",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_tendsto_of_lt_half",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_tendsto_of_half_le",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeLHS_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeHomeDemand",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeForeignDemand",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeEquilibrium",
+      "kind": "def",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeForeignDemand_eq",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindadeForeignDemand_eq_LHS_mul",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_16",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.equation_11_16_converse",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_one_sub_prob_pos",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.footnote_22",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_a",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_wage_lt_autarky",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_u_bound",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_b",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_b_exists",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_c_ratio",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_X_mul_u",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_c",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_d",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_d_deriv",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_d_fixedZbar",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.rauchTrindade_d_limit",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/RauchTrindade.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.brecherDiazIncome",
+      "kind": "def",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_1",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_2",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_2_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_3",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_3_endpoint",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_5_marginalProducts",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_5_a",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_5_b",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_5_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_6_a",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problemF2MigrationRelPrice",
+      "kind": "def",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problemF2NativeWelfare",
+      "kind": "def",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_6_b_marketClearing",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_6_b_relSupply",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_6_b",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    },
+    {
+      "name": "Feenstra.Multinationals.problem_11_6_b_instance",
+      "kind": "theorem",
+      "module": "FeenstraMultinationals/ProblemsF2.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.Multinationals.capitalFlowNetGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlowForeignPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlowRedistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_welfareGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_netGain_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_netGain_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_rental_falls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_11_3_labour_gains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_sqrt_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.capitalFlow_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_swap_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_tariff_raises_rental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_rentals_differ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_tariff_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_inflow_reduces_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_inflow_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_diagonal_inflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_end_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_end_state_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.mundell_rental_unchanged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.verticalFactorUse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.verticalZonotope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_vertical_AY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_sector2_splits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_parallelogram_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_parallelogram_subset_zonotope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_zonotope_strictly_larger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_zonotope_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_trade_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_hq_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_current_account": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_11_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.vertical_trade_pattern_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontalExportProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontalPlantProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontalPlantBeatsExport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontalProductCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontalExportProfit_eq_priceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.horizontal_optimal_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_5_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_5_prime_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_7_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_11_12_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_11_12_fixedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_c_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_c_similar_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_c_similarity_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_c_similarity_11_7_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_dispersion_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.markusenVenables_dispersion_eq_half_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_7_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapitalSales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapitalHorizontal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapitalVertical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_predictions_exclusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_horizontal_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_horizontal_dispersion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_horizontal_skill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_vertical_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_vertical_skill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.knowledgeCapital_instances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVentureProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVentureProfitSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVentureProfitSet_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVenture_argmax_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVenture_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingJointVenture_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLaborDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProfit_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLaborDemand_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLaborDemand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingCobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.matchingCobbDouglas_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_4_isoElastic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_4_laborDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_rpow_solve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLaborDemand_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLaborDemand_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_11_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_11_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeZbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_12_isoElastic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_u_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_u_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_u_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeZbar_le_half_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProb_mem_Icc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProb_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeProb_zbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeDomain_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeH_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeH_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeH_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeH_strictAnti_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeDomain_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_eq_of_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeDomain_iff_of_lt_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeDomain_iff_of_half_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_a_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_tendsto_of_lt_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_tendsto_of_half_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeLHS_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeHomeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeForeignDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeForeignDemand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindadeForeignDemand_eq_LHS_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.equation_11_16_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_one_sub_prob_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.footnote_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_wage_lt_autarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_u_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_b_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_c_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_X_mul_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_d_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_d_fixedZbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.rauchTrindade_d_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.brecherDiazIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_3_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_5_marginalProducts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problemF2MigrationRelPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problemF2NativeWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_6_b_marketClearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_6_b_relSupply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.Multinationals.problem_11_6_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraMultinationals/CapitalFlows.lean": "ce5271dc02262fdcece1315867c0937821ad59498a6648342d4d314814bffcb0",
+    "FeenstraMultinationals/Mundell.lean": "e24778847f50a54140d026b0a049c556b6253b8f4619a87ded2417c53277e37e",
+    "FeenstraMultinationals/VerticalMultinationals.lean": "7166c38b6d8bbc3b4d8fcf2d0c639b187b3176da06250b500d085843fcdcab2f",
+    "FeenstraMultinationals/HorizontalMultinationals.lean": "9d588da3d4f6ff457a9cd26eff15a7f1b358f60730c6e0d7648a33e4697c32a5",
+    "FeenstraMultinationals/KnowledgeCapital.lean": "b8c58366468fcd6cc63ffd51a8f2edd1d7c1271c76571f2a51a9777ff52e7eff",
+    "FeenstraMultinationals/MatchingJointVenture.lean": "fbf2e420065340bd6ffee676f68792aa244161513cbee24a284e65ec686df53f",
+    "FeenstraMultinationals/RauchTrindade.lean": "e32d52dcbca0a31ef9c7ce30662f88735674d00837014fd94e08c7a6c1b1645c",
+    "FeenstraMultinationals/ProblemsF2.lean": "e6aa1089c1e5009e1f821446f573ec31de672f90ae27454bb5d89b3a8911e2f9",
+    "FeenstraMultinationals.lean": "b58f087ee3a36ce760d22d2ca2ae1d7b339a41e15f20dcc78417e4f76f86aa82",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "80dce90031326db755e6402c6e1666997ac03bd99e12bff9e3f3440719de055f",
+    "lake-manifest.json": "79685eda2741876f5b304c5e808631898b1af03d252c9051d5d80327620c6ada",
+    "proof-manifest.json": "beca0e9df76d19759027419aeeb97f51f96a0afd0c0456d5d50e929457cad836",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "017b73ec1ff6c782e237bfa743086acf5a8dd2f70e4ab1b40dff840545db38db",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 11: multinationals and organization of the firm (vertical and horizontal multinationals, the FPE set with a third activity, Markusen-Venables, Rauch-Trindade, incomplete contracts)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 11, pp. 371-409"
+}

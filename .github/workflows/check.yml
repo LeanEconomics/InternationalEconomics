@@ -20,7 +20,8 @@ jobs:
                   Feenstra/IntermediateInputs, Feenstra/GravityIncreasingReturns,
                   Feenstra/GainsFromTrade, Feenstra/DiscreteChoice,
                   Feenstra/TariffsDumping, Feenstra/QuotasSubsidies,
-                  Feenstra/PoliticalEconomy, Feenstra/TradeEndogenousGrowth]
+                  Feenstra/PoliticalEconomy, Feenstra/TradeEndogenousGrowth,
+                  Feenstra/Multinationals]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
