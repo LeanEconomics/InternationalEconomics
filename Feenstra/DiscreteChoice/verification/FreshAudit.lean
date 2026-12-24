@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Probability.CDF
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.NumberTheory.Harmonic.GammaDeriv
+import Mathlib.MeasureTheory.Integral.Marginal
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
@@ -832,6 +833,1299 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Kirkby
 -/
 
+/-! # The generalised extreme value law exists (Theorem 1, general generator)
+
+Feenstra, Appendix B, Theorem 1 (McFadden 1978, 1981), pp. 430–431: conditions (i)–(iii) on `H`
+make `F(ε) = exp(-H(e^{-ε}))` of (B.4) the CDF of a probability law on `ι → ℝ`.
+
+* `gevMixedSigns H D`: condition (iii) in full. `D S` is the mixed partial derivative of `H` in the
+  variables `S` (each at most once); for nonempty `S` it is continuous on the positive orthant,
+  nonnegative for `|S|` odd and nonpositive for `|S|` even. `gevConditions`: (i), (ii) and (iii).
+* `gevConditions_monotone`, `gevConditions_nonneg`, `gevConditions_continuousOn`,
+  `gevConditions_pos`: monotonicity, sign, continuity and strict positivity of `H` are
+  consequences, not extra assumptions.
+* `gevMixedClass`: functions of `ε` with nonnegative continuous mixed partials; closed under sums
+  and products (`gevMixedClass_add`, `gevMixedClass_mul`, the Leibniz rule over subsets).
+* `gevCornerSum`: the alternating sum of a function over the corners of a box.
+  `gev_box_integral`: the iterated fundamental theorem of calculus, giving a continuous
+  nonnegative density whose integral over every box is the corner sum of `F`.
+* `gevLaw H μ`: `μ` is a probability measure with CDF (B.4).
+  `gevLaw_exists_density`: under (i)–(iii) such a law exists, with a continuous density;
+  `gevLaw_unique`; `mcfadden_gevLaw_existsUnique`: there is exactly one.
+-/
+
+namespace Feenstra.DiscreteChoice
+
+open MeasureTheory Real Set Filter Topology Function
+
+variable {ι : Type*}
+
+/-- Condition (iii) of Theorem 1, Feenstra p. 430, for all orders: `D S` is the mixed partial
+derivative of `H` with respect to the distinct variables in `S` on the positive orthant; for
+nonempty `S` it is continuous, nonnegative if `|S|` is odd and nonpositive if `|S|` is even. -/
+def gevMixedSigns [DecidableEq ι] (H : (ι → ℝ) → ℝ) (D : Finset ι → (ι → ℝ) → ℝ) : Prop :=
+  D ∅ = H ∧
+  (∀ S : Finset ι, ∀ j ∉ S, ∀ x : ι → ℝ, (∀ k, 0 < x k) →
+    HasDerivAt (fun t => D S (update x j t)) (D (insert j S) x) (x j)) ∧
+  (∀ S : Finset ι, S.Nonempty → ContinuousOn (D S) {x | ∀ k, 0 < x k}) ∧
+  ∀ S : Finset ι, S.Nonempty → ∀ x : ι → ℝ, (∀ k, 0 < x k) → 0 ≤ (-1) ^ (S.card + 1) * D S x
+
+/-- Conditions (i)–(iii) of Theorem 1, Feenstra p. 430. (The book's nonnegativity of `H` follows:
+`gevConditions_nonneg`.) -/
+def gevConditions [DecidableEq ι] (H : (ι → ℝ) → ℝ) : Prop :=
+  gevHomogeneous H ∧ gevUnbounded H ∧ ∃ D, gevMixedSigns H D
+
+/-- `μ` is the generalised extreme value law with generator `H`: a probability measure on `ι → ℝ`
+whose joint CDF is `F(ε) = exp(-H(e^{-ε}))`, Feenstra (B.4). -/
+def gevLaw (H : (ι → ℝ) → ℝ) (μ : Measure (ι → ℝ)) : Prop :=
+  IsProbabilityMeasure μ ∧
+    ∀ ε : ι → ℝ, μ (Set.pi univ fun k => Iic (ε k)) = ENNReal.ofReal (gevCDF H ε)
+
+/-- The order-one part of (iii): `H` has nonnegative first partials `D {j}`. -/
+theorem gevMixedSigns_firstOrderSign [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    {D : Finset ι → (ι → ℝ) → ℝ} (hD : gevMixedSigns H D) :
+    gevFirstOrderSign H fun j => D {j} := by
+  intro x hx j
+  refine ⟨?_, ?_⟩
+  · have h := hD.2.1 ∅ j (Finset.notMem_empty j) x hx
+    rw [hD.1] at h
+    simpa using h
+  · simpa using hD.2.2.2 {j} (Finset.singleton_nonempty j) x hx
+
+theorem gevFirstOrder_le_update [DecidableEq ι] {H : (ι → ℝ) → ℝ} {Hj : ι → (ι → ℝ) → ℝ}
+    (h1 : gevFirstOrderSign H Hj) {x : ι → ℝ} (hx : ∀ k, 0 < x k) (j : ι) {s t : ℝ} (hs : 0 < s)
+    (hst : s ≤ t) : H (update x j s) ≤ H (update x j t) := by
+  have hd : ∀ r ∈ Ioi (0 : ℝ),
+      HasDerivAt (fun t => H (update x j t)) (Hj j (update x j r)) r := by
+    intro r hr
+    have h := (h1 (update x j r) (gev_update_pos hx j hr) j).1
+    simpa using h
+  have hmono : MonotoneOn (fun t => H (update x j t)) (Ioi 0) := by
+    refine monotoneOn_of_deriv_nonneg (convex_Ioi 0)
+      (fun r hr => (hd r hr).continuousAt.continuousWithinAt) ?_ ?_
+    · rw [interior_Ioi]
+      exact fun r hr => (hd r hr).differentiableAt.differentiableWithinAt
+    · rw [interior_Ioi]
+      intro r hr
+      rw [(hd r hr).deriv]
+      exact (h1 (update x j r) (gev_update_pos hx j hr) j).2
+  exact hmono hs (hs.trans_le hst) hst
+
+/-- A generator with nonnegative first partials is increasing on the positive orthant. -/
+theorem gevFirstOrder_monotone [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    {Hj : ι → (ι → ℝ) → ℝ} (h1 : gevFirstOrderSign H Hj) {x y : ι → ℝ} (hx : ∀ k, 0 < x k)
+    (hxy : ∀ k, x k ≤ y k) : H x ≤ H y := by
+  have := Fintype.ofFinite ι
+  have key : ∀ S : Finset ι, H x ≤ H fun k => if k ∈ S then y k else x k := by
+    intro S
+    induction S using Finset.induction with
+    | empty => simp
+    | insert j S hj ih =>
+      refine ih.trans ?_
+      set z : ι → ℝ := fun k => if k ∈ S then y k else x k with hz
+      have hzpos : ∀ k, 0 < z k := by
+        intro k
+        simp only [hz]
+        split_ifs
+        · exact (hx k).trans_le (hxy k)
+        · exact hx k
+      have hzj : z j = x j := by simp [hz, hj]
+      have h := gevFirstOrder_le_update h1 hzpos j (hx j) (hxy j)
+      rw [← hzj, update_eq_self] at h
+      refine h.trans (le_of_eq (congrArg H ?_))
+      funext k
+      by_cases hk : k = j
+      · subst hk
+        simp
+      · simp [hz, hk]
+  simpa using key Finset.univ
+
+theorem gevConditions_monotone [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {x y : ι → ℝ} (hx : ∀ k, 0 < x k) (hxy : ∀ k, x k ≤ y k) :
+    H x ≤ H y := by
+  have := Fintype.ofFinite ι
+  obtain ⟨-, -, D, hD⟩ := hH
+  exact gevFirstOrder_monotone (gevMixedSigns_firstOrderSign hD) hx hxy
+
+/-- Under (i) and (iii) the generator is nonnegative on the positive orthant (the book assumes
+this; it is implied). -/
+theorem gevConditions_nonneg [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {x : ι → ℝ} (hx : ∀ k, 0 < x k) : 0 ≤ H x := by
+  have := Fintype.ofFinite ι
+  have h := gevConditions_monotone hH hx (y := (2 : ℝ) • x) fun k => by
+    simp only [Pi.smul_apply, smul_eq_mul]
+    linarith [hx k]
+  rw [hH.1 x hx 2 two_pos] at h
+  linarith
+
+/-- Under (i) and (iii) the generator is continuous on the positive orthant. -/
+theorem gevConditions_continuousOn [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) : ContinuousOn H {x | ∀ k, 0 < x k} := by
+  have := Fintype.ofFinite ι
+  intro x hx
+  refine ContinuousAt.continuousWithinAt ?_
+  have h0 := gevConditions_nonneg hH hx
+  rw [Metric.continuousAt_iff']
+  intro e he
+  obtain ⟨d, hd0, hd1, hde⟩ : ∃ d : ℝ, 0 < d ∧ d < 1 ∧ d * H x < e := by
+    refine ⟨min (1 / 2) (e / (2 * (H x + 1))), by positivity,
+      (min_le_left _ _).trans_lt (by norm_num), ?_⟩
+    calc min (1 / 2) (e / (2 * (H x + 1))) * H x ≤ e / (2 * (H x + 1)) * H x :=
+          mul_le_mul_of_nonneg_right (min_le_right _ _) h0
+      _ < e := by
+          rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+          nlinarith
+  have hnear : ∀ᶠ y in 𝓝 x, ∀ k, (1 - d) * x k < y k ∧ y k < (1 + d) * x k := by
+    refine eventually_all.2 fun k => ?_
+    have hc : Tendsto (fun y : ι → ℝ => y k) (𝓝 x) (𝓝 (x k)) := (continuous_apply k).tendsto x
+    have hxk : 0 < x k := hx k
+    exact (hc.eventually (lt_mem_nhds (by nlinarith))).and
+      (hc.eventually (gt_mem_nhds (by nlinarith)))
+  filter_upwards [hnear] with y hy
+  have hlo : ∀ k, 0 < ((1 - d) • x) k := fun k => mul_pos (by linarith) (hx k)
+  have h1 := gevConditions_monotone hH hlo (y := y) fun k => (hy k).1.le
+  have h2 := gevConditions_monotone hH (fun k => (hlo k).trans (hy k).1) (y := (1 + d) • x)
+    fun k => (hy k).2.le
+  rw [hH.1 x hx _ (by linarith)] at h1 h2
+  rw [Real.dist_eq, abs_lt]
+  constructor <;> nlinarith
+
+/-- Under (i)–(iii) the generator is strictly positive on the positive orthant. -/
+theorem gevConditions_pos [Finite ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {x : ι → ℝ} (hx : ∀ k, 0 < x k) : 0 < H x := by
+  have := Fintype.ofFinite ι
+  rcases (gevConditions_nonneg hH hx).lt_or_eq with h | h
+  · exact h
+  exfalso
+  obtain ⟨j⟩ := ‹Nonempty ι›
+  obtain ⟨t, ht, ht1⟩ := (((hH.2.1 x hx j).eventually (eventually_gt_atTop 0)).and
+    (eventually_ge_atTop (x j))).exists
+  have hc : 1 ≤ t / x j := (one_le_div (hx j)).2 ht1
+  have hle := gevConditions_monotone hH (gev_update_pos hx j ((hx j).trans_le ht1))
+    (y := (t / x j) • x) fun k => by
+      by_cases hk : k = j
+      · subst hk
+        simp [div_mul_cancel₀ t (hx k).ne']
+      · simp only [update_of_ne hk, Pi.smul_apply, smul_eq_mul]
+        nlinarith [hx k]
+  rw [hH.1 x hx _ (by linarith), ← h, mul_zero] at hle
+  linarith
+
+/-- Functions of `ε` whose mixed partial derivatives over subsets of `U` (each variable at most
+once) exist everywhere and are continuous and nonnegative. -/
+def gevMixedClass [DecidableEq ι] (U : Finset ι) (g : (ι → ℝ) → ℝ) : Prop :=
+  ∃ G : Finset ι → (ι → ℝ) → ℝ, G ∅ = g ∧ (∀ S ⊆ U, Continuous (G S) ∧ ∀ x, 0 ≤ G S x) ∧
+    ∀ S ⊆ U, ∀ j ∈ U, j ∉ S → ∀ x : ι → ℝ,
+      HasDerivAt (fun t => G S (update x j t)) (G (insert j S) x) (x j)
+
+theorem gevMixedClass_mono [DecidableEq ι] {U V : Finset ι} (hUV : U ⊆ V) {g : (ι → ℝ) → ℝ}
+    (h : gevMixedClass V g) : gevMixedClass U g := by
+  obtain ⟨G, h0, h1, h2⟩ := h
+  exact ⟨G, h0, fun S hS => h1 S (hS.trans hUV), fun S hS j hj => h2 S (hS.trans hUV) j (hUV hj)⟩
+
+theorem gevMixedClass_add [DecidableEq ι] {U : Finset ι} {f g : (ι → ℝ) → ℝ}
+    (hf : gevMixedClass U f) (hg : gevMixedClass U g) :
+    gevMixedClass U fun x => f x + g x := by
+  obtain ⟨A, a0, a1, a2⟩ := hf
+  obtain ⟨B, b0, b1, b2⟩ := hg
+  refine ⟨fun S x => A S x + B S x, by simp [a0, b0], fun S hS =>
+    ⟨(a1 S hS).1.add (b1 S hS).1, fun x => add_nonneg ((a1 S hS).2 x) ((b1 S hS).2 x)⟩,
+    fun S hS j hj hjS x => (a2 S hS j hj hjS x).add (b2 S hS j hj hjS x)⟩
+
+/-- The Leibniz rule for mixed partials over sets of distinct variables: the class is closed under
+products, with `(fg)_S = Σ_{A ⊆ S} f_A g_{S \ A}`. -/
+theorem gevMixedClass_mul [DecidableEq ι] {U : Finset ι} {f g : (ι → ℝ) → ℝ}
+    (hf : gevMixedClass U f) (hg : gevMixedClass U g) :
+    gevMixedClass U fun x => f x * g x := by
+  obtain ⟨A, a0, a1, a2⟩ := hf
+  obtain ⟨B, b0, b1, b2⟩ := hg
+  refine ⟨fun S x => ∑ T ∈ S.powerset, A T x * B (S \ T) x, by simp [a0, b0], fun S hS => ⟨?_, ?_⟩,
+    ?_⟩
+  · exact continuous_finsetSum _ fun T hT =>
+      (a1 T ((Finset.mem_powerset.1 hT).trans hS)).1.mul (b1 _ (Finset.sdiff_subset.trans hS)).1
+  · exact fun x => Finset.sum_nonneg fun T hT =>
+      mul_nonneg ((a1 T ((Finset.mem_powerset.1 hT).trans hS)).2 x)
+        ((b1 _ (Finset.sdiff_subset.trans hS)).2 x)
+  · intro S hS j hj hjS x
+    have hterm : ∀ T ∈ S.powerset,
+        HasDerivAt (fun t => A T (update x j t) * B (S \ T) (update x j t))
+          (A (insert j T) x * B (S \ T) x + A T x * B (insert j (S \ T)) x) (x j) := by
+      intro T hT
+      have hT' := Finset.mem_powerset.1 hT
+      have h := (a2 T (hT'.trans hS) j hj (fun h => hjS (hT' h)) x).fun_mul
+        (b2 (S \ T) (Finset.sdiff_subset.trans hS) j hj
+          (fun h => hjS (Finset.sdiff_subset h)) x)
+      simpa using h
+    have hsum := HasDerivAt.fun_sum hterm
+    convert hsum using 1
+    change ∑ T ∈ (insert j S).powerset, A T x * B (insert j S \ T) x = _
+    rw [Finset.sum_powerset_insert hjS, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun T hT => ?_
+    have hT' := Finset.mem_powerset.1 hT
+    have hjT : j ∉ T := fun h => hjS (hT' h)
+    rw [Finset.insert_sdiff_of_notMem _ hjT, Finset.insert_sdiff_insert,
+      Finset.sdiff_insert_of_notMem hjS, add_comm]
+
+/-- The alternating sum of `G` over the corners of the box `∏_{k ∈ S} [a_k, b_k]`, the coordinates
+outside `S` being held at `x`. -/
+def gevCornerSum [DecidableEq ι] (S : Finset ι) (a b : ι → ℝ) (G : (ι → ℝ) → ℝ) (x : ι → ℝ) : ℝ :=
+  ∑ A ∈ S.powerset,
+    (-1) ^ A.card * G fun k => if k ∈ A then a k else if k ∈ S then b k else x k
+
+theorem gevCornerSum_insert [DecidableEq ι] {S : Finset ι} {j : ι} (hj : j ∉ S) (a b : ι → ℝ)
+    (G : (ι → ℝ) → ℝ) (x : ι → ℝ) :
+    gevCornerSum (insert j S) a b G x =
+      gevCornerSum S a b G (update x j (b j)) - gevCornerSum S a b G (update x j (a j)) := by
+  unfold gevCornerSum
+  rw [Finset.sum_powerset_insert hj, sub_eq_add_neg, ← Finset.sum_neg_distrib]
+  congr 1
+  · refine Finset.sum_congr rfl fun A hA => ?_
+    have hjA : j ∉ A := fun h => hj (Finset.mem_powerset.1 hA h)
+    congr 2
+    funext k
+    by_cases hk : k = j
+    · subst hk
+      simp [hj, hjA]
+    · simp [hk]
+  · refine Finset.sum_congr rfl fun A hA => ?_
+    have hjA : j ∉ A := fun h => hj (Finset.mem_powerset.1 hA h)
+    rw [Finset.card_insert_of_notMem hjA, pow_succ, mul_neg_one, neg_mul]
+    congr 3
+    funext k
+    by_cases hk : k = j
+    · subst hk
+      simp [hj, hjA]
+    · simp [hk]
+
+theorem gevCornerSum_hasDerivAt [DecidableEq ι] {S : Finset ι} {j : ι} (hj : j ∉ S) (a b : ι → ℝ)
+    {G G' : (ι → ℝ) → ℝ}
+    (hG : ∀ x : ι → ℝ, HasDerivAt (fun t => G (update x j t)) (G' x) (x j)) (x : ι → ℝ) (t : ℝ) :
+    HasDerivAt (fun t => gevCornerSum S a b G (update x j t))
+      (gevCornerSum S a b G' (update x j t)) t := by
+  unfold gevCornerSum
+  refine HasDerivAt.fun_sum fun A hA => ?_
+  have hjA : j ∉ A := fun h => hj (Finset.mem_powerset.1 hA h)
+  have hpt : ∀ s, (fun k => if k ∈ A then a k else if k ∈ S then b k else update x j s k) =
+      update (fun k => if k ∈ A then a k else if k ∈ S then b k else x k) j s := by
+    intro s
+    funext k
+    by_cases hk : k = j
+    · subst hk
+      simp [hj, hjA]
+    · simp [hk]
+  simp_rw [hpt]
+  have h := hG (update (fun k => if k ∈ A then a k else if k ∈ S then b k else x k) j t)
+  simp only [update_idem, update_self] at h
+  exact h.const_mul _
+
+theorem gevCornerSum_continuous [DecidableEq ι] (S : Finset ι) (a b : ι → ℝ) {G : (ι → ℝ) → ℝ}
+    (hG : Continuous G) : Continuous (gevCornerSum S a b G) := by
+  unfold gevCornerSum
+  refine continuous_finsetSum _ fun A _ => continuous_const.mul (hG.comp ?_)
+  refine continuous_pi fun k => ?_
+  split_ifs <;> fun_prop
+
+/-- One-dimensional fundamental theorem of calculus for a nonnegative continuous derivative, as a
+Lebesgue integral. -/
+theorem gev_lintegral_Ioc_of_hasDerivAt {g g' : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hd : ∀ t, HasDerivAt g (g' t) t) (hc : Continuous g') (h0 : ∀ t, 0 ≤ g' t) :
+    ∫⁻ t in Ioc a b, ENNReal.ofReal (g' t) = ENNReal.ofReal (g b - g a) := by
+  rw [← ofReal_integral_eq_lintegral_ofReal
+      ((hc.integrableOn_Icc (a := a) (b := b)).mono_set Ioc_subset_Icc_self)
+      (Eventually.of_forall h0), ← intervalIntegral.integral_of_le hab,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hd t)
+      (hc.intervalIntegrable a b)]
+
+/-- The iterated fundamental theorem of calculus. Let the mixed partials `𝒦 S` (`S` nonempty) of
+`𝒦 ∅` be continuous and nonnegative and let `Q` be in the mixed class over `S`. Then there is a
+continuous nonnegative `f` (the mixed partial over `S` of `Q e^{𝒦 ∅}`) whose integral over any box
+in the coordinates `S` is the corner sum of `Q e^{𝒦 ∅}`. -/
+theorem gev_box_integral [Finite ι] [DecidableEq ι] {𝒦 : Finset ι → (ι → ℝ) → ℝ}
+    (hc : ∀ S, Continuous (𝒦 S)) (h0 : ∀ S, S.Nonempty → ∀ x, 0 ≤ 𝒦 S x)
+    (hd : ∀ S, ∀ j ∉ S, ∀ x : ι → ℝ,
+      HasDerivAt (fun t => 𝒦 S (update x j t)) (𝒦 (insert j S) x) (x j)) (S : Finset ι) :
+    ∀ Q : (ι → ℝ) → ℝ, gevMixedClass S Q → ∃ f : (ι → ℝ) → ℝ, Continuous f ∧ (∀ x, 0 ≤ f x) ∧
+      ∀ a b : ι → ℝ, (∀ k, a k ≤ b k) → ∀ x,
+        0 ≤ gevCornerSum S a b (fun y => Q y * exp (𝒦 ∅ y)) x ∧
+        lmarginal (fun k => volume.restrict (Ioc (a k) (b k))) S
+          (fun y => ENNReal.ofReal (f y)) x =
+            ENNReal.ofReal (gevCornerSum S a b (fun y => Q y * exp (𝒦 ∅ y)) x) := by
+  have := Fintype.ofFinite ι
+  induction S using Finset.induction with
+  | empty =>
+    rintro Q ⟨G, hG0, hG1, -⟩
+    have hQ := hG1 ∅ le_rfl
+    rw [hG0] at hQ
+    refine ⟨fun y => Q y * exp (𝒦 ∅ y), hQ.1.mul (continuous_exp.comp (hc ∅)),
+      fun x => mul_nonneg (hQ.2 x) (exp_pos _).le, fun a b _ x => ?_⟩
+    have : gevCornerSum ∅ a b (fun y => Q y * exp (𝒦 ∅ y)) x = Q x * exp (𝒦 ∅ x) := by
+      simp [gevCornerSum]
+    rw [this, lmarginal_empty]
+    exact ⟨mul_nonneg (hQ.2 x) (exp_pos _).le, rfl⟩
+  | insert j S hj ih =>
+    intro Q hQ
+    obtain ⟨G, hG0, hG1, hG2⟩ := id hQ
+    have hjU : ({j} : Finset ι) ⊆ insert j S := by simp
+    have hdQ : gevMixedClass S (G {j}) := by
+      refine ⟨fun T => G (insert j T), by simp,
+        fun T hT => hG1 _ (Finset.insert_subset_insert j hT), fun T hT i hi hiT x => ?_⟩
+      have hij : i ≠ j := fun h => hj (h ▸ hi)
+      have h := hG2 (insert j T) (Finset.insert_subset_insert j hT) i
+        (Finset.mem_insert_of_mem hi) (by simp [hij, hiT]) x
+      rwa [Finset.insert_comm] at h
+    have hdK : gevMixedClass S (𝒦 {j}) := by
+      refine ⟨fun T => 𝒦 (insert j T), by simp,
+        fun T _ => ⟨hc _, h0 _ (Finset.insert_nonempty j T)⟩, fun T _ i hi hiT x => ?_⟩
+      have hij : i ≠ j := fun h => hj (h ▸ hi)
+      have h := hd (insert j T) i (by simp [hij, hiT]) x
+      rwa [Finset.insert_comm] at h
+    have hQ' : gevMixedClass S fun x => G {j} x + Q x * 𝒦 {j} x :=
+      gevMixedClass_add hdQ (gevMixedClass_mul (gevMixedClass_mono (Finset.subset_insert j S) hQ)
+        hdK)
+    obtain ⟨f, hfc, hf0, hf⟩ := ih _ hQ'
+    refine ⟨f, hfc, hf0, fun a b hab x => ?_⟩
+    have hcQ : Continuous Q := by
+      rw [← hG0]
+      exact (hG1 ∅ (Finset.empty_subset _)).1
+    have hder : ∀ x : ι → ℝ, HasDerivAt
+        (fun t => (fun y => Q y * exp (𝒦 ∅ y)) (update x j t))
+        ((fun y => (G {j} y + Q y * 𝒦 {j} y) * exp (𝒦 ∅ y)) x) (x j) := by
+      intro x
+      have e1 := hG2 ∅ (Finset.empty_subset _) j (Finset.mem_insert_self j S)
+        (Finset.notMem_empty j) x
+      have e2 := (hd ∅ j (Finset.notMem_empty j) x).exp
+      rw [hG0] at e1
+      have e3 := e1.mul e2
+      simp only [insert_empty_eq, update_eq_self] at e3
+      convert e3 using 1
+      ring
+    have hcont : Continuous fun t =>
+        gevCornerSum S a b (fun y => (G {j} y + Q y * 𝒦 {j} y) * exp (𝒦 ∅ y)) (update x j t) := by
+      refine (gevCornerSum_continuous S a b ?_).comp (continuous_const.update j continuous_id)
+      exact (((hG1 {j} hjU).1.add (hcQ.mul (hc _))).mul (continuous_exp.comp (hc ∅)))
+    have hdt := gevCornerSum_hasDerivAt hj a b (G := fun y => Q y * exp (𝒦 ∅ y))
+      (G' := fun y => (G {j} y + Q y * 𝒦 {j} y) * exp (𝒦 ∅ y)) hder x
+    have hnn := fun t => (hf a b hab (update x j t)).1
+    rw [gevCornerSum_insert hj]
+    constructor
+    · exact sub_nonneg.2 (monotone_of_hasDerivAt_nonneg hdt hnn (hab j))
+    · rw [lmarginal_insert _ hfc.measurable.ennreal_ofReal hj]
+      simp_rw [fun t => (hf a b hab (update x j t)).2]
+      exact gev_lintegral_Ioc_of_hasDerivAt (hab j) hdt hcont hnn
+
+/-- The mixed partials of `-H(e^{-ε})` in `ε`: `(-1)^{|S|+1} H_S(e^{-ε}) ∏_{k ∈ S} e^{-ε_k}`. They
+are nonnegative for nonempty `S` exactly by condition (iii). -/
+noncomputable def gevExponent (D : Finset ι → (ι → ℝ) → ℝ) (S : Finset ι) (ε : ι → ℝ) : ℝ :=
+  (-1) ^ (S.card + 1) * D S (fun k => exp (-ε k)) * ∏ k ∈ S, exp (-ε k)
+
+theorem gevExponent_empty [DecidableEq ι] {H : (ι → ℝ) → ℝ} {D : Finset ι → (ι → ℝ) → ℝ}
+    (hD : gevMixedSigns H D) (ε : ι → ℝ) : exp (gevExponent D ∅ ε) = gevCDF H ε := by
+  simp [gevExponent, gevCDF, hD.1]
+
+theorem gevExponent_nonneg [DecidableEq ι] {H : (ι → ℝ) → ℝ} {D : Finset ι → (ι → ℝ) → ℝ}
+    (hD : gevMixedSigns H D) {S : Finset ι} (hS : S.Nonempty) (ε : ι → ℝ) :
+    0 ≤ gevExponent D S ε :=
+  mul_nonneg (hD.2.2.2 S hS _ fun _ => exp_pos _) (Finset.prod_nonneg fun _ _ => (exp_pos _).le)
+
+theorem gevExponent_continuous [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    {D : Finset ι → (ι → ℝ) → ℝ} (hH : gevConditions H) (hD : gevMixedSigns H D) (S : Finset ι) :
+    Continuous (gevExponent D S) := by
+  have := Fintype.ofFinite ι
+  have hDS : ContinuousOn (D S) {x | ∀ k, 0 < x k} := by
+    rcases S.eq_empty_or_nonempty with rfl | hS
+    · rw [hD.1]
+      exact gevConditions_continuousOn hH
+    · exact hD.2.2.1 S hS
+  have h1 : Continuous fun ε : ι → ℝ => D S fun k => exp (-ε k) :=
+    hDS.comp_continuous (by fun_prop) fun ε k => exp_pos _
+  unfold gevExponent
+  exact (continuous_const.mul h1).mul (by fun_prop)
+
+theorem gevExponent_hasDerivAt [DecidableEq ι] {H : (ι → ℝ) → ℝ} {D : Finset ι → (ι → ℝ) → ℝ}
+    (hD : gevMixedSigns H D) (S : Finset ι) (j : ι) (hj : j ∉ S) (ε : ι → ℝ) :
+    HasDerivAt (fun t => gevExponent D S (update ε j t)) (gevExponent D (insert j S) ε) (ε j) := by
+  have h1 := hD.2.1 S j hj (fun k => exp (-ε k)) fun _ => exp_pos _
+  have h2 := (h1.comp (ε j) (hasDerivAt_neg (ε j)).exp).const_mul ((-1 : ℝ) ^ (S.card + 1))
+  have h3 := h2.mul_const (∏ k ∈ S, exp (-ε k))
+  have hfun : (fun t => gevExponent D S (update ε j t)) = fun t =>
+      (-1) ^ (S.card + 1) * ((fun t => D S (update (fun k => exp (-ε k)) j t)) ∘
+        fun t => exp (-t)) t * ∏ k ∈ S, exp (-ε k) := by
+    funext t
+    unfold gevExponent
+    have hp : ∏ k ∈ S, exp (-update ε j t k) = ∏ k ∈ S, exp (-ε k) :=
+      Finset.prod_congr rfl fun k hk => by
+        rw [update_of_ne (ne_of_mem_of_not_mem hk hj)]
+    have hx : (fun k => exp (-update ε j t k)) = update (fun k => exp (-ε k)) j (exp (-t)) := by
+      funext k
+      by_cases hk : k = j
+      · subst hk
+        simp
+      · simp [hk]
+    rw [hp, hx]
+    rfl
+  rw [hfun]
+  convert h3 using 1
+  unfold gevExponent
+  rw [Finset.card_insert_of_notMem hj, Finset.prod_insert hj]
+  ring
+
+/-- The corner sums of `F` over boxes `∏ (min(b_k, -n), b_k]` tend to `F(b)`: every other corner has
+a coordinate tending to `-∞`, where `F → 0` by condition (ii). -/
+theorem gevCornerSum_tendsto [Fintype ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ} (hH : gevConditions H)
+    (b x : ι → ℝ) :
+    Tendsto (fun n : ℕ => gevCornerSum Finset.univ (fun k => min (b k) (-(n : ℝ))) b (gevCDF H) x)
+      atTop (𝓝 (gevCDF H b)) := by
+  have hterm : ∀ A ∈ (Finset.univ : Finset ι).powerset, Tendsto (fun n : ℕ => (-1 : ℝ) ^ A.card *
+      gevCDF H fun k => if k ∈ A then min (b k) (-(n : ℝ)) else
+        if k ∈ (Finset.univ : Finset ι) then b k else x k) atTop
+      (𝓝 (if A = ∅ then gevCDF H b else 0)) := by
+    intro A _
+    rcases A.eq_empty_or_nonempty with rfl | hA
+    · simp
+    obtain ⟨j, hj⟩ := hA
+    rw [ite_eq_right (Finset.ne_empty_of_mem hj), ← mul_zero ((-1 : ℝ) ^ A.card)]
+    refine Tendsto.const_mul _ ?_
+    unfold gevCDF
+    refine tendsto_exp_neg_atTop_nhds_zero.comp ?_
+    have hbpos : ∀ k, 0 < (fun k => exp (-b k)) k := fun k => exp_pos _
+    have h1 : Tendsto (fun n : ℕ => H (update (fun k => exp (-b k)) j (exp n))) atTop atTop :=
+      (hH.2.1 _ hbpos j).comp (tendsto_exp_atTop.comp tendsto_natCast_atTop_atTop)
+    refine tendsto_atTop_mono (fun n => ?_) h1
+    refine gevConditions_monotone hH (gev_update_pos hbpos j (exp_pos _)) fun k => ?_
+    by_cases hk : k = j
+    · subst hk
+      simp only [update_self, hj, ↓reduceIte]
+      exact exp_le_exp.2 (by linarith [min_le_right (b k) (-(n : ℝ))])
+    · simp only [update_of_ne hk, Finset.mem_univ, ↓reduceIte]
+      refine exp_le_exp.2 (neg_le_neg ?_)
+      split_ifs
+      · exact min_le_left _ _
+      · exact le_rfl
+  have hsum := tendsto_finsetSum _ hterm
+  simpa [gevCornerSum] using hsum
+
+theorem gevBoxes_iUnion_Iic [Finite ι] (b : ι → ℝ) :
+    ⋃ n : ℕ, Set.pi univ (fun k => Ioc (min (b k) (-(n : ℝ))) (b k)) =
+      Set.pi univ fun k => Iic (b k) := by
+  have := Fintype.ofFinite ι
+  ext ε
+  simp only [mem_iUnion, Set.mem_pi, Set.mem_univ, true_implies, mem_Ioc, mem_Iic]
+  constructor
+  · rintro ⟨n, hn⟩ k
+    exact (hn k).2
+  · intro h
+    have hev : ∀ᶠ n : ℕ in atTop, ∀ k, -ε k < n := eventually_all.2 fun k =>
+      tendsto_natCast_atTop_atTop.eventually_gt_atTop (-ε k)
+    obtain ⟨n, hn⟩ := hev.exists
+    exact ⟨n, fun k => ⟨(min_le_right _ _).trans_lt (by linarith [hn k]), h k⟩⟩
+
+/-- A measure whose boxes have the corner sums of `F` as masses has CDF `F`. -/
+theorem gev_measure_Iic_of_boxes [Fintype ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)}
+    (hμ : ∀ a b : ι → ℝ, (∀ k, a k ≤ b k) → μ (Set.pi univ fun k => Ioc (a k) (b k)) =
+      ENNReal.ofReal (gevCornerSum Finset.univ a b (gevCDF H) 0)) (b : ι → ℝ) :
+    μ (Set.pi univ fun k => Iic (b k)) = ENNReal.ofReal (gevCDF H b) := by
+  have hmono : Monotone fun n : ℕ =>
+      Set.pi univ (fun k => Ioc (min (b k) (-(n : ℝ))) (b k)) := by
+    intro m n hmn
+    refine Set.pi_mono fun k _ => Ioc_subset_Ioc_left ?_
+    have : (m : ℝ) ≤ n := by exact_mod_cast hmn
+    exact min_le_min_left _ (by linarith)
+  have h1 := tendsto_measure_iUnion_atTop (μ := μ) hmono
+  rw [gevBoxes_iUnion_Iic] at h1
+  have h2 := (ENNReal.continuous_ofReal.tendsto _).comp (gevCornerSum_tendsto hH b 0)
+  refine tendsto_nhds_unique h1 (h2.congr fun n => ?_)
+  exact (hμ _ b fun k => min_le_left _ _).symm
+
+/-- `F → 1` as all coordinates tend to `+∞` (by homogeneity), so a measure with CDF `F` has total
+mass one. -/
+theorem gev_measure_univ_of_Iic [Finite ι] {H : (ι → ℝ) → ℝ} (hhom : gevHomogeneous H)
+    {μ : Measure (ι → ℝ)}
+    (hμ : ∀ b : ι → ℝ, μ (Set.pi univ fun k => Iic (b k)) = ENNReal.ofReal (gevCDF H b)) :
+    μ univ = 1 := by
+  have hmono : Monotone fun n : ℕ => Set.pi univ (fun _ : ι => Iic (n : ℝ)) := by
+    intro m n hmn
+    exact Set.pi_mono fun k _ => Iic_subset_Iic.2 (by exact_mod_cast hmn)
+  have hU : ⋃ n : ℕ, Set.pi univ (fun _ : ι => Iic (n : ℝ)) = univ := by
+    refine eq_univ_of_forall fun ε => mem_iUnion.2 ?_
+    have hev : ∀ᶠ n : ℕ in atTop, ∀ k, ε k ≤ n := eventually_all.2 fun k =>
+      tendsto_natCast_atTop_atTop.eventually_ge_atTop (ε k)
+    obtain ⟨n, hn⟩ := hev.exists
+    exact ⟨n, fun k _ => hn k⟩
+  have h1 := tendsto_measure_iUnion_atTop (μ := μ) hmono
+  rw [hU] at h1
+  have hF : ∀ n : ℕ, gevCDF H (fun _ => (n : ℝ)) = exp (-(exp (-(n : ℝ)) * H fun _ => 1)) := by
+    intro n
+    unfold gevCDF
+    rw [← hhom (fun _ => 1) (fun _ => one_pos) _ (exp_pos _)]
+    congr 3
+    funext k
+    simp
+  have h2 : Tendsto (fun n : ℕ => gevCDF H fun _ => (n : ℝ)) atTop (𝓝 1) := by
+    simp_rw [hF]
+    have h3 : Tendsto (fun n : ℕ => exp (-(n : ℝ))) atTop (𝓝 0) :=
+      tendsto_exp_neg_atTop_nhds_zero.comp tendsto_natCast_atTop_atTop
+    have h4 := (continuous_exp.tendsto _).comp (h3.mul_const (H fun _ => 1)).neg
+    simpa [comp_def] using h4
+  have h5 := (ENNReal.continuous_ofReal.tendsto _).comp h2
+  rw [ENNReal.ofReal_one] at h5
+  refine tendsto_nhds_unique h1 (h5.congr fun n => ?_)
+  exact (hμ fun _ => (n : ℝ)).symm
+
+/-- **Theorem 1 (McFadden 1978, 1981)**, the CDF claim, Feenstra (B.4), pp. 430–431: under
+conditions (i)–(iii) there is a probability law on `ι → ℝ` with CDF `F(ε) = exp(-H(e^{-ε}))`, and
+it has a continuous nonnegative density. -/
+theorem gevLaw_exists_density [Fintype ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) :
+    ∃ f : (ι → ℝ) → ℝ, Continuous f ∧ (∀ ε, 0 ≤ f ε) ∧
+      gevLaw H (volume.withDensity fun ε => ENNReal.ofReal (f ε)) := by
+  obtain ⟨D, hD⟩ := hH.2.2
+  have hone : gevMixedClass (Finset.univ : Finset ι) fun _ => 1 := by
+    refine ⟨fun S _ => if S = ∅ then 1 else 0, by simp, fun S _ => ⟨continuous_const, fun x => ?_⟩,
+      fun S _ j _ _ x => ?_⟩
+    · dsimp only
+      split_ifs <;> norm_num
+    · simpa using hasDerivAt_const (x j) (if S = ∅ then (1 : ℝ) else 0)
+  obtain ⟨f, hfc, hf0, hf⟩ := gev_box_integral (gevExponent_continuous hH hD)
+    (fun S hS => gevExponent_nonneg hD hS) (gevExponent_hasDerivAt hD) Finset.univ _ hone
+  refine ⟨f, hfc, hf0, ?_⟩
+  have hF : (fun y : ι → ℝ => 1 * exp (gevExponent D ∅ y)) = gevCDF H := by
+    funext y
+    rw [one_mul, gevExponent_empty hD]
+  have hbox : ∀ a b : ι → ℝ, (∀ k, a k ≤ b k) →
+      (volume.withDensity fun ε => ENNReal.ofReal (f ε)) (Set.pi univ fun k => Ioc (a k) (b k)) =
+        ENNReal.ofReal (gevCornerSum Finset.univ a b (gevCDF H) 0) := by
+    intro a b hab
+    have h := (hf a b hab 0).2
+    rw [hF, lmarginal_univ] at h
+    rw [withDensity_apply _ (MeasurableSet.univ_pi fun k => measurableSet_Ioc), ← h, volume_pi,
+      Measure.restrict_pi_pi]
+  have hI := gev_measure_Iic_of_boxes hH hbox
+  exact ⟨⟨gev_measure_univ_of_Iic hH.1 hI⟩, hI⟩
+
+/-- A law on `ι → ℝ` is determined by its joint CDF, so the generalised extreme value law with
+generator `H` is unique. -/
+theorem gevLaw_unique [Finite ι] {H : (ι → ℝ) → ℝ} {μ ν : Measure (ι → ℝ)} (hμ : gevLaw H μ)
+    (hν : gevLaw H ν) : μ = ν := by
+  have := hμ.1
+  have := hν.1
+  have := Fintype.ofFinite ι
+  have hspan : IsCountablySpanning (range (Iic : ℝ → Set ℝ)) :=
+    ⟨fun n : ℕ => Iic (n : ℝ), fun n => mem_range_self _, by
+      refine eq_univ_of_forall fun x => mem_iUnion.2 ?_
+      obtain ⟨n, hn⟩ := exists_nat_ge x
+      exact ⟨n, hn⟩⟩
+  have hgen := generateFrom_eq_pi (ι := ι) (C := fun _ => range (Iic : ℝ → Set ℝ))
+    (fun _ => by rw [← borel_eq_generateFrom_Iic]; exact (BorelSpace.measurable_eq (α := ℝ)).symm)
+    fun _ => hspan
+  refine ext_of_generate_finite _ hgen.symm (IsPiSystem.pi fun _ => isPiSystem_Iic) ?_ (by simp)
+  rintro _ ⟨s, hs, rfl⟩
+  choose ε hε using fun k => hs k (mem_univ k)
+  have hs' : s = fun k => Iic (ε k) := funext fun k => (hε k).symm
+  rw [hs', hμ.2, hν.2]
+
+/-- **Theorem 1**, law part: for every generator satisfying (i)–(iii) there is exactly one
+probability law on `ι → ℝ` with the CDF (B.4). -/
+theorem mcfadden_gevLaw_existsUnique [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) : ∃! μ : Measure (ι → ℝ), gevLaw H μ := by
+  have := Fintype.ofFinite ι
+  obtain ⟨f, -, -, hf⟩ := gevLaw_exists_density hH
+  exact ⟨_, hf, fun ν hν => gevLaw_unique hν hf⟩
+
+/-- Every generalised extreme value law is absolutely continuous. -/
+theorem gevLaw_absolutelyContinuous [Fintype ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) : μ ≪ volume := by
+  obtain ⟨f, -, -, hf⟩ := gevLaw_exists_density hH
+  rw [gevLaw_unique hμ hf]
+  exact withDensity_absolutelyContinuous _ _
+
+end Feenstra.DiscreteChoice
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Discrete choice with continuous quantities (Feenstra, Appendix B, pp. 437–438)
+
+Products `j : ι`; the price-and-characteristics term `φ(p_j, z_j)` is a function `φ j` of the
+price `p_j` (the characteristics `z_j` are held fixed and absorbed into the index `j`).
+
+* (B.21) `continuousChoiceUtility`: the deterministic part `ln y − ln φ(p_j)` of utility.
+* (B.23) `equation_B_23`: Roy's identity applied to (B.21) gives `c_j = y · φ'(p_j)/φ(p_j)`,
+  with exact derivatives (`HasDerivAt`).
+* (B.24) `continuousChoiceExpectedDemand`: `X_j = c_j P_j`.
+* (B.25) `continuousChoiceAggregate`: `G = ln y + ln H(φ⁻¹)`; (B.25′)
+  `continuousChoiceAggregateExp`, `equation_B_25_prime`: `exp G = y H(φ⁻¹)`, and
+  `continuousChoice_log_H_exp_utility`: `ln H(e^{V}) = G` by linear homogeneity of `H`.
+* **Theorem 2 (a)** `continuousChoiceTheorem2_a`: if the choice probability is McFadden's
+  `P_j = ∂ ln H(e^u)/∂u_j` at `u_k = ln y − ln φ_k` (the conclusion (B.6) of Theorem 1, taken
+  as a hypothesis), then `c_j P_j = −(∂G/∂p_j)/(∂G/∂y)`.
+* **Theorem 2 (b)** `continuousChoiceTheorem2_b`: if the expected maximum of `u_k + ε_k` equals
+  `ln H(e^u)` plus a constant (the expected-maximum identity of the extreme-value model, an
+  explicit hypothesis), then the expected maximum of the utilities (B.21) is `G` plus the same
+  constant. `continuousChoiceTheorem2_b_instance` exhibits an instance (`H` linear).
+* `continuousChoice_roy_ratio_exp`: Roy's ratio is the same for `G` and `G̃ = exp G`.
+* `continuousChoice_logSumExp_hasDerivAt`: the logit gradient of `ln Σ e^{u_k}` (used for the
+  instance `H = Σ` of Theorem 2 in Example 3).
+-/
+
+namespace Feenstra.DiscreteChoice
+
+open Real
+
+variable {ι : Type*}
+
+/-- Feenstra, (B.21), p. 437: the deterministic part `ln y − ln φ(p_j, z_j)` of the utility of
+product `j` (the random term `ε_j` is added separately). -/
+noncomputable def continuousChoiceUtility (φ : ι → ℝ → ℝ) (p : ι → ℝ) (y : ℝ) (j : ι) : ℝ :=
+  Real.log y - Real.log (φ j (p j))
+
+/-- Feenstra, (B.24), p. 437: expected demand `X_j = c_j P_j`. -/
+def continuousChoiceExpectedDemand (c P : ℝ) : ℝ := c * P
+
+/-- Feenstra, (B.25), p. 438: the aggregate indirect utility `G = ln y + ln H(φ_1⁻¹, …, φ_N⁻¹)`. -/
+noncomputable def continuousChoiceAggregate (H : (ι → ℝ) → ℝ) (φ : ι → ℝ → ℝ) (p : ι → ℝ)
+    (y : ℝ) : ℝ :=
+  Real.log y + Real.log (H fun k => (φ k (p k))⁻¹)
+
+/-- Feenstra, (B.25′), p. 438: the transformed aggregate utility `G̃ = y H(φ_1⁻¹, …, φ_N⁻¹)`. -/
+noncomputable def continuousChoiceAggregateExp (H : (ι → ℝ) → ℝ) (φ : ι → ℝ → ℝ) (p : ι → ℝ)
+    (y : ℝ) : ℝ :=
+  y * H fun k => (φ k (p k))⁻¹
+
+/-- Feenstra, Theorem 1 (i), p. 430: `H` is homogeneous of degree one (on the positive orthant). -/
+def continuousChoiceHomogeneous (H : (ι → ℝ) → ℝ) : Prop :=
+  ∀ t : ℝ, 0 < t → ∀ x : ι → ℝ, (∀ k, 0 < x k) → H (t • x) = t * H x
+
+/-- The linear generator `H(x) = Σ x_k` of (B.7) is homogeneous of degree one. -/
+theorem continuousChoiceHomogeneous_sum [Fintype ι] :
+    continuousChoiceHomogeneous (fun x : ι → ℝ => ∑ k, x k) := by
+  intro t _ x _
+  simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+
+/-- Feenstra, (B.23), p. 437: Roy's identity applied to (B.21) gives the quantity demanded
+`c_j = −(∂V_j/∂p_j)/(∂V_j/∂y) = y · ∂ ln φ/∂p_j`, for any random term `ε`. -/
+theorem equation_B_23 {φ : ℝ → ℝ} {p y ε φ' Vp Vy : ℝ} (hy : 0 < y) (hφ : 0 < φ p)
+    (hφ' : HasDerivAt φ φ' p)
+    (hVp : HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) Vp p)
+    (hVy : HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) Vy y) :
+    -(Vp / Vy) = y * (φ' / φ p) := by
+  have h1 : HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) (-(φ' / φ p)) p := by
+    have := ((hφ'.log hφ.ne').const_sub (Real.log y)).add_const ε
+    simpa [zero_sub] using this
+  have h2 : HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) y⁻¹ y := by
+    have := ((Real.hasDerivAt_log hy.ne').sub_const (Real.log (φ p))).add_const ε
+    simpa using this
+  rw [hVp.unique h1, hVy.unique h2]
+  field_simp
+
+/-- Existence of the derivatives used in (B.23): `∂V_j/∂p_j = −φ'/φ`. -/
+theorem continuousChoiceUtility_hasDerivAt_price {φ : ℝ → ℝ} {p y ε φ' : ℝ} (hφ : 0 < φ p)
+    (hφ' : HasDerivAt φ φ' p) :
+    HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) (-(φ' / φ p)) p := by
+  have := ((hφ'.log hφ.ne').const_sub (Real.log y)).add_const ε
+  simpa [zero_sub] using this
+
+/-- Existence of the derivatives used in (B.23): `∂V_j/∂y = 1/y`. -/
+theorem continuousChoiceUtility_hasDerivAt_income {φ : ℝ → ℝ} {p y ε : ℝ} (hy : 0 < y) :
+    HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) y⁻¹ y := by
+  have := ((Real.hasDerivAt_log hy.ne').sub_const (Real.log (φ p))).add_const ε
+  simpa using this
+
+/-- Linear homogeneity of `H` at the utilities (B.21): `H(e^{V_1}, …, e^{V_N}) = y H(φ⁻¹)`. -/
+theorem continuousChoice_H_exp_utility {H : (ι → ℝ) → ℝ} (hH : continuousChoiceHomogeneous H)
+    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k)) :
+    H (fun k => Real.exp (continuousChoiceUtility φ p y k)) =
+      continuousChoiceAggregateExp H φ p y := by
+  have hfun : (fun k => Real.exp (continuousChoiceUtility φ p y k)) =
+      y • fun k => (φ k (p k))⁻¹ := by
+    funext k
+    simp only [continuousChoiceUtility, Pi.smul_apply, smul_eq_mul]
+    rw [Real.exp_sub, Real.exp_log hy, Real.exp_log (hφ k), div_eq_mul_inv]
+  rw [hfun, hH y hy _ (fun k => inv_pos.mpr (hφ k))]
+  rfl
+
+/-- Feenstra, p. 438: by linear homogeneity, `G = ln H(e^{V_1}, …, e^{V_N})`, McFadden's (B.5)
+evaluated at the utilities (B.21). -/
+theorem continuousChoice_log_H_exp_utility {H : (ι → ℝ) → ℝ}
+    (hH : continuousChoiceHomogeneous H) {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y)
+    (hφ : ∀ k, 0 < φ k (p k)) (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
+    Real.log (H fun k => Real.exp (continuousChoiceUtility φ p y k)) =
+      continuousChoiceAggregate H φ p y := by
+  rw [continuousChoice_H_exp_utility hH hy hφ, continuousChoiceAggregateExp,
+    Real.log_mul hy.ne' hHpos.ne']
+  rfl
+
+/-- Feenstra, (B.25′), p. 438: `G̃ = exp(G) = y H(φ_1⁻¹, …, φ_N⁻¹)`. -/
+theorem equation_B_25_prime {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ}
+    (hy : 0 < y) (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
+    Real.exp (continuousChoiceAggregate H φ p y) = continuousChoiceAggregateExp H φ p y := by
+  rw [continuousChoiceAggregate, Real.exp_add, Real.exp_log hy, Real.exp_log hHpos]
+  rfl
+
+/-- Changing the price of product `j` changes only the `j`-th argument of `H` in (B.25). -/
+theorem continuousChoice_update_inv [DecidableEq ι] (φ : ι → ℝ → ℝ) (p : ι → ℝ) (j : ι) (t : ℝ) :
+    (fun k => (φ k (Function.update p j t k))⁻¹) =
+      Function.update (fun k => (φ k (p k))⁻¹) j (φ j t)⁻¹ := by
+  funext k
+  by_cases hk : k = j
+  · subst hk; simp
+  · simp [Function.update_of_ne hk]
+
+/-- The derivative of (B.25) in the price `p_j`: `∂G/∂p_j = H_j(φ⁻¹) (−φ_j'/φ_j²) / H(φ⁻¹)`,
+where `H_j` is the partial derivative of `H` in its `j`-th argument. -/
+theorem continuousChoiceAggregate_hasDerivAt_price [DecidableEq ι] {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ}
+    {p : ι → ℝ} {y Hj φ' : ℝ} (j : ι) (hφ : 0 < φ j (p j))
+    (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
+    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
+      (φ j (p j))⁻¹)
+    (hφ' : HasDerivAt (φ j) φ' (p j)) :
+    HasDerivAt (fun t => continuousChoiceAggregate H φ (Function.update p j t) y)
+      (Hj * (-φ' / φ j (p j) ^ 2) / H fun k => (φ k (p k))⁻¹) (p j) := by
+  set q : ι → ℝ := fun k => (φ k (p k))⁻¹ with hq
+  have hinv : HasDerivAt (fun t => (φ j t)⁻¹) (-φ' / φ j (p j) ^ 2) (p j) :=
+    hφ'.fun_inv hφ.ne'
+  have hcomp := hHj.comp (p j) hinv
+  simp only [Function.comp_def] at hcomp
+  have hval : H (Function.update q j (φ j (p j))⁻¹) = H q := by
+    congr 1
+    funext k
+    by_cases hk : k = j
+    · subst hk; simp [hq]
+    · simp [Function.update_of_ne hk]
+  have hlog := (hcomp.log (by rw [hval]; exact hHpos.ne')).const_add (Real.log y)
+  rw [hval] at hlog
+  have hfun : (fun t => continuousChoiceAggregate H φ (Function.update p j t) y) =
+      fun t => Real.log y + Real.log (H (Function.update q j (φ j t)⁻¹)) := by
+    funext t
+    simp only [continuousChoiceAggregate]
+    rw [continuousChoice_update_inv]
+  rw [hfun]
+  exact hlog
+
+/-- The derivative of (B.25) in income: `∂G/∂y = 1/y`. -/
+theorem continuousChoiceAggregate_hasDerivAt_income {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ}
+    {p : ι → ℝ} {y : ℝ} (hy : 0 < y) :
+    HasDerivAt (fun t => continuousChoiceAggregate H φ p t) y⁻¹ y := by
+  have := (Real.hasDerivAt_log hy.ne').add_const (Real.log (H fun k => (φ k (p k))⁻¹))
+  simpa [continuousChoiceAggregate] using this
+
+/-- McFadden's choice probability (B.6), `P_j = ∂ ln H(e^u)/∂u_j`, evaluated at the utilities
+(B.21), equals `H_j(φ⁻¹) φ_j⁻¹ / H(φ⁻¹)` (by linear homogeneity of `H`). -/
+theorem continuousChoice_choiceProb_eq [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : continuousChoiceHomogeneous H)
+    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y Hj P : ℝ} (j : ι) (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k))
+    (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
+    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
+      (φ j (p j))⁻¹)
+    (hP : HasDerivAt
+      (fun t => Real.log (H fun k =>
+        Real.exp (Function.update (continuousChoiceUtility φ p y) j t k)))
+      P (continuousChoiceUtility φ p y j)) :
+    P = Hj * (φ j (p j))⁻¹ / H fun k => (φ k (p k))⁻¹ := by
+  set q : ι → ℝ := fun k => (φ k (p k))⁻¹ with hq
+  set u := continuousChoiceUtility φ p y with hu
+  have hqpos : ∀ k, 0 < q k := fun k => inv_pos.mpr (hφ k)
+  have hexpu : ∀ k, Real.exp (u k) = y * q k := by
+    intro k
+    simp only [hu, hq, continuousChoiceUtility]
+    rw [Real.exp_sub, Real.exp_log hy, Real.exp_log (hφ k), div_eq_mul_inv]
+  have hfun : (fun t => Real.log (H fun k => Real.exp (Function.update u j t k))) =
+      fun t => Real.log (y * H (Function.update q j (Real.exp t / y))) := by
+    funext t
+    have hpos : ∀ k, 0 < Function.update q j (Real.exp t / y) k := by
+      intro k
+      by_cases hk : k = j
+      · subst hk; simp only [Function.update_self]; positivity
+      · rw [Function.update_of_ne hk]; exact hqpos k
+    rw [← hH y hy _ hpos]
+    congr 2
+    funext k
+    by_cases hk : k = j
+    · subst hk; simp only [Function.update_self, Pi.smul_apply, smul_eq_mul]; field_simp
+    · simp only [Function.update_of_ne hk, Pi.smul_apply, smul_eq_mul]; exact hexpu k
+  have hg : HasDerivAt (fun t => Real.exp t / y) (Real.exp (u j) / y) (u j) :=
+    (Real.hasDerivAt_exp (u j)).div_const y
+  have hgj : Real.exp (u j) / y = q j := by rw [hexpu j]; field_simp
+  rw [hgj] at hg
+  have hHj' : HasDerivAt (fun s => H (Function.update q j s)) Hj (Real.exp (u j) / y) := by
+    rw [hgj]; exact hHj
+  have hcomp := hHj'.comp (u j) hg
+  have hval : H (Function.update q j (Real.exp (u j) / y)) = H q := by
+    rw [hgj, Function.update_eq_self]
+  have hmul := hcomp.const_mul y
+  have hlog := hmul.log (by
+    simp only [Function.comp_apply]; rw [hval]; exact (mul_pos hy hHpos).ne')
+  simp only [Function.comp_apply] at hlog
+  rw [hval] at hlog
+  rw [hfun] at hP
+  rw [hP.unique hlog, hq]
+  field_simp
+
+/-- Feenstra, **Theorem 2 (a)**, p. 438. Let `H` be homogeneous of degree one and
+differentiable in its `j`-th argument at `φ⁻¹`. Suppose the probability of choosing `j` is
+McFadden's `P_j = ∂ ln H(e^{u})/∂u_j` at the utilities `u_k = ln y − ln φ_k` of (B.21) (the
+conclusion (B.6) of Theorem 1, taken as a hypothesis), and the quantity `c_j` is given by Roy's
+identity (B.23). Then the expected demand (B.24) `c_j P_j` equals `−(∂G/∂p_j)/(∂G/∂y)` with
+`G` from (B.25). -/
+theorem continuousChoiceTheorem2_a [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : continuousChoiceHomogeneous H)
+    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y Hj φ' P ε Vp Vy Gp Gy : ℝ} (j : ι) (hy : 0 < y)
+    (hφ : ∀ k, 0 < φ k (p k)) (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
+    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
+      (φ j (p j))⁻¹)
+    (hφ' : HasDerivAt (φ j) φ' (p j))
+    (hP : HasDerivAt
+      (fun t => Real.log (H fun k =>
+        Real.exp (Function.update (continuousChoiceUtility φ p y) j t k)))
+      P (continuousChoiceUtility φ p y j))
+    (hVp : HasDerivAt (fun t => Real.log y - Real.log (φ j t) + ε) Vp (p j))
+    (hVy : HasDerivAt (fun t => Real.log t - Real.log (φ j (p j)) + ε) Vy y)
+    (hGp : HasDerivAt (fun t => continuousChoiceAggregate H φ (Function.update p j t) y) Gp
+      (p j))
+    (hGy : HasDerivAt (fun t => continuousChoiceAggregate H φ p t) Gy y) :
+    continuousChoiceExpectedDemand (-(Vp / Vy)) P = -(Gp / Gy) := by
+  have hc := equation_B_23 hy (hφ j) hφ' hVp hVy
+  have hPe := continuousChoice_choiceProb_eq hH j hy hφ hHpos hHj hP
+  have hGp' := hGp.unique
+    (continuousChoiceAggregate_hasDerivAt_price (y := y) j (hφ j) hHpos hHj hφ')
+  have hGy' := hGy.unique (continuousChoiceAggregate_hasDerivAt_income (H := H) (φ := φ)
+    (p := p) hy)
+  have hφj := (hφ j).ne'
+  have hHne := hHpos.ne'
+  rw [continuousChoiceExpectedDemand, hc, hPe, hGp', hGy']
+  field_simp
+
+/-- Feenstra, **Theorem 2 (b)**, p. 438. Suppose the extreme-value model with generator `H`
+satisfies the expected-maximum identity `E max_k (u_k + ε_k) = ln H(e^{u}) + C` for every
+utility vector `u` (for `H` linear this is the Gumbel expected maximum, with `C` Euler's
+constant). Then the expected maximum of the utilities (B.21) equals `G` of (B.25) plus the same
+constant `C`. -/
+theorem continuousChoiceTheorem2_b {H : (ι → ℝ) → ℝ} (hH : continuousChoiceHomogeneous H)
+    {Emax : (ι → ℝ) → ℝ} {C : ℝ}
+    (hEmax : ∀ u : ι → ℝ, Emax u = Real.log (H fun k => Real.exp (u k)) + C)
+    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k))
+    (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
+    Emax (continuousChoiceUtility φ p y) = continuousChoiceAggregate H φ p y + C := by
+  rw [hEmax, continuousChoice_log_H_exp_utility hH hy hφ hHpos]
+
+/-- An instance of the hypotheses of Theorem 2 (b): `H` linear (B.7), the expected maximum
+`ln Σ e^{u_k} + γ` with Euler's constant `γ`, and (B.21) with `φ_k = p_k` and income `y = 1`
+(any positive prices). -/
+theorem continuousChoiceTheorem2_b_instance [Fintype ι] [Nonempty ι] {p : ι → ℝ}
+    (hp : ∀ k, 0 < p k) :
+    (fun u : ι → ℝ => Real.log (∑ k, Real.exp (u k)) + Real.eulerMascheroniConstant)
+        (continuousChoiceUtility (fun _ t => t) p 1) =
+      continuousChoiceAggregate (fun x : ι → ℝ => ∑ k, x k) (fun _ t => t) p 1 +
+        Real.eulerMascheroniConstant := by
+  refine continuousChoiceTheorem2_b continuousChoiceHomogeneous_sum (fun _ => rfl) one_pos hp ?_
+  exact Finset.sum_pos (fun k _ => inv_pos.mpr (hp k)) Finset.univ_nonempty
+
+/-- Feenstra, p. 438 (and survey misprint on (B.27), (B.29)): Roy's ratio is the same for `G`
+and for the monotone transform `G̃ = exp(G)`, so demands may be computed from either. -/
+theorem continuousChoice_roy_ratio_exp {a b : ℝ → ℝ} {x y Ga Gb Ta Tb : ℝ} (hab : a x = b y)
+    (ha : HasDerivAt a Ga x) (hb : HasDerivAt b Gb y)
+    (hTa : HasDerivAt (fun t => Real.exp (a t)) Ta x)
+    (hTb : HasDerivAt (fun t => Real.exp (b t)) Tb y) :
+    -(Ta / Tb) = -(Ga / Gb) := by
+  rw [hTa.unique ha.exp, hTb.unique hb.exp, hab]
+  have := Real.exp_pos (b y)
+  by_cases hG : Gb = 0
+  · simp [hG]
+  · field_simp
+
+/-- A sum over products in which only the `j`-th price varies has the derivative of the `j`-th
+term. -/
+theorem continuousChoice_hasDerivAt_sum_update [Fintype ι] [DecidableEq ι] (g : ι → ℝ → ℝ)
+    (p : ι → ℝ) (j : ι) {d : ℝ}
+    (hg : HasDerivAt (g j) d (p j)) :
+    HasDerivAt (fun t => ∑ k, g k (Function.update p j t k)) d (p j) := by
+  have h : ∀ k ∈ (Finset.univ : Finset ι), HasDerivAt (fun t => g k (Function.update p j t k))
+      (if k = j then d else 0) (p j) := by
+    intro k _
+    by_cases hk : k = j
+    · subst hk; simpa using hg
+    · simp only [Function.update_of_ne hk, hk, ↓reduceIte]
+      exact hasDerivAt_const _ _
+  have := HasDerivAt.fun_sum h
+  simpa using this
+
+/-- The logit gradient: `∂ ln Σ_k e^{u_k}/∂u_j = e^{u_j}/Σ_k e^{u_k}` (McFadden's (B.6) for the
+linear generator (B.7)). -/
+theorem continuousChoice_logSumExp_hasDerivAt [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (u : ι → ℝ) (j : ι) :
+    HasDerivAt (fun t => Real.log (∑ k, Real.exp (Function.update u j t k)))
+      (Real.exp (u j) / ∑ k, Real.exp (u k)) (u j) := by
+  have hs := continuousChoice_hasDerivAt_sum_update (fun _ t => Real.exp t) u j
+    (Real.hasDerivAt_exp (u j))
+  have hpos : 0 < ∑ k, Real.exp (Function.update u j (u j) k) := by
+    rw [Function.update_eq_self]
+    exact Finset.sum_pos (fun k _ => Real.exp_pos (u k)) Finset.univ_nonempty
+  have := hs.log hpos.ne'
+  simpa [Function.update_eq_self] using this
+
+end Feenstra.DiscreteChoice
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-! # McFadden's Theorem 1 and Theorem 2 for a general generator
+
+Feenstra, Appendix B, Theorem 1 (pp. 430–431) and Theorem 2 (p. 438), with the probabilities and
+expectations taken under the actual generalised extreme value law of `GEVLaw`.
+
+* `gevMax u ε = max_k (u_k + ε_k)`; `gevMax_law`: under the law with generator `H` it is Gumbel
+  with location `ln H(e^u)`; `gev_expectedMaximum`: `E max_k (u_k + ε_k) = G(u) + γ`, (B.5).
+* `gevChoiceEvent u j` (B.2) and `gevStrictChoiceEvent u j` (no ties).
+  `gev_choiceProbability_hasDerivAt`: raising `u_j` by `h` raises the maximum by at least
+  `h 1{j chosen}`, so the choice probability is a subgradient of `E max`, hence `P_j = ∂G/∂u_j`
+  (B.6). The proof covers weak and strict choice alike, so ties have probability zero:
+  `gevChoice_ties_null`, `gevChoice_ae_existsUnique`.
+* `gev_choiceProbability`: `P_j = e^{u_j} H_j(e^u) / H(e^u)`;
+  `gev_choiceProbability_eq_diagonal_integral`: the hypothesis `hP` of
+  `mcfadden_choiceProbability` holds for every such law; `gev_choiceProbability_sum_one`.
+* **Theorem 1** `mcfadden_theorem1`: law, (B.5) and (B.6) from conditions (i)–(iii) alone.
+* **Theorem 2** `continuousChoiceTheorem2_a_gev`, `continuousChoiceTheorem2_b_gev` and
+  `continuousChoice_theorem2`: parts (a) and (b) from conditions (i)–(iii) alone.
+-/
+
+namespace Feenstra.DiscreteChoice
+
+open MeasureTheory Real Set Filter Topology Function
+
+variable {ι : Type*}
+
+/-- The highest utility `max_k (u_k + ε_k)` over a finite set of alternatives. -/
+noncomputable def gevMax [Fintype ι] [Nonempty ι] (u ε : ι → ℝ) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty fun k => u k + ε k
+
+/-- The choice event of (B.2), Feenstra p. 430: `j` gives the (weakly) highest utility. -/
+def gevChoiceEvent (u : ι → ℝ) (j : ι) : Set (ι → ℝ) :=
+  {ε | ∀ k, u k + ε k ≤ u j + ε j}
+
+/-- The event that `j` gives strictly higher utility than every other alternative. -/
+def gevStrictChoiceEvent (u : ι → ℝ) (j : ι) : Set (ι → ℝ) :=
+  {ε | ∀ k, k ≠ j → u k + ε k < u j + ε j}
+
+theorem gevStrictChoiceEvent_subset (u : ι → ℝ) (j : ι) :
+    gevStrictChoiceEvent u j ⊆ gevChoiceEvent u j := by
+  intro ε h k
+  by_cases hk : k = j
+  · rw [hk]
+  · exact (h k hk).le
+
+theorem gevChoiceEvent_measurableSet [Finite ι] (u : ι → ℝ) (j : ι) :
+    MeasurableSet (gevChoiceEvent u j) := by
+  unfold gevChoiceEvent
+  rw [ofPred_forall]
+  exact MeasurableSet.iInter fun k => measurableSet_le
+    (measurable_const.add (measurable_pi_apply k)) (measurable_const.add (measurable_pi_apply j))
+
+theorem gevStrictChoiceEvent_measurableSet [Finite ι] (u : ι → ℝ) (j : ι) :
+    MeasurableSet (gevStrictChoiceEvent u j) := by
+  unfold gevStrictChoiceEvent
+  simp only [ofPred_forall]
+  exact MeasurableSet.iInter fun k => MeasurableSet.iInter fun _ => measurableSet_lt
+    (measurable_const.add (measurable_pi_apply k)) (measurable_const.add (measurable_pi_apply j))
+
+theorem gevMax_ge [Fintype ι] [Nonempty ι] (u ε : ι → ℝ) (k : ι) : u k + ε k ≤ gevMax u ε :=
+  Finset.le_sup' (fun k => u k + ε k) (Finset.mem_univ k)
+
+theorem gevMax_le [Fintype ι] [Nonempty ι] {u ε : ι → ℝ} {c : ℝ} (h : ∀ k, u k + ε k ≤ c) :
+    gevMax u ε ≤ c :=
+  Finset.sup'_le _ _ fun k _ => h k
+
+theorem gevMax_measurable [Fintype ι] [Nonempty ι] (u : ι → ℝ) : Measurable (gevMax u) := by
+  have h := Finset.measurable_sup' (s := Finset.univ) Finset.univ_nonempty
+    (f := fun k (ε : ι → ℝ) => u k + ε k)
+    (fun k _ => measurable_const.add (measurable_pi_apply k))
+  convert h using 1
+  funext ε
+  simp [gevMax, Finset.sup'_apply]
+
+theorem gevMax_preimage_Iic [Fintype ι] [Nonempty ι] (u : ι → ℝ) (t : ℝ) :
+    gevMax u ⁻¹' Iic t = Set.pi univ fun k => Iic (t - u k) := by
+  ext ε
+  simp only [mem_preimage, mem_Iic, gevMax, Finset.sup'_le_iff, Finset.mem_univ, true_implies,
+    Set.mem_pi, Set.mem_univ]
+  exact forall_congr' fun k => by constructor <;> intro h <;> linarith
+
+/-- Under the law with generator `H`, the maximum utility is Gumbel with location `ln H(e^u)`. -/
+theorem gevMax_law [Fintype ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) :
+    μ.map (gevMax u) = gumbelMeasure.map fun x => x + gevG H u := by
+  have := hμ.1
+  have hup : ∀ k, 0 < (fun k => exp (u k)) k := fun k => exp_pos _
+  refine Measure.ext_of_Iic _ _ fun t => ?_
+  rw [Measure.map_apply (gevMax_measurable u) measurableSet_Iic, gevMax_preimage_Iic, hμ.2,
+    gumbelMeasure_map_add_Iic]
+  have hx : (fun k => exp (-(t - u k))) = exp (-t) • fun k => exp (u k) := by
+    funext k
+    simp only [Pi.smul_apply, smul_eq_mul, ← exp_add]
+    congr 1
+    ring
+  unfold gevCDF gevG
+  rw [hx, hH.1 _ hup _ (exp_pos _), show -(t - log (H fun k => exp (u k))) =
+    -t + log (H fun k => exp (u k)) by ring, exp_add, exp_log (gevConditions_pos hH hup)]
+
+theorem gevMax_integrable [Fintype ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) :
+    Integrable (gevMax u) μ := by
+  have := gumbelMeasure_isProbabilityMeasure
+  have h1 : Integrable (fun x : ℝ => x) (gumbelMeasure.map fun x => x + gevG H u) := by
+    exact (integrable_map_measure aestronglyMeasurable_id
+      (measurable_add_const _).aemeasurable).2
+        (gumbelMeasure_integrable_id.add (integrable_const _))
+  rw [← gevMax_law hH hμ u] at h1
+  exact (integrable_map_measure aestronglyMeasurable_id (gevMax_measurable u).aemeasurable).1 h1
+
+/-- Feenstra (B.5), p. 431, for every generator satisfying (i)–(iii): expected maximum utility is
+`G(u) = ln H(e^u)` up to a constant, and the constant is Euler's `γ`. -/
+theorem gev_expectedMaximum [Fintype ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) :
+    ∫ ε, gevMax u ε ∂μ = gevG H u + eulerMascheroniConstant := by
+  have := gumbelMeasure_isProbabilityMeasure
+  rw [show (∫ ε, gevMax u ε ∂μ) = ∫ x, x ∂(μ.map (gevMax u)) from
+      (integral_map (gevMax_measurable u).aemeasurable aestronglyMeasurable_id).symm,
+    gevMax_law hH hμ, integral_map (measurable_add_const _).aemeasurable
+      (aestronglyMeasurable_id (α := ℝ)) (f := fun x : ℝ => x),
+    integral_add gumbelMeasure_integrable_id (integrable_const _), gumbelMean]
+  simp [add_comm]
+
+/-- The envelope inequality behind (B.6): changing `u_j` by `h` changes the maximum utility by at
+least `h` when `j` is chosen and by at least `0` otherwise. `E` is any event between strict and
+weak choice of `j`. -/
+theorem gevMax_update_ge [Fintype ι] [DecidableEq ι] [Nonempty ι] (u ε : ι → ℝ) (j : ι) (t : ℝ)
+    {E : Set (ι → ℝ)} (h1 : gevStrictChoiceEvent u j ⊆ E) (h2 : E ⊆ gevChoiceEvent u j) :
+    gevMax u ε + E.indicator (fun _ => t - u j) ε ≤ gevMax (update u j t) ε := by
+  by_cases hε : ε ∈ E
+  · rw [indicator_of_mem hε]
+    have h3 : gevMax u ε ≤ u j + ε j := gevMax_le (h2 hε)
+    have h4 := gevMax_ge (update u j t) ε j
+    rw [update_self] at h4
+    linarith
+  · rw [indicator_of_notMem hε, add_zero]
+    have hns : ε ∉ gevStrictChoiceEvent u j := fun h => hε (h1 h)
+    simp only [gevStrictChoiceEvent, mem_ofPred_eq, not_forall, not_lt] at hns
+    obtain ⟨i, hij, hi⟩ := hns
+    refine gevMax_le fun k => ?_
+    by_cases hk : k = j
+    · have h4 := gevMax_ge (update u j t) ε i
+      rw [update_of_ne hij] at h4
+      rw [hk]
+      exact hi.trans h4
+    · have h4 := gevMax_ge (update u j t) ε k
+      rwa [update_of_ne hk] at h4
+
+/-- The probability of any event between strict and weak choice of `j` is `∂G/∂u_j`: it is a
+subgradient of the differentiable function `t ↦ E max = G(u_1, …, t, …, u_N) + γ`. -/
+theorem gev_choiceProbability_between [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) (j : ι)
+    {E : Set (ι → ℝ)} (hE : MeasurableSet E) (h1 : gevStrictChoiceEvent u j ⊆ E)
+    (h2 : E ⊆ gevChoiceEvent u j) {Hj : ℝ}
+    (hHj : HasDerivAt (fun t => H (update (fun k => exp (u k)) j t)) Hj (exp (u j))) :
+    μ.real E = exp (u j) * Hj / H fun k => exp (u k) := by
+  have := Fintype.ofFinite ι
+  have : Nonempty ι := ⟨j⟩
+  have := hμ.1
+  have hd := gevG_hasDerivAt (Hj := fun _ => Hj) u hHj (gevConditions_pos hH fun k => exp_pos (u k))
+  have hge : ∀ t, gevG H u + μ.real E * (t - u j) ≤ gevG H (update u j t) := by
+    intro t
+    have hi : Integrable (E.indicator fun _ => t - u j) μ := (integrable_const _).indicator hE
+    have h3 := integral_mono ((gevMax_integrable hH hμ u).add hi)
+      (gevMax_integrable hH hμ (update u j t)) fun ε => gevMax_update_ge u ε j t h1 h2
+    simp only [Pi.add_apply] at h3
+    rw [integral_add (gevMax_integrable hH hμ u) hi, gev_expectedMaximum hH hμ,
+      gev_expectedMaximum hH hμ, integral_indicator_const _ hE, smul_eq_mul] at h3
+    linarith
+  have hd2 := hd.sub (((hasDerivAt_id (u j)).sub_const (u j)).const_mul (μ.real E))
+  have hmin : IsLocalMin ((fun t => gevG H (update u j t)) -
+      fun t => μ.real E * (id t - u j)) (u j) := by
+    refine Eventually.of_forall fun t => ?_
+    have := hge t
+    simp only [Pi.sub_apply, id_eq, update_eq_self, sub_self, mul_zero, sub_zero]
+    linarith
+  have h0 := hmin.hasDerivAt_eq_zero hd2
+  linarith
+
+/-- Feenstra (B.6), p. 431, computed: the probability (B.2) that `j` is chosen is
+`P_j = e^{u_j} H_j(e^u) / H(e^u)`. -/
+theorem gev_choiceProbability [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) (j : ι) {Hj : ℝ}
+    (hHj : HasDerivAt (fun t => H (update (fun k => exp (u k)) j t)) Hj (exp (u j))) :
+    μ.real (gevChoiceEvent u j) = exp (u j) * Hj / H fun k => exp (u k) := by
+  have := Fintype.ofFinite ι
+  exact gev_choiceProbability_between hH hμ u j (gevChoiceEvent_measurableSet u j)
+    (gevStrictChoiceEvent_subset u j) le_rfl hHj
+
+/-- Feenstra (B.6), p. 431, for every generator satisfying (i)–(iii): the choice probability is
+`P_j = ∂G/∂u_j`. No formula for the probability is assumed. -/
+theorem gev_choiceProbability_hasDerivAt [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) (j : ι) :
+    HasDerivAt (fun t => gevG H (update u j t)) (μ.real (gevChoiceEvent u j)) (u j) := by
+  have := Fintype.ofFinite ι
+  have : Nonempty ι := ⟨j⟩
+  obtain ⟨D, hD⟩ := hH.2.2
+  have hup : ∀ k, 0 < (fun k => exp (u k)) k := fun k => exp_pos _
+  have h := (gevMixedSigns_firstOrderSign hD _ hup j).1
+  rw [gev_choiceProbability hH hμ u j h]
+  exact gevG_hasDerivAt u h (gevConditions_pos hH hup)
+
+/-- The hypothesis `hP` of `mcfadden_choiceProbability` (the diagonal-integral formula for the
+choice probability) holds for the law of every generator satisfying (i)–(iii). -/
+theorem gev_choiceProbability_eq_diagonal_integral [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) {j : ι}
+    {Hj : (ι → ℝ) → ℝ}
+    (hder : ∀ x : ι → ℝ, (∀ k, 0 < x k) → HasDerivAt (fun t => H (update x j t)) (Hj x) (x j)) :
+    μ.real (gevChoiceEvent u j) = ∫ t, gevDensityJ H Hj j (fun k => t + u j - u k) := by
+  have := Fintype.ofFinite ι
+  have : Nonempty ι := ⟨j⟩
+  rw [gev_diagonal_integral hH.1 hder u (gevConditions_pos hH fun k => exp_pos (u k))]
+  exact gev_choiceProbability hH hμ u j (hder _ fun k => exp_pos _)
+
+/-- Ties are null: weak and strict choice of `j` differ by an event of probability zero. -/
+theorem gevChoice_ties_null [Finite ι] {H : (ι → ℝ) → ℝ} [DecidableEq ι]
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) (j : ι) :
+    μ (gevChoiceEvent u j \ gevStrictChoiceEvent u j) = 0 := by
+  have := Fintype.ofFinite ι
+  have := hμ.1
+  obtain ⟨D, hD⟩ := hH.2.2
+  have h := (gevMixedSigns_firstOrderSign hD (fun k => exp (u k)) (fun k => exp_pos _) j).1
+  have h1 := gev_choiceProbability hH hμ u j h
+  have h2 := gev_choiceProbability_between hH hμ u j (gevStrictChoiceEvent_measurableSet u j)
+    le_rfl (gevStrictChoiceEvent_subset u j) h
+  rw [← measureReal_eq_zero_iff, measureReal_sdiff (gevStrictChoiceEvent_subset u j)
+    (gevStrictChoiceEvent_measurableSet u j), h1, h2, sub_self]
+
+/-- With probability one exactly one alternative maximises utility. -/
+theorem gevChoice_ae_existsUnique [Finite ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) (u : ι → ℝ) :
+    ∀ᵐ ε ∂μ, ∃! j, ε ∈ gevChoiceEvent u j := by
+  have := Fintype.ofFinite ι
+  have h : ∀ᵐ ε ∂μ, ∀ j, ε ∉ gevChoiceEvent u j \ gevStrictChoiceEvent u j :=
+    ae_all_iff.2 fun j => measure_eq_zero_iff_ae_notMem.1 (gevChoice_ties_null hH hμ u j)
+  filter_upwards [h] with ε hε
+  obtain ⟨j, hj⟩ := Finite.exists_max fun k => u k + ε k
+  refine ⟨j, hj, fun i hi => ?_⟩
+  by_contra hij
+  have hs : ε ∈ gevStrictChoiceEvent u j := by
+    by_contra hns
+    exact hε j ⟨hj, hns⟩
+  exact absurd (hi j) (not_le.2 (hs i hij))
+
+/-- The choice probabilities of a generalised extreme value law sum to one. -/
+theorem gev_choiceProbability_sum_one [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {H : (ι → ℝ) → ℝ} (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ)
+    (u : ι → ℝ) : ∑ j, μ.real (gevChoiceEvent u j) = 1 := by
+  have := hμ.1
+  have h1 : ∀ j, μ.real (gevChoiceEvent u j) =
+      ∫ ε, (gevChoiceEvent u j).indicator (fun _ => (1 : ℝ)) ε ∂μ := fun j => by
+    rw [integral_indicator_const _ (gevChoiceEvent_measurableSet u j)]
+    simp
+  simp_rw [h1]
+  rw [← integral_finsetSum _ fun j _ =>
+    (integrable_const (1 : ℝ)).indicator (gevChoiceEvent_measurableSet u j)]
+  have h2 : ∀ᵐ ε ∂μ, ∑ j, (gevChoiceEvent u j).indicator (fun _ => (1 : ℝ)) ε = 1 := by
+    filter_upwards [gevChoice_ae_existsUnique hH hμ u] with ε hε
+    obtain ⟨j, hj, huniq⟩ := hε
+    rw [Finset.sum_eq_single j]
+    · exact indicator_of_mem hj _
+    · exact fun i _ hij => indicator_of_notMem (fun h => hij (huniq i h)) _
+    · simp
+  rw [integral_congr_ae h2]
+  simp
+
+/-- **Theorem 1 (McFadden 1978, 1981)**, Feenstra pp. 430–431, in full. Let `H` satisfy (i)–(iii).
+Then there is exactly one probability law with CDF `F(ε) = exp(-H(e^{-ε}))` (B.4), and under it,
+for all utilities `u`: expected maximum utility is `G(u) = ln H(e^u)` plus Euler's constant (B.5),
+and the probability (B.2) of choosing `j` is `∂G/∂u_j` (B.6). -/
+theorem mcfadden_theorem1 [Fintype ι] [DecidableEq ι] [Nonempty ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) :
+    (∃! μ : Measure (ι → ℝ), gevLaw H μ) ∧
+      ∀ μ : Measure (ι → ℝ), gevLaw H μ → ∀ u : ι → ℝ,
+        Integrable (gevMax u) μ ∧
+        ∫ ε, gevMax u ε ∂μ = gevG H u + eulerMascheroniConstant ∧
+        ∀ j, HasDerivAt (fun t => gevG H (update u j t)) (μ.real (gevChoiceEvent u j)) (u j) :=
+  ⟨mcfadden_gevLaw_existsUnique hH, fun _ hμ u => ⟨gevMax_integrable hH hμ u,
+    gev_expectedMaximum hH hμ u, fun j => gev_choiceProbability_hasDerivAt hH hμ u j⟩⟩
+
+theorem gevHomogeneous_continuousChoice {H : (ι → ℝ) → ℝ} (hH : gevHomogeneous H) :
+    continuousChoiceHomogeneous H :=
+  fun t ht x hx => hH x hx t ht
+
+/-- **Theorem 2 (a)**, Feenstra p. 438, with the probability (B.22) taken under the law of `H`: for
+`H` satisfying (i)–(iii), the expected demand `c_j P_j` of (B.24), with `c_j` from Roy's identity
+(B.23), is `-(∂G/∂p_j)/(∂G/∂y)` for `G` of (B.25), whose derivatives exist. -/
+theorem continuousChoiceTheorem2_a_gev [Finite ι] [DecidableEq ι] {H : (ι → ℝ) → ℝ}
+    (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ) {φ : ι → ℝ → ℝ} {p : ι → ℝ}
+    {y φ' e Vp Vy : ℝ} (j : ι) (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k))
+    (hφ' : HasDerivAt (φ j) φ' (p j))
+    (hVp : HasDerivAt (fun t => log y - log (φ j t) + e) Vp (p j))
+    (hVy : HasDerivAt (fun t => log t - log (φ j (p j)) + e) Vy y) :
+    ∃ Gp Gy : ℝ,
+      HasDerivAt (fun t => continuousChoiceAggregate H φ (update p j t) y) Gp (p j) ∧
+      HasDerivAt (fun t => continuousChoiceAggregate H φ p t) Gy y ∧
+      continuousChoiceExpectedDemand (-(Vp / Vy))
+        (μ.real (gevChoiceEvent (continuousChoiceUtility φ p y) j)) = -(Gp / Gy) := by
+  have := Fintype.ofFinite ι
+  have : Nonempty ι := ⟨j⟩
+  obtain ⟨D, hD⟩ := hH.2.2
+  have hinv : ∀ k, 0 < (fun k => (φ k (p k))⁻¹) k := fun k => inv_pos.2 (hφ k)
+  have hHj := (gevMixedSigns_firstOrderSign hD _ hinv j).1
+  have hpos := gevConditions_pos hH hinv
+  have hGp := continuousChoiceAggregate_hasDerivAt_price (y := y) j (hφ j) hpos hHj hφ'
+  have hGy := continuousChoiceAggregate_hasDerivAt_income (H := H) (φ := φ) (p := p) hy
+  exact ⟨_, _, hGp, hGy, continuousChoiceTheorem2_a (gevHomogeneous_continuousChoice hH.1) j hy hφ
+    hpos hHj hφ' (gev_choiceProbability_hasDerivAt hH hμ _ j) hVp hVy hGp hGy⟩
+
+/-- **Theorem 2 (b)**, Feenstra p. 438, with the expectation taken under the law of `H`: for `H`
+satisfying (i)–(iii), the expected value of the highest utility (B.21) is `G` of (B.25) plus
+Euler's constant. -/
+theorem continuousChoiceTheorem2_b_gev [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {H : (ι → ℝ) → ℝ} (hH : gevConditions H) {μ : Measure (ι → ℝ)} (hμ : gevLaw H μ)
+    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k)) :
+    ∫ ε, gevMax (continuousChoiceUtility φ p y) ε ∂μ =
+      continuousChoiceAggregate H φ p y + eulerMascheroniConstant :=
+  continuousChoiceTheorem2_b (Emax := fun u => ∫ ε, gevMax u ε ∂μ)
+    (gevHomogeneous_continuousChoice hH.1) (fun u => gev_expectedMaximum hH hμ u) hy hφ
+    (gevConditions_pos hH fun k => inv_pos.2 (hφ k))
+
+/-- **Theorem 2**, Feenstra p. 438, in full, from conditions (i)–(iii) alone: there is a law with
+CDF (B.4) under which (a) for every product `j` the demand `y (∂ ln φ_j/∂p_j) P_j` of
+(B.23)–(B.24) is `-(∂G/∂p_j)/(∂G/∂y)`, and (b) expected utility is `G` plus Euler's constant. -/
+theorem continuousChoice_theorem2 [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {H : (ι → ℝ) → ℝ} (hH : gevConditions H) :
+    ∃ μ : Measure (ι → ℝ), gevLaw H μ ∧ ∀ (φ : ι → ℝ → ℝ) (φ' p : ι → ℝ) (y : ℝ), 0 < y →
+      (∀ k, 0 < φ k (p k)) → (∀ k, HasDerivAt (φ k) (φ' k) (p k)) →
+      (∀ j, ∃ Gp Gy : ℝ,
+        HasDerivAt (fun t => continuousChoiceAggregate H φ (update p j t) y) Gp (p j) ∧
+        HasDerivAt (fun t => continuousChoiceAggregate H φ p t) Gy y ∧
+        continuousChoiceExpectedDemand (y * (φ' j / φ j (p j)))
+          (μ.real (gevChoiceEvent (continuousChoiceUtility φ p y) j)) = -(Gp / Gy)) ∧
+      ∫ ε, gevMax (continuousChoiceUtility φ p y) ε ∂μ =
+        continuousChoiceAggregate H φ p y + eulerMascheroniConstant := by
+  obtain ⟨μ, hμ, -⟩ := mcfadden_gevLaw_existsUnique hH
+  refine ⟨μ, hμ, fun φ φ' p y hy hφ hφ' =>
+    ⟨fun j => ?_, continuousChoiceTheorem2_b_gev hH hμ hy hφ⟩⟩
+  have hVp := continuousChoiceUtility_hasDerivAt_price (y := y) (ε := 0) (hφ j) (hφ' j)
+  have hVy := continuousChoiceUtility_hasDerivAt_income (φ := φ j) (p := p j) (ε := 0) hy
+  rw [← equation_B_23 hy (hφ j) (hφ' j) hVp hVy]
+  exact continuousChoiceTheorem2_a_gev hH hμ j hy hφ (hφ' j) hVp hVy
+
+end Feenstra.DiscreteChoice
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
 /-! # Example 1: the logit demand system
 
 Feenstra, Appendix B, Example 1, (B.9)–(B.13) and IIA, pp. 431–433.
@@ -1640,334 +2934,6 @@ Authors: Robert Kirkby
 -/
 
 /-!
-# Discrete choice with continuous quantities (Feenstra, Appendix B, pp. 437–438)
-
-Products `j : ι`; the price-and-characteristics term `φ(p_j, z_j)` is a function `φ j` of the
-price `p_j` (the characteristics `z_j` are held fixed and absorbed into the index `j`).
-
-* (B.21) `continuousChoiceUtility`: the deterministic part `ln y − ln φ(p_j)` of utility.
-* (B.23) `equation_B_23`: Roy's identity applied to (B.21) gives `c_j = y · φ'(p_j)/φ(p_j)`,
-  with exact derivatives (`HasDerivAt`).
-* (B.24) `continuousChoiceExpectedDemand`: `X_j = c_j P_j`.
-* (B.25) `continuousChoiceAggregate`: `G = ln y + ln H(φ⁻¹)`; (B.25′)
-  `continuousChoiceAggregateExp`, `equation_B_25_prime`: `exp G = y H(φ⁻¹)`, and
-  `continuousChoice_log_H_exp_utility`: `ln H(e^{V}) = G` by linear homogeneity of `H`.
-* **Theorem 2 (a)** `continuousChoiceTheorem2_a`: if the choice probability is McFadden's
-  `P_j = ∂ ln H(e^u)/∂u_j` at `u_k = ln y − ln φ_k` (the conclusion (B.6) of Theorem 1, taken
-  as a hypothesis), then `c_j P_j = −(∂G/∂p_j)/(∂G/∂y)`.
-* **Theorem 2 (b)** `continuousChoiceTheorem2_b`: if the expected maximum of `u_k + ε_k` equals
-  `ln H(e^u)` plus a constant (the expected-maximum identity of the extreme-value model, an
-  explicit hypothesis), then the expected maximum of the utilities (B.21) is `G` plus the same
-  constant. `continuousChoiceTheorem2_b_instance` exhibits an instance (`H` linear).
-* `continuousChoice_roy_ratio_exp`: Roy's ratio is the same for `G` and `G̃ = exp G`.
-* `continuousChoice_logSumExp_hasDerivAt`: the logit gradient of `ln Σ e^{u_k}` (used for the
-  instance `H = Σ` of Theorem 2 in Example 3).
--/
-
-namespace Feenstra.DiscreteChoice
-
-open Real
-
-variable {ι : Type*}
-
-/-- Feenstra, (B.21), p. 437: the deterministic part `ln y − ln φ(p_j, z_j)` of the utility of
-product `j` (the random term `ε_j` is added separately). -/
-noncomputable def continuousChoiceUtility (φ : ι → ℝ → ℝ) (p : ι → ℝ) (y : ℝ) (j : ι) : ℝ :=
-  Real.log y - Real.log (φ j (p j))
-
-/-- Feenstra, (B.24), p. 437: expected demand `X_j = c_j P_j`. -/
-def continuousChoiceExpectedDemand (c P : ℝ) : ℝ := c * P
-
-/-- Feenstra, (B.25), p. 438: the aggregate indirect utility `G = ln y + ln H(φ_1⁻¹, …, φ_N⁻¹)`. -/
-noncomputable def continuousChoiceAggregate (H : (ι → ℝ) → ℝ) (φ : ι → ℝ → ℝ) (p : ι → ℝ)
-    (y : ℝ) : ℝ :=
-  Real.log y + Real.log (H fun k => (φ k (p k))⁻¹)
-
-/-- Feenstra, (B.25′), p. 438: the transformed aggregate utility `G̃ = y H(φ_1⁻¹, …, φ_N⁻¹)`. -/
-noncomputable def continuousChoiceAggregateExp (H : (ι → ℝ) → ℝ) (φ : ι → ℝ → ℝ) (p : ι → ℝ)
-    (y : ℝ) : ℝ :=
-  y * H fun k => (φ k (p k))⁻¹
-
-/-- Feenstra, Theorem 1 (i), p. 430: `H` is homogeneous of degree one (on the positive orthant). -/
-def continuousChoiceHomogeneous (H : (ι → ℝ) → ℝ) : Prop :=
-  ∀ t : ℝ, 0 < t → ∀ x : ι → ℝ, (∀ k, 0 < x k) → H (t • x) = t * H x
-
-/-- The linear generator `H(x) = Σ x_k` of (B.7) is homogeneous of degree one. -/
-theorem continuousChoiceHomogeneous_sum [Fintype ι] :
-    continuousChoiceHomogeneous (fun x : ι → ℝ => ∑ k, x k) := by
-  intro t _ x _
-  simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-
-/-- Feenstra, (B.23), p. 437: Roy's identity applied to (B.21) gives the quantity demanded
-`c_j = −(∂V_j/∂p_j)/(∂V_j/∂y) = y · ∂ ln φ/∂p_j`, for any random term `ε`. -/
-theorem equation_B_23 {φ : ℝ → ℝ} {p y ε φ' Vp Vy : ℝ} (hy : 0 < y) (hφ : 0 < φ p)
-    (hφ' : HasDerivAt φ φ' p)
-    (hVp : HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) Vp p)
-    (hVy : HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) Vy y) :
-    -(Vp / Vy) = y * (φ' / φ p) := by
-  have h1 : HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) (-(φ' / φ p)) p := by
-    have := ((hφ'.log hφ.ne').const_sub (Real.log y)).add_const ε
-    simpa [zero_sub] using this
-  have h2 : HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) y⁻¹ y := by
-    have := ((Real.hasDerivAt_log hy.ne').sub_const (Real.log (φ p))).add_const ε
-    simpa using this
-  rw [hVp.unique h1, hVy.unique h2]
-  field_simp
-
-/-- Existence of the derivatives used in (B.23): `∂V_j/∂p_j = −φ'/φ`. -/
-theorem continuousChoiceUtility_hasDerivAt_price {φ : ℝ → ℝ} {p y ε φ' : ℝ} (hφ : 0 < φ p)
-    (hφ' : HasDerivAt φ φ' p) :
-    HasDerivAt (fun t => Real.log y - Real.log (φ t) + ε) (-(φ' / φ p)) p := by
-  have := ((hφ'.log hφ.ne').const_sub (Real.log y)).add_const ε
-  simpa [zero_sub] using this
-
-/-- Existence of the derivatives used in (B.23): `∂V_j/∂y = 1/y`. -/
-theorem continuousChoiceUtility_hasDerivAt_income {φ : ℝ → ℝ} {p y ε : ℝ} (hy : 0 < y) :
-    HasDerivAt (fun t => Real.log t - Real.log (φ p) + ε) y⁻¹ y := by
-  have := ((Real.hasDerivAt_log hy.ne').sub_const (Real.log (φ p))).add_const ε
-  simpa using this
-
-/-- Linear homogeneity of `H` at the utilities (B.21): `H(e^{V_1}, …, e^{V_N}) = y H(φ⁻¹)`. -/
-theorem continuousChoice_H_exp_utility {H : (ι → ℝ) → ℝ} (hH : continuousChoiceHomogeneous H)
-    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k)) :
-    H (fun k => Real.exp (continuousChoiceUtility φ p y k)) =
-      continuousChoiceAggregateExp H φ p y := by
-  have hfun : (fun k => Real.exp (continuousChoiceUtility φ p y k)) =
-      y • fun k => (φ k (p k))⁻¹ := by
-    funext k
-    simp only [continuousChoiceUtility, Pi.smul_apply, smul_eq_mul]
-    rw [Real.exp_sub, Real.exp_log hy, Real.exp_log (hφ k), div_eq_mul_inv]
-  rw [hfun, hH y hy _ (fun k => inv_pos.mpr (hφ k))]
-  rfl
-
-/-- Feenstra, p. 438: by linear homogeneity, `G = ln H(e^{V_1}, …, e^{V_N})`, McFadden's (B.5)
-evaluated at the utilities (B.21). -/
-theorem continuousChoice_log_H_exp_utility {H : (ι → ℝ) → ℝ}
-    (hH : continuousChoiceHomogeneous H) {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y)
-    (hφ : ∀ k, 0 < φ k (p k)) (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
-    Real.log (H fun k => Real.exp (continuousChoiceUtility φ p y k)) =
-      continuousChoiceAggregate H φ p y := by
-  rw [continuousChoice_H_exp_utility hH hy hφ, continuousChoiceAggregateExp,
-    Real.log_mul hy.ne' hHpos.ne']
-  rfl
-
-/-- Feenstra, (B.25′), p. 438: `G̃ = exp(G) = y H(φ_1⁻¹, …, φ_N⁻¹)`. -/
-theorem equation_B_25_prime {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ}
-    (hy : 0 < y) (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
-    Real.exp (continuousChoiceAggregate H φ p y) = continuousChoiceAggregateExp H φ p y := by
-  rw [continuousChoiceAggregate, Real.exp_add, Real.exp_log hy, Real.exp_log hHpos]
-  rfl
-
-/-- Changing the price of product `j` changes only the `j`-th argument of `H` in (B.25). -/
-theorem continuousChoice_update_inv [DecidableEq ι] (φ : ι → ℝ → ℝ) (p : ι → ℝ) (j : ι) (t : ℝ) :
-    (fun k => (φ k (Function.update p j t k))⁻¹) =
-      Function.update (fun k => (φ k (p k))⁻¹) j (φ j t)⁻¹ := by
-  funext k
-  by_cases hk : k = j
-  · subst hk; simp
-  · simp [Function.update_of_ne hk]
-
-/-- The derivative of (B.25) in the price `p_j`: `∂G/∂p_j = H_j(φ⁻¹) (−φ_j'/φ_j²) / H(φ⁻¹)`,
-where `H_j` is the partial derivative of `H` in its `j`-th argument. -/
-theorem continuousChoiceAggregate_hasDerivAt_price [DecidableEq ι] {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ}
-    {p : ι → ℝ} {y Hj φ' : ℝ} (j : ι) (hφ : 0 < φ j (p j))
-    (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
-    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
-      (φ j (p j))⁻¹)
-    (hφ' : HasDerivAt (φ j) φ' (p j)) :
-    HasDerivAt (fun t => continuousChoiceAggregate H φ (Function.update p j t) y)
-      (Hj * (-φ' / φ j (p j) ^ 2) / H fun k => (φ k (p k))⁻¹) (p j) := by
-  set q : ι → ℝ := fun k => (φ k (p k))⁻¹ with hq
-  have hinv : HasDerivAt (fun t => (φ j t)⁻¹) (-φ' / φ j (p j) ^ 2) (p j) :=
-    hφ'.fun_inv hφ.ne'
-  have hcomp := hHj.comp (p j) hinv
-  simp only [Function.comp_def] at hcomp
-  have hval : H (Function.update q j (φ j (p j))⁻¹) = H q := by
-    congr 1
-    funext k
-    by_cases hk : k = j
-    · subst hk; simp [hq]
-    · simp [Function.update_of_ne hk]
-  have hlog := (hcomp.log (by rw [hval]; exact hHpos.ne')).const_add (Real.log y)
-  rw [hval] at hlog
-  have hfun : (fun t => continuousChoiceAggregate H φ (Function.update p j t) y) =
-      fun t => Real.log y + Real.log (H (Function.update q j (φ j t)⁻¹)) := by
-    funext t
-    simp only [continuousChoiceAggregate]
-    rw [continuousChoice_update_inv]
-  rw [hfun]
-  exact hlog
-
-/-- The derivative of (B.25) in income: `∂G/∂y = 1/y`. -/
-theorem continuousChoiceAggregate_hasDerivAt_income {H : (ι → ℝ) → ℝ} {φ : ι → ℝ → ℝ}
-    {p : ι → ℝ} {y : ℝ} (hy : 0 < y) :
-    HasDerivAt (fun t => continuousChoiceAggregate H φ p t) y⁻¹ y := by
-  have := (Real.hasDerivAt_log hy.ne').add_const (Real.log (H fun k => (φ k (p k))⁻¹))
-  simpa [continuousChoiceAggregate] using this
-
-/-- McFadden's choice probability (B.6), `P_j = ∂ ln H(e^u)/∂u_j`, evaluated at the utilities
-(B.21), equals `H_j(φ⁻¹) φ_j⁻¹ / H(φ⁻¹)` (by linear homogeneity of `H`). -/
-theorem continuousChoice_choiceProb_eq [DecidableEq ι] {H : (ι → ℝ) → ℝ}
-    (hH : continuousChoiceHomogeneous H)
-    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y Hj P : ℝ} (j : ι) (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k))
-    (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
-    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
-      (φ j (p j))⁻¹)
-    (hP : HasDerivAt
-      (fun t => Real.log (H fun k =>
-        Real.exp (Function.update (continuousChoiceUtility φ p y) j t k)))
-      P (continuousChoiceUtility φ p y j)) :
-    P = Hj * (φ j (p j))⁻¹ / H fun k => (φ k (p k))⁻¹ := by
-  set q : ι → ℝ := fun k => (φ k (p k))⁻¹ with hq
-  set u := continuousChoiceUtility φ p y with hu
-  have hqpos : ∀ k, 0 < q k := fun k => inv_pos.mpr (hφ k)
-  have hexpu : ∀ k, Real.exp (u k) = y * q k := by
-    intro k
-    simp only [hu, hq, continuousChoiceUtility]
-    rw [Real.exp_sub, Real.exp_log hy, Real.exp_log (hφ k), div_eq_mul_inv]
-  have hfun : (fun t => Real.log (H fun k => Real.exp (Function.update u j t k))) =
-      fun t => Real.log (y * H (Function.update q j (Real.exp t / y))) := by
-    funext t
-    have hpos : ∀ k, 0 < Function.update q j (Real.exp t / y) k := by
-      intro k
-      by_cases hk : k = j
-      · subst hk; simp only [Function.update_self]; positivity
-      · rw [Function.update_of_ne hk]; exact hqpos k
-    rw [← hH y hy _ hpos]
-    congr 2
-    funext k
-    by_cases hk : k = j
-    · subst hk; simp only [Function.update_self, Pi.smul_apply, smul_eq_mul]; field_simp
-    · simp only [Function.update_of_ne hk, Pi.smul_apply, smul_eq_mul]; exact hexpu k
-  have hg : HasDerivAt (fun t => Real.exp t / y) (Real.exp (u j) / y) (u j) :=
-    (Real.hasDerivAt_exp (u j)).div_const y
-  have hgj : Real.exp (u j) / y = q j := by rw [hexpu j]; field_simp
-  rw [hgj] at hg
-  have hHj' : HasDerivAt (fun s => H (Function.update q j s)) Hj (Real.exp (u j) / y) := by
-    rw [hgj]; exact hHj
-  have hcomp := hHj'.comp (u j) hg
-  have hval : H (Function.update q j (Real.exp (u j) / y)) = H q := by
-    rw [hgj, Function.update_eq_self]
-  have hmul := hcomp.const_mul y
-  have hlog := hmul.log (by
-    simp only [Function.comp_apply]; rw [hval]; exact (mul_pos hy hHpos).ne')
-  simp only [Function.comp_apply] at hlog
-  rw [hval] at hlog
-  rw [hfun] at hP
-  rw [hP.unique hlog, hq]
-  field_simp
-
-/-- Feenstra, **Theorem 2 (a)**, p. 438. Let `H` be homogeneous of degree one and
-differentiable in its `j`-th argument at `φ⁻¹`. Suppose the probability of choosing `j` is
-McFadden's `P_j = ∂ ln H(e^{u})/∂u_j` at the utilities `u_k = ln y − ln φ_k` of (B.21) (the
-conclusion (B.6) of Theorem 1, taken as a hypothesis), and the quantity `c_j` is given by Roy's
-identity (B.23). Then the expected demand (B.24) `c_j P_j` equals `−(∂G/∂p_j)/(∂G/∂y)` with
-`G` from (B.25). -/
-theorem continuousChoiceTheorem2_a [DecidableEq ι] {H : (ι → ℝ) → ℝ}
-    (hH : continuousChoiceHomogeneous H)
-    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y Hj φ' P ε Vp Vy Gp Gy : ℝ} (j : ι) (hy : 0 < y)
-    (hφ : ∀ k, 0 < φ k (p k)) (hHpos : 0 < H fun k => (φ k (p k))⁻¹)
-    (hHj : HasDerivAt (fun s => H (Function.update (fun k => (φ k (p k))⁻¹) j s)) Hj
-      (φ j (p j))⁻¹)
-    (hφ' : HasDerivAt (φ j) φ' (p j))
-    (hP : HasDerivAt
-      (fun t => Real.log (H fun k =>
-        Real.exp (Function.update (continuousChoiceUtility φ p y) j t k)))
-      P (continuousChoiceUtility φ p y j))
-    (hVp : HasDerivAt (fun t => Real.log y - Real.log (φ j t) + ε) Vp (p j))
-    (hVy : HasDerivAt (fun t => Real.log t - Real.log (φ j (p j)) + ε) Vy y)
-    (hGp : HasDerivAt (fun t => continuousChoiceAggregate H φ (Function.update p j t) y) Gp
-      (p j))
-    (hGy : HasDerivAt (fun t => continuousChoiceAggregate H φ p t) Gy y) :
-    continuousChoiceExpectedDemand (-(Vp / Vy)) P = -(Gp / Gy) := by
-  have hc := equation_B_23 hy (hφ j) hφ' hVp hVy
-  have hPe := continuousChoice_choiceProb_eq hH j hy hφ hHpos hHj hP
-  have hGp' := hGp.unique
-    (continuousChoiceAggregate_hasDerivAt_price (y := y) j (hφ j) hHpos hHj hφ')
-  have hGy' := hGy.unique (continuousChoiceAggregate_hasDerivAt_income (H := H) (φ := φ)
-    (p := p) hy)
-  have hφj := (hφ j).ne'
-  have hHne := hHpos.ne'
-  rw [continuousChoiceExpectedDemand, hc, hPe, hGp', hGy']
-  field_simp
-
-/-- Feenstra, **Theorem 2 (b)**, p. 438. Suppose the extreme-value model with generator `H`
-satisfies the expected-maximum identity `E max_k (u_k + ε_k) = ln H(e^{u}) + C` for every
-utility vector `u` (for `H` linear this is the Gumbel expected maximum, with `C` Euler's
-constant). Then the expected maximum of the utilities (B.21) equals `G` of (B.25) plus the same
-constant `C`. -/
-theorem continuousChoiceTheorem2_b {H : (ι → ℝ) → ℝ} (hH : continuousChoiceHomogeneous H)
-    {Emax : (ι → ℝ) → ℝ} {C : ℝ}
-    (hEmax : ∀ u : ι → ℝ, Emax u = Real.log (H fun k => Real.exp (u k)) + C)
-    {φ : ι → ℝ → ℝ} {p : ι → ℝ} {y : ℝ} (hy : 0 < y) (hφ : ∀ k, 0 < φ k (p k))
-    (hHpos : 0 < H fun k => (φ k (p k))⁻¹) :
-    Emax (continuousChoiceUtility φ p y) = continuousChoiceAggregate H φ p y + C := by
-  rw [hEmax, continuousChoice_log_H_exp_utility hH hy hφ hHpos]
-
-/-- An instance of the hypotheses of Theorem 2 (b): `H` linear (B.7), the expected maximum
-`ln Σ e^{u_k} + γ` with Euler's constant `γ`, and (B.21) with `φ_k = p_k` and income `y = 1`
-(any positive prices). -/
-theorem continuousChoiceTheorem2_b_instance [Fintype ι] [Nonempty ι] {p : ι → ℝ}
-    (hp : ∀ k, 0 < p k) :
-    (fun u : ι → ℝ => Real.log (∑ k, Real.exp (u k)) + Real.eulerMascheroniConstant)
-        (continuousChoiceUtility (fun _ t => t) p 1) =
-      continuousChoiceAggregate (fun x : ι → ℝ => ∑ k, x k) (fun _ t => t) p 1 +
-        Real.eulerMascheroniConstant := by
-  refine continuousChoiceTheorem2_b continuousChoiceHomogeneous_sum (fun _ => rfl) one_pos hp ?_
-  exact Finset.sum_pos (fun k _ => inv_pos.mpr (hp k)) Finset.univ_nonempty
-
-/-- Feenstra, p. 438 (and survey misprint on (B.27), (B.29)): Roy's ratio is the same for `G`
-and for the monotone transform `G̃ = exp(G)`, so demands may be computed from either. -/
-theorem continuousChoice_roy_ratio_exp {a b : ℝ → ℝ} {x y Ga Gb Ta Tb : ℝ} (hab : a x = b y)
-    (ha : HasDerivAt a Ga x) (hb : HasDerivAt b Gb y)
-    (hTa : HasDerivAt (fun t => Real.exp (a t)) Ta x)
-    (hTb : HasDerivAt (fun t => Real.exp (b t)) Tb y) :
-    -(Ta / Tb) = -(Ga / Gb) := by
-  rw [hTa.unique ha.exp, hTb.unique hb.exp, hab]
-  have := Real.exp_pos (b y)
-  by_cases hG : Gb = 0
-  · simp [hG]
-  · field_simp
-
-/-- A sum over products in which only the `j`-th price varies has the derivative of the `j`-th
-term. -/
-theorem continuousChoice_hasDerivAt_sum_update [Fintype ι] [DecidableEq ι] (g : ι → ℝ → ℝ)
-    (p : ι → ℝ) (j : ι) {d : ℝ}
-    (hg : HasDerivAt (g j) d (p j)) :
-    HasDerivAt (fun t => ∑ k, g k (Function.update p j t k)) d (p j) := by
-  have h : ∀ k ∈ (Finset.univ : Finset ι), HasDerivAt (fun t => g k (Function.update p j t k))
-      (if k = j then d else 0) (p j) := by
-    intro k _
-    by_cases hk : k = j
-    · subst hk; simpa using hg
-    · simp only [Function.update_of_ne hk, hk, ↓reduceIte]
-      exact hasDerivAt_const _ _
-  have := HasDerivAt.fun_sum h
-  simpa using this
-
-/-- The logit gradient: `∂ ln Σ_k e^{u_k}/∂u_j = e^{u_j}/Σ_k e^{u_k}` (McFadden's (B.6) for the
-linear generator (B.7)). -/
-theorem continuousChoice_logSumExp_hasDerivAt [Fintype ι] [DecidableEq ι] [Nonempty ι]
-    (u : ι → ℝ) (j : ι) :
-    HasDerivAt (fun t => Real.log (∑ k, Real.exp (Function.update u j t k)))
-      (Real.exp (u j) / ∑ k, Real.exp (u k)) (u j) := by
-  have hs := continuousChoice_hasDerivAt_sum_update (fun _ t => Real.exp t) u j
-    (Real.hasDerivAt_exp (u j))
-  have hpos : 0 < ∑ k, Real.exp (Function.update u j (u j) k) := by
-    rw [Function.update_eq_self]
-    exact Finset.sum_pos (fun k _ => Real.exp_pos (u k)) Finset.univ_nonempty
-  have := hs.log hpos.ne'
-  simpa [Function.update_eq_self] using this
-
-end Feenstra.DiscreteChoice
-
-/-
-Copyright (c) 2026 Robert Kirkby. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert Kirkby
--/
-
-/-!
 # Example 3: the CES demand system (Feenstra, Appendix B, pp. 438–439)
 
 Utility (B.26) `V_j = ln y − α ln(p_j/f_j) + ε_j` with `α > 0` (`f_j = f(z_j)` the perceived
@@ -2605,6 +3571,286 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Kirkby
 -/
 
+/-! # The nested logit and the logit as instances of the general Theorem 1
+
+Feenstra, Appendix B, Examples 1, 2 and 4, pp. 431–435 and 439–440.
+
+* `nestedLogitMixed`: the mixed partials of the generator (B.14),
+  `σ(σ-1)⋯(σ-n+1) I_g^{σ-n} ∏_{k ∈ S} x_k^{1/σ-1}/σ` with `σ = 1-ρ_g`, `n = |S|`, if all of `S` lies
+  in group `g`, and zero otherwise; `nestedLogitH_mixedSigns` and `nestedLogitH_conditions`: (B.14)
+  satisfies (i)–(iii) when `0 ≤ ρ_g < 1`.
+* `equation_B_15_law`: there is exactly one probability law with the CDF (B.15);
+  `equation_B_16_probability`: its choice probabilities are the nested logit shares (B.16);
+  `nestedLogit_expectedMaximum`: `E max = ln Σ_g D_g^{1-ρ_g} + γ`.
+* `gevLogitH_conditions`, `gevLogit_law_iff`: for `H = Σ x_j` the law is the product of standard
+  Gumbel laws; `equation_B_9_gev`: (B.9) for any finite set of alternatives.
+* `nestedLogit_law_ne_gumbel`: with two products in one group and `ρ = 1/2` the nested logit law is
+  not the iid Gumbel law, so the general theorem has instances beyond the logit.
+* `equation_B_30_gev`: the nested CES demand (B.30) is `c_j P_j`, (B.24), with `P_j` the choice
+  probability under the nested logit law.
+-/
+
+namespace Feenstra.DiscreteChoice
+
+open MeasureTheory Real Set Filter Topology Function
+
+variable {ι Γ : Type*}
+
+/-- The falling factorial `s(s-1)⋯(s-n+1)` of a real number. -/
+noncomputable def nestedLogitCoef (s : ℝ) (n : ℕ) : ℝ := ∏ i ∈ Finset.range n, (s - i)
+
+theorem nestedLogitCoef_sign {s : ℝ} (h0 : 0 < s) (h1 : s ≤ 1) (n : ℕ) :
+    0 ≤ (-1) ^ (n + 1 + 1) * nestedLogitCoef s (n + 1) := by
+  induction n with
+  | zero => simpa [nestedLogitCoef] using h0.le
+  | succ n ih =>
+    unfold nestedLogitCoef at ih ⊢
+    rw [Finset.prod_range_succ, pow_succ]
+    have h2 : 0 ≤ ((n + 1 : ℕ) : ℝ) - s := by
+      have : (0 : ℝ) ≤ n := n.cast_nonneg
+      push_cast
+      linarith
+    calc (0 : ℝ) ≤ _ := mul_nonneg ih h2
+      _ = _ := by ring
+
+/-- The mixed partial derivatives of the nested-logit generator (B.14) in the variables `S`. -/
+noncomputable def nestedLogitMixed [Fintype ι] [Fintype Γ] [DecidableEq Γ] (grp : ι → Γ)
+    (ρ : Γ → ℝ) (S : Finset ι) (x : ι → ℝ) : ℝ :=
+  ∑ g, if ∀ k ∈ S, grp k = g then
+    nestedLogitCoef (1 - ρ g) S.card * nestedLogitInner grp ρ x g ^ (1 - ρ g - S.card) *
+      ∏ k ∈ S, 1 / (1 - ρ g) * x k ^ (1 / (1 - ρ g) - 1) else 0
+
+theorem nestedLogitInner_hasDerivAt [Fintype ι] [DecidableEq ι] [DecidableEq Γ]
+    (grp : ι → Γ) (ρ : Γ → ℝ) {x : ι → ℝ} (hx : ∀ k, 0 < x k) (j : ι) :
+    HasDerivAt (fun t => nestedLogitInner grp ρ (update x j t) (grp j))
+      (1 / (1 - ρ (grp j)) * x j ^ (1 / (1 - ρ (grp j)) - 1)) (x j) := by
+  simp_rw [nestedLogitInner_update_self]
+  exact (hasDerivAt_rpow_const (Or.inl (hx j).ne')).add_const _
+
+theorem nestedLogitMixed_hasDerivAt [Fintype ι] [DecidableEq ι] [Fintype Γ] [DecidableEq Γ]
+    (grp : ι → Γ) (ρ : Γ → ℝ) (S : Finset ι) {j : ι} (hj : j ∉ S) {x : ι → ℝ}
+    (hx : ∀ k, 0 < x k) :
+    HasDerivAt (fun t => nestedLogitMixed grp ρ S (update x j t))
+      (nestedLogitMixed grp ρ (insert j S) x) (x j) := by
+  unfold nestedLogitMixed
+  refine HasDerivAt.fun_sum fun g _ => ?_
+  have hprod : ∀ t, ∏ k ∈ S, 1 / (1 - ρ g) * update x j t k ^ (1 / (1 - ρ g) - 1) =
+      ∏ k ∈ S, 1 / (1 - ρ g) * x k ^ (1 / (1 - ρ g) - 1) := fun t =>
+    Finset.prod_congr rfl fun k hk => by rw [update_of_ne (ne_of_mem_of_not_mem hk hj)]
+  simp_rw [hprod, Finset.forall_mem_insert]
+  by_cases hS : ∀ k ∈ S, grp k = g
+  · by_cases hg : grp j = g
+    · subst hg
+      simp only [eq_true hS, and_self, ↓reduceIte]
+      have h1 := (nestedLogitInner_hasDerivAt grp ρ hx j).rpow_const
+        (p := 1 - ρ (grp j) - S.card)
+        (Or.inl (by rw [update_eq_self]; exact (nestedLogitInner_pos grp ρ hx j).ne'))
+      have h2 := (h1.const_mul (nestedLogitCoef (1 - ρ (grp j)) S.card)).mul_const
+        (∏ k ∈ S, 1 / (1 - ρ (grp j)) * x k ^ (1 / (1 - ρ (grp j)) - 1))
+      rw [update_eq_self] at h2
+      convert h2 using 1
+      rw [Finset.card_insert_of_notMem hj, Finset.prod_insert hj, nestedLogitCoef,
+        Finset.prod_range_succ, ← nestedLogitCoef]
+      push_cast
+      rw [← sub_sub]
+      ring
+    · simp only [eq_true hS, hg, ↓reduceIte, false_and]
+      simp_rw [nestedLogitInner_update_of_ne grp ρ x j _ (Ne.symm hg)]
+      exact hasDerivAt_const _ _
+  · simp only [eq_false hS, and_false, ↓reduceIte]
+    exact hasDerivAt_const _ _
+
+theorem nestedLogitMixed_continuousOn [Fintype ι] [Fintype Γ] [DecidableEq Γ]
+    (grp : ι → Γ) (ρ : Γ → ℝ) {S : Finset ι} (hS : S.Nonempty) :
+    ContinuousOn (nestedLogitMixed grp ρ S) {x | ∀ k, 0 < x k} := by
+  unfold nestedLogitMixed
+  refine continuousOn_finsetSum _ fun g _ => ?_
+  by_cases hg : ∀ k ∈ S, grp k = g
+  · simp only [eq_true hg, ↓reduceIte]
+    obtain ⟨j, hj⟩ := hS
+    have hpow : ∀ (k : ι) (r : ℝ),
+        ContinuousOn (fun x : ι → ℝ => x k ^ r) {x | ∀ k, 0 < x k} := fun k r =>
+      (continuous_apply k).continuousOn.rpow_const fun x hx => Or.inl (hx k).ne'
+    have hin : ContinuousOn (fun x : ι → ℝ => nestedLogitInner grp ρ x g) {x | ∀ k, 0 < x k} := by
+      unfold nestedLogitInner
+      exact continuousOn_finsetSum _ fun k _ => hpow k _
+    refine (continuousOn_const.mul (hin.rpow_const fun x hx => Or.inl ?_)).mul
+      (continuousOn_finsetProd _ fun k _ => continuousOn_const.mul (hpow k _))
+    rw [← hg j hj]
+    exact (nestedLogitInner_pos grp ρ hx j).ne'
+  · simp only [eq_false hg, ↓reduceIte]
+    exact continuousOn_const
+
+/-- Condition (iii) of Theorem 1 at every order for the nested-logit generator (B.14); this is
+where `0 ≤ ρ_g < 1` is needed (Feenstra, p. 433). -/
+theorem nestedLogitH_mixedSigns [Fintype ι] [DecidableEq ι] [Fintype Γ] [DecidableEq Γ]
+    (grp : ι → Γ) {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) :
+    gevMixedSigns (nestedLogitH grp ρ) (nestedLogitMixed grp ρ) := by
+  refine ⟨?_, fun S j hj x hx => nestedLogitMixed_hasDerivAt grp ρ S hj hx,
+    fun S hS => nestedLogitMixed_continuousOn grp ρ hS, fun S hS x hx => ?_⟩
+  · funext x
+    simp [nestedLogitMixed, nestedLogitH, nestedLogitCoef]
+  · unfold nestedLogitMixed
+    rw [Finset.mul_sum]
+    refine Finset.sum_nonneg fun g _ => ?_
+    split_ifs
+    · have hs := nestedLogit_one_sub_pos hρ g
+      obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Finset.card_pos.2 hS).ne'
+      have h1 := nestedLogitCoef_sign hs (by linarith [(hρ g).1]) n
+      rw [show n + 1 = S.card from hn.symm] at h1
+      rw [← mul_assoc, ← mul_assoc]
+      refine mul_nonneg (mul_nonneg h1 (rpow_nonneg ?_ _)) (Finset.prod_nonneg fun k _ => ?_)
+      · exact Finset.sum_nonneg fun k _ => rpow_nonneg (hx k).le _
+      · exact mul_nonneg (one_div_pos.2 hs).le (rpow_nonneg (hx k).le _)
+    · simp
+
+/-- The nested-logit generator (B.14) satisfies all the conditions (i)–(iii) of Theorem 1. -/
+theorem nestedLogitH_conditions [Fintype ι] [DecidableEq ι] [Fintype Γ] [DecidableEq Γ]
+    (grp : ι → Γ) {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) :
+    gevConditions (nestedLogitH grp ρ) :=
+  ⟨nestedLogitH_homogeneous grp hρ, nestedLogitH_unbounded grp hρ, _,
+    nestedLogitH_mixedSigns grp hρ⟩
+
+/-- Feenstra (B.15), p. 433 (corrected sign): there is exactly one probability law on the random
+utility terms with CDF `F(ε) = exp(-Σ_g (Σ_{j ∈ J_g} e^{-ε_j/(1-ρ_g)})^{1-ρ_g})`. -/
+theorem equation_B_15_law [Fintype ι] [Fintype Γ] [DecidableEq Γ] (grp : ι → Γ)
+    {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) :
+    ∃! μ : Measure (ι → ℝ), IsProbabilityMeasure μ ∧ ∀ ε : ι → ℝ,
+      μ (Set.pi univ fun k => Iic (ε k)) =
+        ENNReal.ofReal (exp (-∑ g, (∑ k ∈ Finset.univ.filter (fun k => grp k = g),
+          exp (-ε k / (1 - ρ g))) ^ (1 - ρ g))) := by
+  classical
+  have h := mcfadden_gevLaw_existsUnique (nestedLogitH_conditions grp hρ)
+  simpa only [gevLaw, equation_B_15] using h
+
+/-- Feenstra (B.16), p. 434, as a probability: under the nested logit law (B.15) the probability
+of choosing `j` is `s_j = s_{j|g} s̄_g`. -/
+theorem equation_B_16_probability [Fintype ι] [Fintype Γ] [DecidableEq Γ] (grp : ι → Γ)
+    {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) {μ : Measure (ι → ℝ)}
+    (hμ : gevLaw (nestedLogitH grp ρ) μ) (u : ι → ℝ) (j : ι) :
+    μ.real (gevChoiceEvent u j) = nestedLogitShare grp ρ u j := by
+  classical
+  exact (gev_choiceProbability_hasDerivAt (nestedLogitH_conditions grp hρ) hμ u j).unique
+    (equation_B_16 grp hρ u j)
+
+/-- (B.5) for the nested logit: `E max_k (u_k + ε_k) = ln Σ_g D_g^{1-ρ_g} + γ`. -/
+theorem nestedLogit_expectedMaximum [Fintype ι] [Nonempty ι] [Fintype Γ] [DecidableEq Γ]
+    (grp : ι → Γ) {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) {μ : Measure (ι → ℝ)}
+    (hμ : gevLaw (nestedLogitH grp ρ) μ) (u : ι → ℝ) :
+    ∫ ε, gevMax u ε ∂μ =
+      log (∑ g, nestedLogitD grp ρ u g ^ (1 - ρ g)) + eulerMascheroniConstant := by
+  classical
+  rw [gev_expectedMaximum (nestedLogitH_conditions grp hρ) hμ, gevG, nestedLogitH_exp]
+
+/-- The logit generator (B.7) satisfies the conditions (i)–(iii): `H_j = 1` and all higher mixed
+partials vanish. -/
+theorem gevLogitH_conditions [Fintype ι] [DecidableEq ι] :
+    gevConditions (ι := ι) gevLogitH := by
+  refine ⟨gevLogitH_homogeneous, gevLogitH_unbounded,
+    fun S x => if S = ∅ then gevLogitH x else if S.card = 1 then 1 else 0, by simp,
+    fun S j hj x _ => ?_, fun S hS => ?_, fun S hS x _ => ?_⟩
+  · rcases S.eq_empty_or_nonempty with rfl | hS
+    · simpa using gevLogitH_hasDerivAt x j
+    · have hc : (insert j S).card ≠ 1 := by
+        rw [Finset.card_insert_of_notMem hj]
+        have := Finset.card_pos.2 hS
+        omega
+      simp only [hS.ne_empty, hc, Finset.insert_ne_empty, ↓reduceIte]
+      exact hasDerivAt_const _ _
+  · simp only [hS.ne_empty, ↓reduceIte]
+    exact continuousOn_const
+  · simp only [hS.ne_empty, ↓reduceIte]
+    split_ifs with h
+    · simp [h]
+    · simp
+
+/-- Logit as a special case, Feenstra (B.7)–(B.8), pp. 431–432: `μ` is the law with generator
+`H = Σ x_j` if and only if it is the product of standard Gumbel laws. -/
+theorem gevLogit_law_iff [Fintype ι] {μ : Measure (ι → ℝ)} :
+    gevLaw gevLogitH μ ↔ μ = Measure.pi fun _ : ι => gumbelMeasure := by
+  have := gumbelMeasure_isProbabilityMeasure
+  have h : gevLaw gevLogitH (Measure.pi fun _ : ι => gumbelMeasure) :=
+    ⟨inferInstance, fun ε => equation_B_8 ε⟩
+  exact ⟨fun hμ => gevLaw_unique hμ h, fun hμ => hμ ▸ h⟩
+
+/-- Feenstra (B.9), p. 432, from the general Theorem 1: with iid Gumbel terms over any finite set of
+alternatives, `P_j = e^{u_j} / Σ_k e^{u_k}`. -/
+theorem equation_B_9_gev [Fintype ι] (u : ι → ℝ) (j : ι) :
+    (Measure.pi fun _ : ι => gumbelMeasure).real (gevChoiceEvent u j) =
+      exp (u j) / ∑ k, exp (u k) := by
+  classical
+  have h := gev_choiceProbability gevLogitH_conditions (gevLogit_law_iff.2 rfl) u j
+    (gevLogitH_hasDerivAt (fun k => exp (u k)) j)
+  rwa [mul_one] at h
+
+/-- The general theorem goes beyond the logit: with two products in one group and `ρ = 1/2`, no law
+with the CDF (B.15) is the iid Gumbel law (at `ε = 0` the CDFs are `e^{-√2}` and `e^{-2}`). -/
+theorem nestedLogit_law_ne_gumbel {μ : Measure (Fin 2 → ℝ)}
+    (hμ : gevLaw (nestedLogitH (fun _ : Fin 2 => ()) fun _ => (1 / 2 : ℝ)) μ) :
+    μ ≠ Measure.pi fun _ => gumbelMeasure := by
+  intro h
+  have h1 := hμ.2 fun _ => 0
+  rw [(gevLogit_law_iff.2 h).2 fun _ => 0, gevCDF, gevCDF,
+    ENNReal.ofReal_eq_ofReal_iff (exp_pos _).le (exp_pos _).le] at h1
+  have h2 := neg_injective (exp_injective h1)
+  norm_num [gevLogitH, nestedLogitH, nestedLogitInner, ← sqrt_eq_rpow] at h2
+  have h3 := sq_sqrt (two_pos : (0 : ℝ) < 2).le
+  rw [← h2] at h3
+  norm_num at h3
+
+theorem nestedLogitD_cesUtility [Fintype ι] [DecidableEq Γ] (grp : ι → Γ) {ρ : Γ → ℝ}
+    {α y : ℝ} {f p : ι → ℝ} (hy : 0 < y) (hf : ∀ k, 0 < f k) (hp : ∀ k, 0 < p k) (g : Γ) :
+    nestedLogitD grp ρ (continuousChoiceUtility (cesChoicePhi α f) p y) g =
+      y ^ (1 / (1 - ρ g)) * nestedCesInclusive α ρ grp f p g := by
+  unfold nestedLogitD nestedCesInclusive
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  have hpf := div_pos (hp k) (hf k)
+  rw [rpow_def_of_pos hy, rpow_def_of_pos hpf, ← exp_add, continuousChoiceUtility, cesChoicePhi,
+    log_rpow hpf]
+  congr 1
+  ring
+
+/-- Feenstra Example 4, (B.30), p. 440, as an expected demand: with `φ_j(p) = (p/f_j)^α` and the
+nested logit law for the random terms, `c_j P_j = (αy/p_j) P_j` of (B.24) is the nested CES
+demand. -/
+theorem equation_B_30_gev [Fintype ι] [Fintype Γ] [DecidableEq Γ] (grp : ι → Γ)
+    {ρ : Γ → ℝ} (hρ : ∀ g, 0 ≤ ρ g ∧ ρ g < 1) {μ : Measure (ι → ℝ)}
+    (hμ : gevLaw (nestedLogitH grp ρ) μ) {α y : ℝ} {f p : ι → ℝ} (hy : 0 < y)
+    (hf : ∀ k, 0 < f k) (hp : ∀ k, 0 < p k) (j : ι) :
+    continuousChoiceExpectedDemand (α * y / p j)
+        (μ.real (gevChoiceEvent (continuousChoiceUtility (cesChoicePhi α f) p y) j)) =
+      nestedCesDemand α ρ grp f p y j := by
+  rw [equation_B_16_probability grp hρ hμ]
+  unfold continuousChoiceExpectedDemand nestedLogitShare nestedLogitCondShare
+    nestedLogitGroupShare nestedCesDemand
+  have hpow : ∀ g, nestedLogitD grp ρ (continuousChoiceUtility (cesChoicePhi α f) p y) g ^
+      (1 - ρ g) = y * nestedCesInclusive α ρ grp f p g ^ (1 - ρ g) := by
+    intro g
+    have h1 := (nestedLogit_one_sub_pos hρ g).ne'
+    have h2 : 0 ≤ nestedCesInclusive α ρ grp f p g :=
+      Finset.sum_nonneg fun k _ => (rpow_pos_of_pos (div_pos (hp k) (hf k)) _).le
+    rw [nestedLogitD_cesUtility grp hy hf hp, mul_rpow (rpow_nonneg hy.le _) h2,
+      ← rpow_mul hy.le, one_div_mul_cancel h1, rpow_one]
+  have hpf := div_pos (hp j) (hf j)
+  have hnum : exp (continuousChoiceUtility (cesChoicePhi α f) p y j / (1 - ρ (grp j))) =
+      y ^ (1 / (1 - ρ (grp j))) * (p j / f j) ^ (-α / (1 - ρ (grp j))) := by
+    rw [rpow_def_of_pos hy, rpow_def_of_pos hpf, ← exp_add, continuousChoiceUtility, cesChoicePhi,
+      log_rpow hpf]
+    congr 1
+    ring
+  simp_rw [hpow]
+  rw [hnum, nestedLogitD_cesUtility grp hy hf hp, ← Finset.mul_sum, mul_div_mul_left _ _ hy.ne',
+    mul_div_mul_left _ _ (rpow_pos_of_pos hy _).ne', mul_assoc]
+
+end Feenstra.DiscreteChoice
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
 /-!
 # BLP random coefficients (Feenstra, Appendix B, pp. 435–436)
 
@@ -2764,6 +4010,87 @@ set_option linter.style.longLine false
 #print axioms Feenstra.DiscreteChoice.mcfadden_logit_instance
 #print axioms Feenstra.DiscreteChoice.mcfadden_logit
 #print axioms Feenstra.DiscreteChoice.mcfadden_expectedUtility_logit
+#print axioms Feenstra.DiscreteChoice.gevMixedSigns
+#print axioms Feenstra.DiscreteChoice.gevConditions
+#print axioms Feenstra.DiscreteChoice.gevLaw
+#print axioms Feenstra.DiscreteChoice.gevMixedSigns_firstOrderSign
+#print axioms Feenstra.DiscreteChoice.gevFirstOrder_le_update
+#print axioms Feenstra.DiscreteChoice.gevFirstOrder_monotone
+#print axioms Feenstra.DiscreteChoice.gevConditions_monotone
+#print axioms Feenstra.DiscreteChoice.gevConditions_nonneg
+#print axioms Feenstra.DiscreteChoice.gevConditions_continuousOn
+#print axioms Feenstra.DiscreteChoice.gevConditions_pos
+#print axioms Feenstra.DiscreteChoice.gevMixedClass
+#print axioms Feenstra.DiscreteChoice.gevMixedClass_mono
+#print axioms Feenstra.DiscreteChoice.gevMixedClass_add
+#print axioms Feenstra.DiscreteChoice.gevMixedClass_mul
+#print axioms Feenstra.DiscreteChoice.gevCornerSum
+#print axioms Feenstra.DiscreteChoice.gevCornerSum_insert
+#print axioms Feenstra.DiscreteChoice.gevCornerSum_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.gevCornerSum_continuous
+#print axioms Feenstra.DiscreteChoice.gev_lintegral_Ioc_of_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.gev_box_integral
+#print axioms Feenstra.DiscreteChoice.gevExponent
+#print axioms Feenstra.DiscreteChoice.gevExponent_empty
+#print axioms Feenstra.DiscreteChoice.gevExponent_nonneg
+#print axioms Feenstra.DiscreteChoice.gevExponent_continuous
+#print axioms Feenstra.DiscreteChoice.gevExponent_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.gevCornerSum_tendsto
+#print axioms Feenstra.DiscreteChoice.gevBoxes_iUnion_Iic
+#print axioms Feenstra.DiscreteChoice.gev_measure_Iic_of_boxes
+#print axioms Feenstra.DiscreteChoice.gev_measure_univ_of_Iic
+#print axioms Feenstra.DiscreteChoice.gevLaw_exists_density
+#print axioms Feenstra.DiscreteChoice.gevLaw_unique
+#print axioms Feenstra.DiscreteChoice.mcfadden_gevLaw_existsUnique
+#print axioms Feenstra.DiscreteChoice.gevLaw_absolutelyContinuous
+#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility
+#print axioms Feenstra.DiscreteChoice.continuousChoiceExpectedDemand
+#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate
+#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregateExp
+#print axioms Feenstra.DiscreteChoice.continuousChoiceHomogeneous
+#print axioms Feenstra.DiscreteChoice.continuousChoiceHomogeneous_sum
+#print axioms Feenstra.DiscreteChoice.equation_B_23
+#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_price
+#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_income
+#print axioms Feenstra.DiscreteChoice.continuousChoice_H_exp_utility
+#print axioms Feenstra.DiscreteChoice.continuousChoice_log_H_exp_utility
+#print axioms Feenstra.DiscreteChoice.equation_B_25_prime
+#print axioms Feenstra.DiscreteChoice.continuousChoice_update_inv
+#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_price
+#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_income
+#print axioms Feenstra.DiscreteChoice.continuousChoice_choiceProb_eq
+#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_a
+#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_b
+#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_b_instance
+#print axioms Feenstra.DiscreteChoice.continuousChoice_roy_ratio_exp
+#print axioms Feenstra.DiscreteChoice.continuousChoice_hasDerivAt_sum_update
+#print axioms Feenstra.DiscreteChoice.continuousChoice_logSumExp_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.gevMax
+#print axioms Feenstra.DiscreteChoice.gevChoiceEvent
+#print axioms Feenstra.DiscreteChoice.gevStrictChoiceEvent
+#print axioms Feenstra.DiscreteChoice.gevStrictChoiceEvent_subset
+#print axioms Feenstra.DiscreteChoice.gevChoiceEvent_measurableSet
+#print axioms Feenstra.DiscreteChoice.gevStrictChoiceEvent_measurableSet
+#print axioms Feenstra.DiscreteChoice.gevMax_ge
+#print axioms Feenstra.DiscreteChoice.gevMax_le
+#print axioms Feenstra.DiscreteChoice.gevMax_measurable
+#print axioms Feenstra.DiscreteChoice.gevMax_preimage_Iic
+#print axioms Feenstra.DiscreteChoice.gevMax_law
+#print axioms Feenstra.DiscreteChoice.gevMax_integrable
+#print axioms Feenstra.DiscreteChoice.gev_expectedMaximum
+#print axioms Feenstra.DiscreteChoice.gevMax_update_ge
+#print axioms Feenstra.DiscreteChoice.gev_choiceProbability_between
+#print axioms Feenstra.DiscreteChoice.gev_choiceProbability
+#print axioms Feenstra.DiscreteChoice.gev_choiceProbability_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.gev_choiceProbability_eq_diagonal_integral
+#print axioms Feenstra.DiscreteChoice.gevChoice_ties_null
+#print axioms Feenstra.DiscreteChoice.gevChoice_ae_existsUnique
+#print axioms Feenstra.DiscreteChoice.gev_choiceProbability_sum_one
+#print axioms Feenstra.DiscreteChoice.mcfadden_theorem1
+#print axioms Feenstra.DiscreteChoice.gevHomogeneous_continuousChoice
+#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_a_gev
+#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_b_gev
+#print axioms Feenstra.DiscreteChoice.continuousChoice_theorem2
 #print axioms Feenstra.DiscreteChoice.logitShare
 #print axioms Feenstra.DiscreteChoice.logit_sum_exp_pos
 #print axioms Feenstra.DiscreteChoice.logitShare_pos
@@ -2822,28 +4149,6 @@ set_option linter.style.longLine false
 #print axioms Feenstra.DiscreteChoice.nestedLogit_bracket_pos
 #print axioms Feenstra.DiscreteChoice.equation_B_20
 #print axioms Feenstra.DiscreteChoice.nestedLogitShare_rho_zero
-#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility
-#print axioms Feenstra.DiscreteChoice.continuousChoiceExpectedDemand
-#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate
-#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregateExp
-#print axioms Feenstra.DiscreteChoice.continuousChoiceHomogeneous
-#print axioms Feenstra.DiscreteChoice.continuousChoiceHomogeneous_sum
-#print axioms Feenstra.DiscreteChoice.equation_B_23
-#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_price
-#print axioms Feenstra.DiscreteChoice.continuousChoiceUtility_hasDerivAt_income
-#print axioms Feenstra.DiscreteChoice.continuousChoice_H_exp_utility
-#print axioms Feenstra.DiscreteChoice.continuousChoice_log_H_exp_utility
-#print axioms Feenstra.DiscreteChoice.equation_B_25_prime
-#print axioms Feenstra.DiscreteChoice.continuousChoice_update_inv
-#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_price
-#print axioms Feenstra.DiscreteChoice.continuousChoiceAggregate_hasDerivAt_income
-#print axioms Feenstra.DiscreteChoice.continuousChoice_choiceProb_eq
-#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_a
-#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_b
-#print axioms Feenstra.DiscreteChoice.continuousChoiceTheorem2_b_instance
-#print axioms Feenstra.DiscreteChoice.continuousChoice_roy_ratio_exp
-#print axioms Feenstra.DiscreteChoice.continuousChoice_hasDerivAt_sum_update
-#print axioms Feenstra.DiscreteChoice.continuousChoice_logSumExp_hasDerivAt
 #print axioms Feenstra.DiscreteChoice.cesChoicePhi
 #print axioms Feenstra.DiscreteChoice.cesChoiceAggregate
 #print axioms Feenstra.DiscreteChoice.cesChoiceDemand
@@ -2883,6 +4188,23 @@ set_option linter.style.longLine false
 #print axioms Feenstra.DiscreteChoice.nestedCes_realExpenditure_ratio
 #print axioms Feenstra.DiscreteChoice.equation_B_33
 #print axioms Feenstra.DiscreteChoice.equation_B_33_elasticity
+#print axioms Feenstra.DiscreteChoice.nestedLogitCoef
+#print axioms Feenstra.DiscreteChoice.nestedLogitCoef_sign
+#print axioms Feenstra.DiscreteChoice.nestedLogitMixed
+#print axioms Feenstra.DiscreteChoice.nestedLogitInner_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.nestedLogitMixed_hasDerivAt
+#print axioms Feenstra.DiscreteChoice.nestedLogitMixed_continuousOn
+#print axioms Feenstra.DiscreteChoice.nestedLogitH_mixedSigns
+#print axioms Feenstra.DiscreteChoice.nestedLogitH_conditions
+#print axioms Feenstra.DiscreteChoice.equation_B_15_law
+#print axioms Feenstra.DiscreteChoice.equation_B_16_probability
+#print axioms Feenstra.DiscreteChoice.nestedLogit_expectedMaximum
+#print axioms Feenstra.DiscreteChoice.gevLogitH_conditions
+#print axioms Feenstra.DiscreteChoice.gevLogit_law_iff
+#print axioms Feenstra.DiscreteChoice.equation_B_9_gev
+#print axioms Feenstra.DiscreteChoice.nestedLogit_law_ne_gumbel
+#print axioms Feenstra.DiscreteChoice.nestedLogitD_cesUtility
+#print axioms Feenstra.DiscreteChoice.equation_B_30_gev
 #print axioms Feenstra.DiscreteChoice.blpUtility
 #print axioms Feenstra.DiscreteChoice.blpMeanUtility
 #print axioms Feenstra.DiscreteChoice.blpRandomUtility

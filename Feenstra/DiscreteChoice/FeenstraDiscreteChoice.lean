@@ -7,9 +7,12 @@ import FeenstraDiscreteChoice.Gumbel
 import FeenstraDiscreteChoice.LogitProbability
 import FeenstraDiscreteChoice.ExpectedMaximum
 import FeenstraDiscreteChoice.GEV
+import FeenstraDiscreteChoice.GEVLaw
+import FeenstraDiscreteChoice.ContinuousQuantities
+import FeenstraDiscreteChoice.GEVChoice
 import FeenstraDiscreteChoice.Logit
 import FeenstraDiscreteChoice.NestedLogit
-import FeenstraDiscreteChoice.ContinuousQuantities
 import FeenstraDiscreteChoice.CESExample
 import FeenstraDiscreteChoice.NestedCESExample
+import FeenstraDiscreteChoice.GEVExamples
 import FeenstraDiscreteChoice.BLP

@@ -57,7 +57,13 @@ is located in the [source map](source-map.md).
    `nestedCesPriceIndex_printed_false` (one product, p/f = 2, α = 1, ρ = 1/2: printed 2^{1/4},
    correct 2).
 
-## Theorem 2: what is a hypothesis
+## Theorem 2: conditional and unconditional forms
+
+Both parts are proved from conditions (i)–(iii) alone in `continuousChoice_theorem2` (module
+`GEVChoice`); the choice probability and the expectation are taken under the law of
+`mcfadden_gevLaw_existsUnique`. `continuousChoiceTheorem2_a_gev` and
+`continuousChoiceTheorem2_b_gev` discharge the hypotheses `hP` and `hEmax` described below for the
+conditional forms.
 
 * **(a)**: the probabilistic step is that the probability of choosing j in (B.22) equals McFadden's
   P_j = ∂ ln H(e^u)/∂u_j at u_k = ln y − ln φ_k. That is the conclusion (B.6) of Theorem 1
@@ -71,10 +77,8 @@ is located in the [source map](source-map.md).
 * **(b)**: `continuousChoiceTheorem2_b` assumes `hEmax : ∀ u, Emax u = ln H(e^u) + C`, the
   expected-maximum identity for the GEV model with generator H. It concludes Emax(V(p, y)) = G(p, y)
   + C by linear homogeneity. The instance `continuousChoiceTheorem2_b_instance` is H linear with C =
-  Euler's constant, but the instance's Emax is *defined* by the formula. **Link**: D1's Gumbel
-  expected maximum (E max_j(u_j + ε_j) = ln Σe^{u_j} + γ, module `ExpectedMaximum`) is exactly
-  `hEmax` for H linear with C = `Real.eulerMascheroniConstant`. At integration, a corollary
-  combining the two would make (b) unconditional for Example 3.
+  Euler's constant, with Emax defined by the formula. `continuousChoiceTheorem2_b_gev` makes (b)
+  unconditional for every H satisfying (i)–(iii).
 * **Roy's identity reuse**: the Kreps/MWG `roys_identity_local` needs a primal utility-maximisation
   problem. The book never specifies one for (B.21): V is postulated, and a φ that is not linear
   needs an implicit outside good. So (B.23) is formalised directly as the Roy ratio with
@@ -82,10 +86,13 @@ is located in the [source map](source-map.md).
 
 ## Not formalised and limitations
 
-* **General GEV law:** the existence of a probability law with CDF (B.4) for an arbitrary H
-  satisfying (i)–(iii), and the k ≥ 2 mixed-partial sign conditions, are not formalised (this needs
-  N-dimensional CDF theory). For the same reason the nested-logit law (B.15) is not built. See the
-  Theorem 1 section above for what is proved instead.
+* **Theorem 1, form of (iii):** `gevMixedSigns` gives the mixed partials as a family indexed by
+  sets of distinct variables, so independence of the order of differentiation is part of the
+  condition (for continuous mixed partials it is Clairaut's theorem). All conditions are imposed on
+  the positive orthant only. The book's assumption H ≥ 0 is not needed: it follows
+  (`gevConditions_nonneg`).
+* That (iii) fails for ρ_g outside [0, 1) is not proved. Footnote 4 and Cardell's (B.17) are cited
+  results and are not formalised.
 * **Reuse of `TIOProductDifferentiation.MonopolisticCompetition.logitDemand`:** dropped, because
   that module is not built in the shared dependency build (`.lake/build` has only DixitStiglitz,
   LinearCity, LinearCityGeneral and LocationChoice oleans), and building it would touch
@@ -94,10 +101,6 @@ is located in the [source map](source-map.md).
 * **The pricing results are necessary conditions only:** (B.13) and (B.20) are proved at a local
   profit maximum. That such a maximum exists, and the second-order conditions, are not formalised
   (the book does not claim them).
-* The probabilistic content of Theorem 2 (the argmax probability (B.22) and the expected maximum) is
-  carried as explicit hypotheses. For the logit they are proved (`logitChoiceProbability`,
-  `expectedMaximum_logit`), but no corollary combining them with `continuousChoiceTheorem2_a/b` is
-  stated.
 * φ(p_j, z_j) is modelled as `φ j : ℝ → ℝ` (the characteristics z_j are fixed and absorbed into the
   product index). Partial derivatives are one-coordinate `HasDerivAt` along `Function.update`, not
   `HasFDerivAt`.
