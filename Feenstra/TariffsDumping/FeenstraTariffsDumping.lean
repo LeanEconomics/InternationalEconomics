@@ -13,3 +13,8 @@ import FeenstraTariffsDumping.BertrandDuopoly
 import FeenstraTariffsDumping.JapaneseTrucks
 import FeenstraTariffsDumping.ReciprocalDumping
 import FeenstraTariffsDumping.Antidumping
+import FeenstraTariffsDumping.MonotonePaths
+import FeenstraTariffsDumping.MonopolyPaths
+import FeenstraTariffsDumping.SmallLargeCountryPaths
+import FeenstraTariffsDumping.CournotPaths
+import FeenstraTariffsDumping.BertrandPaths

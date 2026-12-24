@@ -7,7 +7,7 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 7, "Import Tariffs and Dumping" (pp. 209–253), with Problems 7.1–7.9. The
 empirical studies are listed in the source map but not formalised. The library contains
-**165 theorems**.
+**267 theorems**.
 
 Headline results, in the namespace `Feenstra.TariffsDumping`:
 * **Social welfare and tariffs** with quasilinear utility: for a small country free trade is the
@@ -20,8 +20,10 @@ Headline results, in the namespace `Feenstra.TariffsDumping`:
 * **Dumping**: the Japanese trucks pass-through model, reciprocal dumping with its share system and
   the conditions for positive trade, and the effects of antidumping duties.
 
-All comparative statics are exact derivatives along differentiable equilibrium paths, with the
-second-order and stability conditions as hypotheses and explicit instances. See the
+All comparative statics are exact derivatives along equilibrium paths, with the second-order and
+stability conditions as hypotheses and explicit instances. The theorems with the suffix `_solved`
+prove the differentiability of the equilibrium path from primitives and the equilibrium conditions,
+and those with the suffix `_exists` start from a single free-trade equilibrium. See the
 [source map](docs/source-map.md) for the correspondence with the book and
 [corrections](docs/corrections.md) for where the printed text is wrong or imprecise.
 

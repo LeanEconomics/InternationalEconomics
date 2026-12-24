@@ -39,21 +39,33 @@ is located in the [source map](source-map.md).
    −p/(z p′(z))`, which is positive. With that value (7.38) is `p + y p′ = c`. Lean:
    `reciprocalDumpingElasticity` and `equation_7_38` (corrected), and `equation_7_38_printed_false`.
    The counterexample is `p = 1`, `p′ = −1`, `y = 1/2`, `z = 1`: then `p + yp′ = 1/2`, but the
-   printed η gives `p(1 − (y/z)/η) = 3/2`. 223).
+   printed η gives `p(1 − (y/z)/η) = 3/2`.
 
 ## Not formalised and limitations
 
-* No existence of equilibria or of the optimal tariff. Comparative statics assume differentiable
-  solution paths (the brief's "along smooth tariff paths").
+* No global existence of equilibria and no existence of the optimal tariff. The book differentiates
+  equilibrium conditions without comment. The original theorems assume differentiable solution paths;
+  their `_solved` versions prove the differentiability from primitives and the equilibrium condition
+  near the point, and the `_exists` versions construct the path near one given equilibrium. The
+  monopoly, supply, world-price and Bertrand versions also derive continuity of the path, from the
+  second-order (or monotonicity) condition on an open interval containing it; with that condition at
+  the equilibrium only, a path of solutions can jump (`equation_7_15_solved_atPoint_false`).
+* Differentiable paths are still assumed, with no `_solved` version, in the identities (7.3)
+  (`equation_7_3`, `equation_7_3_tariff`, true for any paths) and in the free-entry results
+  `equation_7_26` and `antidumping_freeEntry_loss`, for which the book gives no equations.
 * (7.6) is proved as an o(t²) bound for the general case and exactly for linear import demand. There
   is no closed-form Taylor remainder beyond that.
 * Narrative and graphical items marked "not formalised" in the source map.
-* No existence of Bertrand or Cournot equilibria and no implicit function theorem. The paths are
-  assumed differentiable, as throughout the chapter. The explicit instance `bertrand_tariff_example`
-  shows the hypotheses can all hold.
-* Problem 7.8 has no fully concrete instance. Its extra hypotheses (homogeneous import demand, its
-  derivative, and the elasticity link) hold for `d* = e^{−p/q}/p` together with the path of
-  `bertrand_tariff_example`, but the exp-derivative bookkeeping was not written out.
+* Under Cournot competition with general costs, `cournotTariff_totalDiff_solved`,
+  `equation_7_3_prime_solved` and `problem_7_4_b_solved` assume that the given path is continuous
+  (`cournotTariff_totalDiff_exists` constructs one, by the implicit function theorem, and shows that
+  it is locally the only equilibrium). With constant marginal costs, as in the book's welfare
+  argument, continuity is derived. For Bertrand competition, existence near a given equilibrium is
+  `bertrandPath_exists`; no stability condition is needed, because the ratio of the two first-order
+  conditions is one strictly monotone equation in `p/q`.
+* Problem 7.8 has the full instance `bertrand_ces_example` (demands from a price index with
+  substitution elasticity 2), which also satisfies every hypothesis of the small-tariff welfare
+  gain.
 * The p. 233 optimal-tariff claims (zero under constant elasticity, a subsidy when the elasticity
   falls in price) are not formalised. They neglect the output term of (7.31). Only the
   terms-of-trade part (`dp*/dτ = 0`) is proved.

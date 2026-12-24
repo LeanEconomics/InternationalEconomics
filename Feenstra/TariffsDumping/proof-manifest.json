@@ -10,7 +10,12 @@
     "FeenstraTariffsDumping/BertrandDuopoly.lean",
     "FeenstraTariffsDumping/JapaneseTrucks.lean",
     "FeenstraTariffsDumping/ReciprocalDumping.lean",
-    "FeenstraTariffsDumping/Antidumping.lean"
+    "FeenstraTariffsDumping/Antidumping.lean",
+    "FeenstraTariffsDumping/MonotonePaths.lean",
+    "FeenstraTariffsDumping/MonopolyPaths.lean",
+    "FeenstraTariffsDumping/SmallLargeCountryPaths.lean",
+    "FeenstraTariffsDumping/CournotPaths.lean",
+    "FeenstraTariffsDumping/BertrandPaths.lean"
   ],
   "theorem_counts": {
     "FeenstraTariffsDumping/SocialWelfare.lean": 12,
@@ -22,7 +27,12 @@
     "FeenstraTariffsDumping/BertrandDuopoly.lean": 22,
     "FeenstraTariffsDumping/JapaneseTrucks.lean": 10,
     "FeenstraTariffsDumping/ReciprocalDumping.lean": 19,
-    "FeenstraTariffsDumping/Antidumping.lean": 12
+    "FeenstraTariffsDumping/Antidumping.lean": 12,
+    "FeenstraTariffsDumping/MonotonePaths.lean": 8,
+    "FeenstraTariffsDumping/MonopolyPaths.lean": 21,
+    "FeenstraTariffsDumping/SmallLargeCountryPaths.lean": 21,
+    "FeenstraTariffsDumping/CournotPaths.lean": 24,
+    "FeenstraTariffsDumping/BertrandPaths.lean": 28
   },
   "scope": "Feenstra Chapter 7: import tariffs and dumping (small and large country tariffs, the optimal tariff, tariffs under monopoly, Cournot and Bertrand competition, dumping, pass-through)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 7, pp. 209-253"

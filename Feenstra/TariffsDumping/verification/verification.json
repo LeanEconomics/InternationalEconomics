@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T00:12:59.849474+00:00",
-  "theorems": 165,
+  "checked_at_utc": "2026-12-24T06:25:33.574720+00:00",
+  "theorems": 267,
   "module_theorems": {
     "FeenstraTariffsDumping/SocialWelfare.lean": 12,
     "FeenstraTariffsDumping/SmallCountry.lean": 18,
@@ -11,9 +11,14 @@
     "FeenstraTariffsDumping/BertrandDuopoly.lean": 22,
     "FeenstraTariffsDumping/JapaneseTrucks.lean": 10,
     "FeenstraTariffsDumping/ReciprocalDumping.lean": 19,
-    "FeenstraTariffsDumping/Antidumping.lean": 12
+    "FeenstraTariffsDumping/Antidumping.lean": 12,
+    "FeenstraTariffsDumping/MonotonePaths.lean": 8,
+    "FeenstraTariffsDumping/MonopolyPaths.lean": 21,
+    "FeenstraTariffsDumping/SmallLargeCountryPaths.lean": 21,
+    "FeenstraTariffsDumping/CournotPaths.lean": 24,
+    "FeenstraTariffsDumping/BertrandPaths.lean": 28
   },
-  "audited_declarations": 189,
+  "audited_declarations": 316,
   "declarations": [
     {
       "name": "Feenstra.TariffsDumping.problem_7_1",
@@ -959,6 +964,641 @@
       "name": "Feenstra.TariffsDumping.problem_7_9_example",
       "kind": "theorem",
       "module": "FeenstraTariffsDumping/Antidumping.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.strictAntiOn_of_hasDerivAt_neg",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.strictMonoOn_of_hasDerivAt_pos",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monotonePath_continuousAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antitonePath_continuousAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monotonePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.antitonePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.separableAntitonePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.separableMonotonePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonotonePaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn",
+      "kind": "structure",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn.mk",
+      "kind": "constructor",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn.isOpen",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn.convex",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv2",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smoothDemandOn_linear",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smoothDemandOn_constElasticity",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopoly_marginalProfit_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopoly_marginalProfit_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopolyPath_foc_of_isLocalMax",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopolyPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopolyPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_15_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_16_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_welfare_deriv_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_a_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_a_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_15_solved_atPoint_false",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.foreignMonopoly_adValorem_dx_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.monopoly_adValorem_elasticity",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_20_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.adValoremWelfare_deriv_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_b_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_a_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.branderSpencer_b_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/MonopolyPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome",
+      "kind": "structure",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.mk",
+      "kind": "constructor",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.isOpen_prices",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.convex_prices",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.isOpen_outputs",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.convex_outputs",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.surplus",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.demand",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.cost",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.marginalCost",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.marginalCost_pos",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.supply_mem",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.CompetitiveHome.supply_foc",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.competitiveHome_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.competitiveSupply_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.competitiveSupply_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_supply_deriv_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_dm_dp_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_welfare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_4_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_4_prime_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_5_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_unique_critical_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_globalMaxOn_of_deriv",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_globalMax_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.smallCountry_solved_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_excessSupply_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountryPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountryPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_foreignPrice_deriv_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_8_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_small_tariff_gain_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_small_tariff_gain_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.largeCountry_solved_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/SmallLargeCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotReaction_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotReaction_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotReaction_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotReaction_slope_neg_iff",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_3_foreign_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_3_home_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_reaction_shift_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotIndustry_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_24a_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_24b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotConstMC_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotConstMC_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_4_b_constMC_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournot_marginalProfit_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_totalDiff_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_totalDiff_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_3_prime_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_4_b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.cournotTariff_totalDiff_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/CournotPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn",
+      "kind": "structure",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn.mk",
+      "kind": "constructor",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn.isOpen",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn.pos",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn.gt_one",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.ElasticDemandOn.mono",
+      "kind": "projection",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_markup_pos",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_markup_mono",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_marginalRevenue_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_markup_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandReaction_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_a_foreign_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_a_home_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_tariffCost_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_7_b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_reaction_slope_sign_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_ratio_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_ratio_isOpen",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_ratio_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrandPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_6_c_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_tariff_termsOfTrade_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_footnote_8_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_30_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_constElasticity_noTermsOfTrade_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.equation_7_31_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_small_tariff_gain_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_small_tariff_gain_exists",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.problem_7_8_solved",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.elasticDemandOn_ces",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_cesDemand_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
+    },
+    {
+      "name": "Feenstra.TariffsDumping.bertrand_ces_example",
+      "kind": "theorem",
+      "module": "FeenstraTariffsDumping/BertrandPaths.lean"
     }
   ],
   "full_build": "passed",
@@ -1912,6 +2552,641 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.strictAntiOn_of_hasDerivAt_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.strictMonoOn_of_hasDerivAt_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monotonePath_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antitonePath_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monotonePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.antitonePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.separableAntitonePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.separableMonotonePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn.isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smoothDemandOn_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smoothDemandOn_constElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopoly_marginalProfit_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopoly_marginalProfit_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopolyPath_foc_of_isLocalMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopolyPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopolyPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_15_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_16_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_welfare_deriv_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_a_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_a_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_15_solved_atPoint_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.foreignMonopoly_adValorem_dx_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.monopoly_adValorem_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_20_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.adValoremWelfare_deriv_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_b_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_a_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.branderSpencer_b_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.isOpen_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.convex_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.isOpen_outputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.convex_outputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.marginalCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.marginalCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.supply_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.CompetitiveHome.supply_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.competitiveHome_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.competitiveSupply_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.competitiveSupply_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_supply_deriv_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_dm_dp_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_welfare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_4_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_4_prime_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_5_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_unique_critical_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_globalMaxOn_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_globalMax_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.smallCountry_solved_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_excessSupply_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountryPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountryPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_foreignPrice_deriv_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_8_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_small_tariff_gain_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_small_tariff_gain_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.largeCountry_solved_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotReaction_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotReaction_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotReaction_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotReaction_slope_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_3_foreign_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_3_home_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_reaction_shift_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotIndustry_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_24a_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_24b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotConstMC_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotConstMC_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_4_b_constMC_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournot_marginalProfit_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_totalDiff_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_totalDiff_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_3_prime_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_4_b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.cournotTariff_totalDiff_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn.isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn.gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.ElasticDemandOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_markup_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_markup_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_marginalRevenue_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_markup_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandReaction_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_a_foreign_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_a_home_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_tariffCost_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_7_b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_reaction_slope_sign_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_ratio_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_ratio_isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_ratio_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrandPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_6_c_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_tariff_termsOfTrade_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_footnote_8_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_30_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_constElasticity_noTermsOfTrade_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.equation_7_31_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_small_tariff_gain_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_small_tariff_gain_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.problem_7_8_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.elasticDemandOn_ces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_cesDemand_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TariffsDumping.bertrand_ces_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -1925,15 +3200,20 @@
     "FeenstraTariffsDumping/JapaneseTrucks.lean": "c53a22da60e5f7989641cf7a26734482ea041ed91d2bcc1f98e6c246fe2a0197",
     "FeenstraTariffsDumping/ReciprocalDumping.lean": "4f219c8bd2aef17360552dec44c5593e874fbe473e2877638262b5ab6ed3ef3d",
     "FeenstraTariffsDumping/Antidumping.lean": "b0780b15ae90831dfd55e49d07c69e95ae2dfcdc345e343116c234c8d785725b",
-    "FeenstraTariffsDumping.lean": "94ee262e0b1fd9106aabf0b1efcd3115a3178c7b8e17d70e5a020910267603cd",
+    "FeenstraTariffsDumping/MonotonePaths.lean": "1d7a4d3981ae3d5dcb6418699649f1bd3c5a1a7c3213ca54151213e3d196ad1a",
+    "FeenstraTariffsDumping/MonopolyPaths.lean": "9c6d036d8cfb3aad3917322017c4f5f61a3de48a537dc13d6e5d14503a9c85bf",
+    "FeenstraTariffsDumping/SmallLargeCountryPaths.lean": "49c0c1722ef00a23b5b826c366c301ef46ab9f7638cdcd4a886c371d40a612af",
+    "FeenstraTariffsDumping/CournotPaths.lean": "2eef9bd85cf53e6a4f078f0f3f22f888e720d99b58bc83564e79ccd99ff2ba6c",
+    "FeenstraTariffsDumping/BertrandPaths.lean": "8e3d964d148c49a1b0c39b8bda1d32f698512789baac1d122ef8f87972ff5afa",
+    "FeenstraTariffsDumping.lean": "1ac04b4c27618d4ae6cd7f6f50a2c6338a23890fd18eb540cb4f2422f70d692a",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "5d2cfdf4702c09dfa7c9febcb175ca63ccf39caf16e579b57ecb40a5358e1634",
     "lake-manifest.json": "1aa287f7abeea0cc6ea0ceffd720dddbfe007b89482ee148183f2d6641eb416e",
-    "proof-manifest.json": "8a4ed32f18bdb41f86a75f63034abbb8026b465cefe643b8bc73040d294c4b08",
+    "proof-manifest.json": "1f86bd2b45ac857e3ed19adbdd293ff1cfcfad779b4f403ccf7c8e70482af243",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "35ddb40af4dfce8881d0a8b58a724165bdba897143a615eaab8259fd2c998b32",
+  "fresh_audit_sha256": "e739db6cf76bacda8c4c3ce93292df3cc396c4750d89832f00aa39dcb732e091",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 7: import tariffs and dumping (small and large country tariffs, the optimal tariff, tariffs under monopoly, Cournot and Bertrand competition, dumping, pass-through)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 7, pp. 209-253"

@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TIOShortRunPriceCompetition.StrategicInteraction
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import FeenstraTwoSectorModels.SolutionPaths
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 set_option autoImplicit false
 
 /-
@@ -3183,6 +3186,2538 @@ theorem problem_7_9_example :
 
 end Feenstra.TariffsDumping
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Solution paths of strictly monotone equations
+
+General lemmas (no economics) used by the equilibrium-path modules of this chapter, complementing
+`FeenstraTwoSectorModels.SolutionPaths`. The equation is `F(t, q) = 0` with `F(t, ·)` strictly
+monotone on a set `D t` that may move with the parameter.
+
+* `monotonePath_continuousAt`, `antitonePath_continuousAt`: every path of solutions in `D t` is
+  continuous (continuity is derived, not assumed).
+* `monotonePath_exists`, `antitonePath_exists`: if `F(t, ·)` is also continuous on `D t`, a path of
+  solutions exists near a given solution (intermediate value theorem) and is unique in `D t`; no
+  continuous differentiability is needed.
+* `separableAntitonePath_exists`, `separableMonotonePath_exists`: the separable equation
+  `φ(x) = s(t)` with `φ` strictly monotone on an open set, with the derivative `s'/φ'`.
+* `strictAntiOn_of_hasDerivAt_neg`, `strictMonoOn_of_hasDerivAt_pos`: monotonicity on an open
+  convex set from the sign of the derivative.
+-/
+
+namespace Feenstra.TariffsDumping
+
+open Filter Topology Set
+
+/-- A function with a negative derivative on an open convex set is strictly decreasing there. -/
+theorem strictAntiOn_of_hasDerivAt_neg {f f' : ℝ → ℝ} {D : Set ℝ} (hD : Convex ℝ D)
+    (hf : ∀ x ∈ D, HasDerivAt f (f' x) x) (hneg : ∀ x ∈ D, f' x < 0) : StrictAntiOn f D :=
+  strictAntiOn_of_hasDerivWithinAt_neg hD (fun x hx => (hf x hx).continuousAt.continuousWithinAt)
+    (fun x hx => (hf x (interior_subset hx)).hasDerivWithinAt)
+    fun x hx => hneg x (interior_subset hx)
+
+/-- A function with a positive derivative on an open convex set is strictly increasing there. -/
+theorem strictMonoOn_of_hasDerivAt_pos {f f' : ℝ → ℝ} {D : Set ℝ} (hD : Convex ℝ D)
+    (hf : ∀ x ∈ D, HasDerivAt f (f' x) x) (hpos : ∀ x ∈ D, 0 < f' x) : StrictMonoOn f D :=
+  strictMonoOn_of_hasDerivWithinAt_pos hD (fun x hx => (hf x hx).continuousAt.continuousWithinAt)
+    (fun x hx => (hf x (interior_subset hx)).hasDerivWithinAt)
+    fun x hx => hpos x (interior_subset hx)
+
+/-- Continuity of a solution path from monotonicity, with a domain `D t` that moves with the
+parameter: if `F(t, ·)` is strictly increasing on `D t`, each `q` near `p t₀` stays in `D t` for `t`
+near `t₀`, `F(·, q)` is continuous at `t₀`, and `p t ∈ D t` solves `F(t, p t) = 0`, then `p` is
+continuous at `t₀`. -/
+theorem monotonePath_continuousAt {F : ℝ → ℝ → ℝ} {D : ℝ → Set ℝ} {p : ℝ → ℝ} {t₀ : ℝ}
+    (hmono : ∀ᶠ t in 𝓝 t₀, StrictMonoOn (F t) (D t))
+    (hD : ∀ᶠ q in 𝓝 (p t₀), ∀ᶠ t in 𝓝 t₀, q ∈ D t)
+    (hcont : ∀ᶠ q in 𝓝 (p t₀), ContinuousAt (fun t => F t q) t₀)
+    (hsol : ∀ᶠ t in 𝓝 t₀, p t ∈ D t ∧ F t (p t) = 0) : ContinuousAt p t₀ := by
+  have hm0 := hmono.self_of_nhds
+  obtain ⟨hD0, h0⟩ := hsol.self_of_nhds
+  refine tendsto_order.2 ⟨fun a ha => ?_, fun a ha => ?_⟩
+  · obtain ⟨q, ⟨h1, h2⟩, h3, h4⟩ := (((hD.and hcont).filter_mono nhdsWithin_le_nhds).and
+      (Ioo_mem_nhdsLT ha)).exists
+    have hneg : F t₀ q < 0 := h0 ▸ hm0 h1.self_of_nhds hD0 h4
+    filter_upwards [h2.eventually (Iio_mem_nhds hneg), hmono, h1, hsol] with t k1 k2 k3 k4
+    refine h3.trans ((k2.lt_iff_lt k3 k4.1).1 ?_)
+    rw [k4.2]
+    exact k1
+  · obtain ⟨q, ⟨h1, h2⟩, h3, h4⟩ := (((hD.and hcont).filter_mono nhdsWithin_le_nhds).and
+      (Ioo_mem_nhdsGT ha)).exists
+    have hpos : 0 < F t₀ q := h0 ▸ hm0 hD0 h1.self_of_nhds h3
+    filter_upwards [h2.eventually (Ioi_mem_nhds hpos), hmono, h1, hsol] with t k1 k2 k3 k4
+    refine ((k2.lt_iff_lt k4.1 k3).1 ?_).trans h4
+    rw [k4.2]
+    exact k1
+
+/-- Continuity of a solution path, `F(t, ·)` strictly decreasing on `D t`. -/
+theorem antitonePath_continuousAt {F : ℝ → ℝ → ℝ} {D : ℝ → Set ℝ} {p : ℝ → ℝ} {t₀ : ℝ}
+    (hanti : ∀ᶠ t in 𝓝 t₀, StrictAntiOn (F t) (D t))
+    (hD : ∀ᶠ q in 𝓝 (p t₀), ∀ᶠ t in 𝓝 t₀, q ∈ D t)
+    (hcont : ∀ᶠ q in 𝓝 (p t₀), ContinuousAt (fun t => F t q) t₀)
+    (hsol : ∀ᶠ t in 𝓝 t₀, p t ∈ D t ∧ F t (p t) = 0) : ContinuousAt p t₀ :=
+  monotonePath_continuousAt (F := fun t q => -F t q) (hanti.mono fun _ h => h.neg) hD
+    (hcont.mono fun _ h => h.neg) (hsol.mono fun t ht => ⟨ht.1, by simp only [ht.2, neg_zero]⟩)
+
+/-- Existence of a solution path from the intermediate value theorem: if `F(t, ·)` is continuous and
+strictly increasing on `D t`, `D` contains a neighbourhood of the solution `(t₀, p₀)`, and `F(·, q)`
+is continuous at `t₀` for `q` near `p₀`, then a path of solutions through `p₀` exists near `t₀`; it
+is continuous at `t₀` and near `t₀` it is the only solution in `D t`. -/
+theorem monotonePath_exists {F : ℝ → ℝ → ℝ} {D : ℝ → Set ℝ} {t₀ p₀ : ℝ}
+    (hmono : ∀ᶠ t in 𝓝 t₀, StrictMonoOn (F t) (D t))
+    (hD : ∀ᶠ v : ℝ × ℝ in 𝓝 (t₀, p₀), v.2 ∈ D v.1)
+    (hcontq : ∀ᶠ t in 𝓝 t₀, ContinuousOn (F t) (D t))
+    (hcont : ∀ᶠ q in 𝓝 p₀, ContinuousAt (fun t => F t q) t₀) (h0 : F t₀ p₀ = 0) :
+    ∃ p : ℝ → ℝ, p t₀ = p₀ ∧ (∀ᶠ t in 𝓝 t₀, p t ∈ D t ∧ F t (p t) = 0) ∧ ContinuousAt p t₀ ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ q ∈ D t, F t q = 0 → q = p t := by
+  rw [nhds_prod_eq] at hD
+  obtain ⟨T, hT, N, hN, hTN⟩ := eventually_prod_iff.1 hD
+  have hD' : ∀ᶠ q in 𝓝 p₀, ∀ᶠ t in 𝓝 t₀, q ∈ D t :=
+    hN.mono fun q hq => hT.mono fun t ht => hTN ht hq
+  have hm0 := hmono.self_of_nhds
+  have hp0 : p₀ ∈ D t₀ := hD'.self_of_nhds.self_of_nhds
+  obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 (hN.and hcont)
+  obtain ⟨ql, hql1, hql2⟩ := exists_between hl
+  obtain ⟨qu, hqu1, hqu2⟩ := exists_between hu
+  have hNl : ∀ q ∈ Icc ql qu, N q ∧ ContinuousAt (fun t => F t q) t₀ := fun q hq =>
+    hsub ⟨hql1.trans_le hq.1, hq.2.trans_lt hqu2⟩
+  have hle : ql ≤ qu := (hql2.trans hqu1).le
+  have hl' := hNl ql (left_mem_Icc.2 hle)
+  have hu' := hNl qu (right_mem_Icc.2 hle)
+  have hneg : F t₀ ql < 0 := h0 ▸ hm0 (hTN hT.self_of_nhds hl'.1) hp0 hql2
+  have hpos : 0 < F t₀ qu := h0 ▸ hm0 hp0 (hTN hT.self_of_nhds hu'.1) hqu1
+  have hex : ∀ᶠ t in 𝓝 t₀, ∃ q, q ∈ D t ∧ F t q = 0 := by
+    filter_upwards [hT, hcontq, hl'.2.eventually (Iio_mem_nhds hneg),
+      hu'.2.eventually (Ioi_mem_nhds hpos)] with t k1 k2 k3 k4
+    have hIcc : Icc ql qu ⊆ D t := fun q hq => hTN k1 (hNl q hq).1
+    obtain ⟨q, hq, hq0⟩ := intermediate_value_Icc hle (k2.mono hIcc) ⟨le_of_lt k3, le_of_lt k4⟩
+    exact ⟨q, hIcc hq, hq0⟩
+  obtain ⟨p, hp⟩ := hex.choice
+  have hpt : p t₀ = p₀ := by
+    obtain ⟨h1, h2⟩ := hp.self_of_nhds
+    exact hm0.injOn h1 hp0 (h2.trans h0.symm)
+  refine ⟨p, hpt, hp, ?_, ?_⟩
+  · exact monotonePath_continuousAt hmono (hpt ▸ hD') (hpt ▸ hcont) hp
+  · filter_upwards [hmono, hp] with t k1 k2 q hq hq0
+    exact k1.injOn hq k2.1 (hq0.trans k2.2.symm)
+
+/-- Existence of a solution path, `F(t, ·)` continuous and strictly decreasing on `D t` (for example
+a first-order condition with the second-order condition on the relevant range). -/
+theorem antitonePath_exists {F : ℝ → ℝ → ℝ} {D : ℝ → Set ℝ} {t₀ p₀ : ℝ}
+    (hanti : ∀ᶠ t in 𝓝 t₀, StrictAntiOn (F t) (D t))
+    (hD : ∀ᶠ v : ℝ × ℝ in 𝓝 (t₀, p₀), v.2 ∈ D v.1)
+    (hcontq : ∀ᶠ t in 𝓝 t₀, ContinuousOn (F t) (D t))
+    (hcont : ∀ᶠ q in 𝓝 p₀, ContinuousAt (fun t => F t q) t₀) (h0 : F t₀ p₀ = 0) :
+    ∃ p : ℝ → ℝ, p t₀ = p₀ ∧ (∀ᶠ t in 𝓝 t₀, p t ∈ D t ∧ F t (p t) = 0) ∧ ContinuousAt p t₀ ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ q ∈ D t, F t q = 0 → q = p t := by
+  obtain ⟨p, h1, h2, h3, h4⟩ := monotonePath_exists (F := fun t q => -F t q)
+    (hanti.mono fun _ h => h.neg) hD (hcontq.mono fun _ h => h.neg)
+    (hcont.mono fun _ h => h.neg) (by simp only [h0, neg_zero])
+  exact ⟨p, h1, h2.mono fun t ht => ⟨ht.1, neg_eq_zero.1 ht.2⟩, h3,
+    h4.mono fun t ht q hq hq0 => ht q hq (by simp only [hq0, neg_zero])⟩
+
+/-- The separable equation `φ(x) = s(t)` with `φ` strictly decreasing and continuous on an open set
+`D`, `φ' ≠ 0` at the solution `x₀ ∈ D` and `s` differentiable at `t₀`: a path of solutions through
+`x₀` exists, has derivative `s'/φ'`, and is the only solution in `D`. -/
+theorem separableAntitonePath_exists {φ s : ℝ → ℝ} {D : Set ℝ} {φ' s' t₀ x₀ : ℝ} (hDo : IsOpen D)
+    (hanti : StrictAntiOn φ D) (hφc : ContinuousOn φ D) (hx₀ : x₀ ∈ D) (h0 : φ x₀ = s t₀)
+    (hφ : HasDerivAt φ φ' x₀) (hφ0 : φ' ≠ 0) (hs : HasDerivAt s s' t₀) :
+    ∃ x : ℝ → ℝ, x t₀ = x₀ ∧ (∀ᶠ t in 𝓝 t₀, x t ∈ D ∧ φ (x t) = s t) ∧
+      HasDerivAt x (s' / φ') t₀ ∧ ∀ᶠ t in 𝓝 t₀, ∀ q ∈ D, φ q = s t → q = x t := by
+  obtain ⟨x, h1, h2, h3, h4⟩ := antitonePath_exists (F := fun t q => φ q - s t)
+    (D := fun _ => D) (t₀ := t₀) (p₀ := x₀)
+    (Eventually.of_forall fun t a ha b hb hab => sub_lt_sub_right (hanti ha hb hab) _)
+    (continuousAt_snd.eventually (hDo.mem_nhds hx₀))
+    (Eventually.of_forall fun t => hφc.sub continuousOn_const)
+    (Eventually.of_forall fun q => continuousAt_const.sub hs.continuousAt) (sub_eq_zero.2 h0)
+  have h2' : ∀ᶠ t in 𝓝 t₀, x t ∈ D ∧ φ (x t) = s t := h2.mono fun t ht =>
+    ⟨ht.1, sub_eq_zero.1 ht.2⟩
+  refine ⟨x, h1, h2', ?_, h4.mono fun t ht q hq hq0 => ht q hq (sub_eq_zero.2 hq0)⟩
+  exact TwoSectorModels.separablePath_hasDerivAt (h1.symm ▸ hφ) hs hφ0 h3
+    (h2'.mono fun _ h => h.2)
+
+/-- The separable equation `φ(x) = s(t)` with `φ` strictly increasing and continuous on an open set
+`D` (see `separableAntitonePath_exists`). -/
+theorem separableMonotonePath_exists {φ s : ℝ → ℝ} {D : Set ℝ} {φ' s' t₀ x₀ : ℝ} (hDo : IsOpen D)
+    (hmono : StrictMonoOn φ D) (hφc : ContinuousOn φ D) (hx₀ : x₀ ∈ D) (h0 : φ x₀ = s t₀)
+    (hφ : HasDerivAt φ φ' x₀) (hφ0 : φ' ≠ 0) (hs : HasDerivAt s s' t₀) :
+    ∃ x : ℝ → ℝ, x t₀ = x₀ ∧ (∀ᶠ t in 𝓝 t₀, x t ∈ D ∧ φ (x t) = s t) ∧
+      HasDerivAt x (s' / φ') t₀ ∧ ∀ᶠ t in 𝓝 t₀, ∀ q ∈ D, φ q = s t → q = x t := by
+  obtain ⟨x, h1, h2, h3, h4⟩ := separableAntitonePath_exists (φ := fun q => -φ q)
+    (s := fun t => -s t) hDo hmono.neg hφc.neg hx₀ (by simp only [h0]) hφ.neg
+    (neg_ne_zero.2 hφ0) hs.neg
+  exact ⟨x, h1, h2.mono fun t ht => ⟨ht.1, neg_injective ht.2⟩,
+    h3.congr_deriv (neg_div_neg_eq _ _), h4.mono fun t ht q hq hq0 => ht q hq (by simp only [hq0])⟩
+
+end Feenstra.TariffsDumping
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Foreign monopoly: equilibrium paths without assuming differentiability (Feenstra, pp. 221–224)
+
+The results of `ForeignMonopoly` along solution paths of the first-order condition, with the
+differentiability (and even the continuity) of the path proved from primitives. The primitives are
+the inverse demand `P` with derivatives `dP`, `d2P` on an open interval `D` of sales
+(`SmoothDemandOn`), marginal cost `dCs` with derivative `d2Cs`, and the second-order condition
+`2p' + xp'' - C*'' < 0` on `D`; the equilibrium condition is that sales `x(t) ∈ D` solve the
+first-order condition for `t` near `t₀`. No continuity of `d2P` is used.
+
+* Reusable, any exogenous specific shifter `s(t)` of marginal cost (tariff, minus a subsidy, an
+  exchange rate): `monopoly_marginalProfit_strictAntiOn`, `monopolyPath_foc_of_isLocalMax` (profit
+  maximisers solve the first-order condition), `monopolyPath_hasDerivAt`
+  (`x' = s'/(2p' + xp'' - C*'')`), `monopolyPath_exists` (existence and uniqueness in `D`).
+* Specific tariff: `equation_7_15_solved`, `equation_7_16_solved`,
+  `foreignMonopoly_welfare_deriv_solved`; `branderSpencer_a_solved`, and `branderSpencer_a_exists`
+  from a free-trade equilibrium only. `equation_7_15_solved_atPoint_false`: with the second-order
+  condition only at the equilibrium itself, a path of solutions of the first-order condition can
+  jump, so the condition on `D` (or continuity) cannot be dropped.
+* Ad valorem tariff: `foreignMonopoly_adValorem_dx_solved`, `equation_7_20_solved`,
+  `adValoremWelfare_deriv_solved`, `branderSpencer_b_solved`, `branderSpencer_b_exists`; here the
+  elasticity is `η(x) = -p(x)/(x p'(x))`, the foreign price is `p(x(τ))/(1 + τ)`, and `η > 1`,
+  `p > 0` and (7.19′) are derived.
+* Instances: `smoothDemandOn_linear`, `smoothDemandOn_constElasticity`,
+  `branderSpencer_a_exists_example`, `branderSpencer_b_exists_example`.
+-/
+
+namespace Feenstra.TariffsDumping
+
+open Filter Topology Set
+
+/-- Twice differentiable inverse demand on an open interval (open convex set) `D` of quantities:
+`P' = dP` and `dP' = d2P` on `D`; `d2P` need not be continuous. -/
+structure SmoothDemandOn (P dP d2P : ℝ → ℝ) (D : Set ℝ) : Prop where
+  isOpen : IsOpen D
+  convex : Convex ℝ D
+  hasDeriv : ∀ z ∈ D, HasDerivAt P (dP z) z
+  hasDeriv2 : ∀ z ∈ D, HasDerivAt dP (d2P z) z
+
+/-- Linear inverse demand `a - bz` is an instance of `SmoothDemandOn` on any open interval. -/
+theorem smoothDemandOn_linear (a b : ℝ) {D : Set ℝ} (hDo : IsOpen D) (hDc : Convex ℝ D) :
+    SmoothDemandOn (fun z => a - b * z) (fun _ => -b) (fun _ => 0) D where
+  isOpen := hDo
+  convex := hDc
+  hasDeriv := fun z _ => by simpa using ((hasDerivAt_id' z).const_mul b).const_sub a
+  hasDeriv2 := fun z _ => hasDerivAt_const z _
+
+/-- Constant-elasticity inverse demand `A z^(-k)` is an instance of `SmoothDemandOn` on `z > 0`. -/
+theorem smoothDemandOn_constElasticity (A k : ℝ) :
+    SmoothDemandOn (fun x => A * x ^ (-k)) (fun x => -k * A * x ^ (-k - 1))
+      (fun x => k * (k + 1) * A * x ^ (-k - 2)) (Ioi 0) where
+  isOpen := isOpen_Ioi
+  convex := convex_Ioi 0
+  hasDeriv := fun _ hx => (foreignMonopoly_constElasticity_hasDerivAt A k hx).1
+  hasDeriv2 := fun _ hx => (foreignMonopoly_constElasticity_hasDerivAt A k hx).2
+
+/-- The derivative of `p(x) + x p'(x) - C*'(x)` is `2p' + xp'' - C*''`. -/
+theorem monopoly_marginalProfit_hasDerivAt {P dP d2P dCs d2Cs : ℝ → ℝ} {D : Set ℝ} {x : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x) (hx : x ∈ D) :
+    HasDerivAt (fun x => P x + x * dP x - dCs x) (2 * dP x + x * d2P x - d2Cs x) x := by
+  have h := equation_7_14_second (t := 0) (hP.hasDeriv x hx) (hP.hasDeriv2 x hx) (hdC x hx)
+  simpa only [add_zero] using h
+
+/-- The second-order condition on an interval `D` makes marginal profit strictly decreasing. -/
+theorem monopoly_marginalProfit_strictAntiOn {P dP d2P dCs d2Cs : ℝ → ℝ} {D : Set ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0) :
+    StrictAntiOn (fun x => P x + x * dP x - dCs x) D :=
+  strictAntiOn_of_hasDerivAt_neg hP.convex
+    (fun _ hx => monopoly_marginalProfit_hasDerivAt hP hdC hx) hsoc
+
+/-- Feenstra, (7.14), p. 221: a local maximiser of the monopolist's profits (7.13) solves the
+first-order condition; so the equilibrium condition below holds for paths of profit maximisers. -/
+theorem monopolyPath_foc_of_isLocalMax {P dP d2P Cs dCs : ℝ → ℝ} {D : Set ℝ} {t x : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hC : ∀ x ∈ D, HasDerivAt Cs (dCs x) x) (hx : x ∈ D)
+    (hmax : IsLocalMax (foreignMonopolyProfit P Cs t) x) :
+    P x + x * dP x - (dCs x + t) = 0 :=
+  hmax.hasDerivAt_eq_zero (equation_7_14 (hP.hasDeriv x hx) (hC x hx))
+
+/-- Equilibrium path of a monopolist whose marginal cost is `C*'(x) + s(t)`, `s` any exogenous
+differentiable path: if the second-order condition holds on the open interval `D` and sales
+`x(t) ∈ D` solve the first-order condition for `t` near `t₀`, then `x` is differentiable at `t₀` and
+`x' = s'/(2p' + xp'' - C*'')`. Neither continuity nor differentiability of `x` is assumed. -/
+theorem monopolyPath_hasDerivAt {P dP d2P dCs d2Cs s xp : ℝ → ℝ} {D : Set ℝ} {t₀ s' : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0) (hs : HasDerivAt s s' t₀)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (dCs (xp t) + s t) = 0) :
+    HasDerivAt xp (s' / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀))) t₀ := by
+  have hx := hfoc.self_of_nhds.1
+  exact TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn (hP.isOpen.mem_nhds hx)
+    (monopoly_marginalProfit_strictAntiOn hP hdC hsoc) (hfoc.mono fun _ h => h.1)
+    (hfoc.mono fun t h => by linarith [h.2]) (monopoly_marginalProfit_hasDerivAt hP hdC hx) hs
+    (hsoc _ hx).ne
+
+/-- Existence of the equilibrium path of `monopolyPath_hasDerivAt` near an equilibrium `x₀ ∈ D` at
+`t₀`, and its uniqueness in `D`. -/
+theorem monopolyPath_exists {P dP d2P dCs d2Cs s : ℝ → ℝ} {D : Set ℝ} {t₀ s' x₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0) (hs : HasDerivAt s s' t₀)
+    (hx₀ : x₀ ∈ D) (h0 : P x₀ + x₀ * dP x₀ - (dCs x₀ + s t₀) = 0) :
+    ∃ xp : ℝ → ℝ, xp t₀ = x₀ ∧
+      (∀ᶠ t in 𝓝 t₀, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (dCs (xp t) + s t) = 0) ∧
+      HasDerivAt xp (s' / (2 * dP x₀ + x₀ * d2P x₀ - d2Cs x₀)) t₀ ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ x ∈ D, P x + x * dP x - (dCs x + s t) = 0 → x = xp t := by
+  obtain ⟨xp, h1, h2, h3, h4⟩ := separableAntitonePath_exists hP.isOpen
+    (monopoly_marginalProfit_strictAntiOn hP hdC hsoc)
+    (fun x hx => (monopoly_marginalProfit_hasDerivAt hP hdC hx).continuousAt.continuousWithinAt)
+    hx₀ (s := s) (by linarith) (monopoly_marginalProfit_hasDerivAt hP hdC hx₀) (hsoc _ hx₀).ne hs
+  exact ⟨xp, h1, h2.mono fun t ht => ⟨ht.1, by linarith [ht.2]⟩, h3,
+    h4.mono fun t ht x hx hx0 => ht x hx (by linarith)⟩
+
+/-- Feenstra, (7.15), p. 221, with the path's differentiability proved: under the second-order
+condition on `D`, sales solving (7.14) near `t₀` satisfy `dx/dt = 1/π*'' < 0`. -/
+theorem equation_7_15_solved {P dP d2P dCs d2Cs xp : ℝ → ℝ} {D : Set ℝ} {t₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (dCs (xp t) + t) = 0) :
+    HasDerivAt xp (1 / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀))) t₀ ∧
+      1 / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀)) < 0 :=
+  ⟨monopolyPath_hasDerivAt hP hdC hsoc (hasDerivAt_id' t₀) hfoc,
+    one_div_neg.2 (hsoc _ hfoc.self_of_nhds.1)⟩
+
+/-- Feenstra, (7.16), p. 221, with the path's differentiability proved: the import price rises,
+`dp/dt = p'/π*'' > 0`. -/
+theorem equation_7_16_solved {P dP d2P dCs d2Cs xp : ℝ → ℝ} {D : Set ℝ} {t₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (dCs (xp t) + t) = 0)
+    (hslope : dP (xp t₀) < 0) :
+    HasDerivAt (fun t => P (xp t))
+        (dP (xp t₀) / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀))) t₀ ∧
+      0 < dP (xp t₀) / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀)) := by
+  have hx := hfoc.self_of_nhds.1
+  exact equation_7_16 (hfoc.mono fun _ h => h.2) (equation_7_15_solved hP hdC hsoc hfoc).1
+    (hP.hasDeriv _ hx) (hP.hasDeriv2 _ hx) (hdC _ hx) (hsoc _ hx) hslope
+
+/-- Feenstra, (7.3) and (7.8), pp. 215–218, under foreign monopoly, with the path's
+differentiability proved: `dW/dt = t/π*'' - x (p'/π*'' - 1)`. -/
+theorem foreignMonopoly_welfare_deriv_solved {V P dP d2P dCs d2Cs xp : ℝ → ℝ} {D : Set ℝ}
+    {L t₀ : ℝ} (hP : SmoothDemandOn P dP d2P D) (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x - d2Cs x < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (dCs (xp t) + t) = 0)
+    (hV : HasDerivAt V (-xp t₀) (P (xp t₀))) :
+    HasDerivAt (foreignMonopolyWelfare V P xp L)
+      (t₀ / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀)) -
+        xp t₀ * (dP (xp t₀) / (2 * dP (xp t₀) + xp t₀ * d2P (xp t₀) - d2Cs (xp t₀)) - 1)) t₀ := by
+  refine (foreignMonopoly_welfare_deriv (L := L) hV (equation_7_15_solved hP hdC hsoc hfoc).1
+    (hP.hasDeriv _ hfoc.self_of_nhds.1)).congr_deriv ?_
+  ring
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (a), p. 223, from primitives and the equilibrium
+condition only: against a foreign monopolist with constant marginal cost `c`, second-order condition
+`2p' + xp'' < 0` on `D`, if marginal revenue is steeper than demand at free trade
+(`p' + x p'' < 0`), a specific tariff lowers the foreign price `p(x(t)) - t` and a small tariff
+raises home welfare. -/
+theorem branderSpencer_a_solved {V P dP d2P xp : ℝ → ℝ} {D : Set ℝ} {L c : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x < 0)
+    (hfoc : ∀ᶠ t in 𝓝 0, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (c + t) = 0)
+    (hmr : dP (xp 0) + xp 0 * d2P (xp 0) < 0) (hx0 : 0 < xp 0)
+    (hV : HasDerivAt V (-xp 0) (P (xp 0))) :
+    (∃ q < 0, HasDerivAt (fun t => P (xp t) - t) q 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        foreignMonopolyWelfare V P xp L 0 < foreignMonopolyWelfare V P xp L t := by
+  have hdC : ∀ x ∈ D, HasDerivAt (fun _ => c) ((fun _ => (0 : ℝ)) x) x := fun x _ =>
+    hasDerivAt_const x c
+  have hsoc' : ∀ x ∈ D, 2 * dP x + x * d2P x - (fun _ => (0 : ℝ)) x < 0 := fun x hx => by
+    simpa using hsoc x hx
+  have hD0 := hfoc.self_of_nhds.1
+  have hs0 := hsoc' _ hD0
+  have hx := (equation_7_15_solved (t₀ := 0) hP hdC hsoc' hfoc).1
+  have hpt := (equation_7_17 (p' := dP (xp 0)) hs0).1.2 (by simp only; linarith)
+  have hq : dP (xp 0) / (2 * dP (xp 0) + xp 0 * d2P (xp 0) - 0) - 1 < 0 := by simpa using hpt
+  refine ⟨⟨_, hq, ?_⟩, tariff_small_gain_of_deriv_pos
+    (foreignMonopoly_welfare_deriv_solved (L := L) hP hdC hsoc' hfoc hV) ?_⟩
+  · refine (((hP.hasDeriv _ hD0).comp 0 hx).fun_sub (hasDerivAt_id' 0)).congr_deriv ?_
+    ring
+  · rw [zero_div, zero_sub]
+    nlinarith
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (a), p. 223, starting from a free-trade
+equilibrium `x₀ > 0` only: the path of tariff equilibria exists near free trade (and is unique in
+`D`), the foreign price falls and a small tariff raises home welfare. -/
+theorem branderSpencer_a_exists {V P dP d2P : ℝ → ℝ} {D : Set ℝ} {L c x₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hsoc : ∀ x ∈ D, 2 * dP x + x * d2P x < 0) (hx₀ : x₀ ∈ D)
+    (h0 : P x₀ + x₀ * dP x₀ = c) (hmr : dP x₀ + x₀ * d2P x₀ < 0) (hpos : 0 < x₀)
+    (hV : HasDerivAt V (-x₀) (P x₀)) :
+    ∃ xp : ℝ → ℝ, xp 0 = x₀ ∧
+      (∀ᶠ t in 𝓝 0, xp t ∈ D ∧ P (xp t) + xp t * dP (xp t) - (c + t) = 0) ∧
+      (∀ᶠ t in 𝓝 0, ∀ x ∈ D, P x + x * dP x - (c + t) = 0 → x = xp t) ∧
+      (∃ q < 0, HasDerivAt (fun t => P (xp t) - t) q 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        foreignMonopolyWelfare V P xp L 0 < foreignMonopolyWelfare V P xp L t := by
+  obtain ⟨xp, h1, h2, -, h4⟩ := monopolyPath_exists (dCs := fun _ => c) (d2Cs := fun _ => 0)
+    (s := fun t => t) (t₀ := 0) hP (fun x _ => hasDerivAt_const x c)
+    (fun x hx => by simpa using hsoc x hx) (hasDerivAt_id' 0) hx₀ (by linarith)
+  subst h1
+  obtain ⟨h5, h6⟩ := branderSpencer_a_solved (L := L) hP hsoc h2 hmr hpos hV
+  exact ⟨xp, rfl, h2, h4, h5, h6⟩
+
+/-- Feenstra, (7.15), p. 221: the second-order condition at the equilibrium itself is not enough for
+a path of solutions of the first-order condition to be differentiable, because the path may jump to
+another solution. Here `p(x) = 7/2 - (3/2)x + x²/3`, `C*' = 3/2`, so (7.14) reads
+`(x - 1)(x - 2) = t`; the path that is `1` at `t = 0` and `3/2 + √(1/4 + t)` elsewhere solves it,
+and `p' < 0` and `π*'' = -1 < 0` hold at `x = 1`. So the condition on an interval containing the
+path (or continuity of the path) is needed in `equation_7_15_solved`. -/
+theorem equation_7_15_solved_atPoint_false :
+    ¬ ∀ P dP d2P xp : ℝ → ℝ, ∀ c : ℝ, (∀ x, HasDerivAt P (dP x) x) →
+      (∀ x, HasDerivAt dP (d2P x) x) →
+      (∀ᶠ t in 𝓝 0, P (xp t) + xp t * dP (xp t) - (c + t) = 0) → dP (xp 0) < 0 →
+      2 * dP (xp 0) + xp 0 * d2P (xp 0) < 0 → DifferentiableAt ℝ xp 0 := by
+  intro h
+  have hd := h (fun x => 7 / 2 - 3 / 2 * x + x ^ 2 / 3) (fun x => -(3 / 2) + 2 * x / 3)
+    (fun _ => 2 / 3) (fun t => if t = 0 then 1 else 3 / 2 + √(1 / 4 + t)) (3 / 2) ?_ ?_ ?_
+    (by norm_num) (by norm_num)
+  · have hc := hd.continuousAt
+    have h1 : Tendsto (fun t : ℝ => if t = 0 then (1 : ℝ) else 3 / 2 + √(1 / 4 + t)) (𝓝[≠] 0)
+        (𝓝 1) := by
+      simpa [ContinuousAt] using hc.tendsto.mono_left nhdsWithin_le_nhds
+    have h2 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), (if t = 0 then (1 : ℝ) else 3 / 2 + √(1 / 4 + t)) < 3 / 2 :=
+      h1.eventually (Iio_mem_nhds (by norm_num))
+    obtain ⟨t, h3, h4⟩ := (h2.and self_mem_nhdsWithin).exists
+    have h4' : t ≠ 0 := h4
+    rw [ite_eq_right h4'] at h3
+    linarith [Real.sqrt_nonneg (1 / 4 + t)]
+  · intro x
+    refine ((((hasDerivAt_id' x).const_mul (3 / 2)).const_sub (7 / 2)).fun_add
+      ((hasDerivAt_pow 2 x).div_const 3)).congr_deriv ?_
+    push_cast
+    ring
+  · intro x
+    refine ((((hasDerivAt_id' x).const_mul 2).div_const 3).const_add (-(3 / 2))).congr_deriv ?_
+    ring
+  · filter_upwards [lt_mem_nhds (show (-(1 / 4) : ℝ) < 0 by norm_num)] with t ht
+    by_cases ht0 : t = 0
+    · simp only [ht0, ite_true]
+      norm_num
+    · simp only [ht0, ite_false]
+      have hsq : √(1 / 4 + t) ^ 2 = 1 / 4 + t := Real.sq_sqrt (by linarith)
+      linear_combination hsq
+
+/-- Feenstra, p. 223 (above (7.19′)), with the path's differentiability proved: under an ad valorem
+tariff with constant marginal cost `c > 0` and downward-sloping marginal revenue on `D`,
+`dx/dτ = c/(2p' + xp'') < 0`, and `dp/dτ = p' dx/dτ > 0` when `p' < 0`. -/
+theorem foreignMonopoly_adValorem_dx_solved {P dP d2P xp : ℝ → ℝ} {D : Set ℝ} {τ₀ c : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hmr : ∀ x ∈ D, 2 * dP x + x * d2P x < 0)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, xp τ ∈ D ∧ P (xp τ) + xp τ * dP (xp τ) - (1 + τ) * c = 0) (hc : 0 < c)
+    (hslope : dP (xp τ₀) < 0) :
+    HasDerivAt xp (c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀))) τ₀ ∧
+      c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀)) < 0 ∧
+      HasDerivAt (fun τ => P (xp τ))
+        (dP (xp τ₀) * (c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀)))) τ₀ ∧
+      0 < dP (xp τ₀) * (c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀))) := by
+  have hs : HasDerivAt (fun τ : ℝ => (1 + τ) * c) c τ₀ := by
+    simpa using ((hasDerivAt_id' τ₀).const_add 1).mul_const c
+  have hx := monopolyPath_hasDerivAt (dCs := fun _ => 0) (d2Cs := fun _ => 0) hP
+    (fun x _ => hasDerivAt_const x 0) (fun x hx => by simpa using hmr x hx) hs
+    (hfoc.mono fun t ht => ⟨ht.1, by simpa using ht.2⟩)
+  simp only [sub_zero] at hx
+  have hD0 := hfoc.self_of_nhds.1
+  have hneg := div_neg_of_pos_of_neg hc (hmr _ hD0)
+  exact ⟨hx, hneg, (hP.hasDeriv _ hD0).comp τ₀ hx, mul_pos_of_neg_of_neg hslope hneg⟩
+
+/-- Under (7.18) with `c > 0`, `1 + τ > 0`, `x > 0` and `p' < 0`, the price is positive, demand is
+elastic (`η > 1`) and the foreign price is `p/(1 + τ) = c η/(η - 1)`, (7.19′). -/
+theorem monopoly_adValorem_elasticity {p x p' τ c : ℝ} (hx : 0 < x) (hp' : p' < 0) (hc : 0 < c)
+    (hτ : 0 < 1 + τ) (hfoc : p + x * p' - (1 + τ) * c = 0) :
+    0 < p ∧ 1 < foreignMonopolyElasticity p x p' ∧
+      p / (1 + τ) = c * (foreignMonopolyElasticity p x p' /
+        (foreignMonopolyElasticity p x p' - 1)) := by
+  have hxp : x * p' < 0 := mul_neg_of_pos_of_neg hx hp'
+  have hτc : 0 < (1 + τ) * c := mul_pos hτ hc
+  have hp : 0 < p := by linarith
+  have hη : 1 < foreignMonopolyElasticity p x p' := by
+    unfold foreignMonopolyElasticity
+    rw [lt_div_iff_of_neg hxp]
+    linarith
+  refine ⟨hp, hη, ?_⟩
+  rw [mul_comm c]
+  exact equation_7_19_prime hτ.ne' (by linarith) (by linarith)
+    ((equation_7_19 hp.ne').2.1 (by linarith))
+
+/-- Feenstra, (7.20), p. 223, with the path's differentiability and (7.19′) proved: with constant
+marginal cost `c > 0`, `p*(τ) = p(x(τ))/(1 + τ)` and `η(x) = -p(x)/(x p'(x))`,
+`dp*/dτ = -η' (dx/dτ) c/(η - 1)²` with `dx/dτ = c/(2p' + xp'')`, and `dp*/dτ < 0` iff `η' < 0`. -/
+theorem equation_7_20_solved {P dP d2P xp : ℝ → ℝ} {D : Set ℝ} {τ₀ c η' : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hmr : ∀ x ∈ D, 2 * dP x + x * d2P x < 0)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, xp τ ∈ D ∧ P (xp τ) + xp τ * dP (xp τ) - (1 + τ) * c = 0) (hc : 0 < c)
+    (hτ : 0 < 1 + τ₀) (hx0 : 0 < xp τ₀) (hslope : dP (xp τ₀) < 0)
+    (hη : HasDerivAt (fun x => foreignMonopolyElasticity (P x) x (dP x)) η' (xp τ₀)) :
+    HasDerivAt (fun τ => P (xp τ) / (1 + τ))
+        (-(η' * (c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀)))) * c /
+          (foreignMonopolyElasticity (P (xp τ₀)) (xp τ₀) (dP (xp τ₀)) - 1) ^ 2) τ₀ ∧
+      (-(η' * (c / (2 * dP (xp τ₀) + xp τ₀ * d2P (xp τ₀)))) * c /
+          (foreignMonopolyElasticity (P (xp τ₀)) (xp τ₀) (dP (xp τ₀)) - 1) ^ 2 < 0 ↔ η' < 0) := by
+  obtain ⟨hx, hneg, -, -⟩ := foreignMonopoly_adValorem_dx_solved hP hmr hfoc hc hslope
+  have hD0 := hfoc.self_of_nhds.1
+  have hη1 := (monopoly_adValorem_elasticity hx0 hslope hc hτ hfoc.self_of_nhds.2).2.1
+  have hη1' : foreignMonopolyElasticity (P (xp τ₀)) (xp τ₀) (dP (xp τ₀)) - 1 ≠ 0 := by linarith
+  have hps : ∀ᶠ s in 𝓝 τ₀, P (xp s) / (1 + s) =
+      c * (foreignMonopolyElasticity (P (xp s)) (xp s) (dP (xp s)) /
+        (foreignMonopolyElasticity (P (xp s)) (xp s) (dP (xp s)) - 1)) := by
+    filter_upwards [hfoc, hx.continuousAt.eventually (lt_mem_nhds hx0),
+      ((hP.hasDeriv2 _ hD0).continuousAt.comp hx.continuousAt).eventually (Iio_mem_nhds hslope),
+      (continuousAt_const.add continuousAt_id).eventually (Ioi_mem_nhds hτ)] with s k1 k2 k3 k4
+    exact (monopoly_adValorem_elasticity k2 k3 hc k4 k1.2).2.2
+  exact ⟨(equation_7_20 hps hx hη hη1').1, equation_7_20_sign hneg hc hη1'⟩
+
+/-- Feenstra, p. 223, with the path's differentiability proved: at free trade the derivative of
+welfare under an ad valorem tariff is `-x dp*/dτ`, with `dp*/dτ` from (7.20). -/
+theorem adValoremWelfare_deriv_solved {V P dP d2P xp : ℝ → ℝ} {D : Set ℝ} {L c η' : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hmr : ∀ x ∈ D, 2 * dP x + x * d2P x < 0)
+    (hfoc : ∀ᶠ τ in 𝓝 0, xp τ ∈ D ∧ P (xp τ) + xp τ * dP (xp τ) - (1 + τ) * c = 0) (hc : 0 < c)
+    (hx0 : 0 < xp 0) (hslope : dP (xp 0) < 0)
+    (hη : HasDerivAt (fun x => foreignMonopolyElasticity (P x) x (dP x)) η' (xp 0))
+    (hV : HasDerivAt V (-xp 0) (P (xp 0))) :
+    HasDerivAt (adValoremWelfare V (fun τ => P (xp τ) / (1 + τ)) xp L)
+      (-xp 0 * (-(η' * (c / (2 * dP (xp 0) + xp 0 * d2P (xp 0)))) * c /
+        (foreignMonopolyElasticity (P (xp 0)) (xp 0) (dP (xp 0)) - 1) ^ 2)) 0 :=
+  adValoremWelfare_deriv (by simpa using hV)
+    (equation_7_20_solved hP hmr hfoc hc (by norm_num) hx0 hslope hη).1
+    (foreignMonopoly_adValorem_dx_solved hP hmr hfoc hc hslope).1
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (b), p. 223, from primitives and the equilibrium
+condition only: with constant marginal cost `c > 0`, downward-sloping demand and marginal revenue,
+and an elasticity `η(x) = -p/(x p')` that rises as imports fall (`η' < 0`), an ad valorem tariff
+lowers the foreign price `p* = p/(1 + τ)` and a small tariff raises home welfare. -/
+theorem branderSpencer_b_solved {V P dP d2P xp : ℝ → ℝ} {D : Set ℝ} {L c η' : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hmr : ∀ x ∈ D, 2 * dP x + x * d2P x < 0)
+    (hfoc : ∀ᶠ τ in 𝓝 0, xp τ ∈ D ∧ P (xp τ) + xp τ * dP (xp τ) - (1 + τ) * c = 0) (hc : 0 < c)
+    (hx0 : 0 < xp 0) (hslope : dP (xp 0) < 0)
+    (hη : HasDerivAt (fun x => foreignMonopolyElasticity (P x) x (dP x)) η' (xp 0)) (hηd : η' < 0)
+    (hV : HasDerivAt V (-xp 0) (P (xp 0))) :
+    (∃ q < 0, HasDerivAt (fun τ => P (xp τ) / (1 + τ)) q 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ, adValoremWelfare V (fun τ => P (xp τ) / (1 + τ)) xp L 0 <
+        adValoremWelfare V (fun τ => P (xp τ) / (1 + τ)) xp L τ := by
+  obtain ⟨h1, h2⟩ := equation_7_20_solved hP hmr hfoc hc (by norm_num) hx0 hslope hη
+  refine ⟨⟨_, h2.2 hηd, h1⟩, tariff_small_gain_of_deriv_pos
+    (adValoremWelfare_deriv_solved hP hmr hfoc hc hx0 hslope hη hV) ?_⟩
+  exact mul_pos_of_neg_of_neg (by linarith) (h2.2 hηd)
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (b), p. 223, starting from a free-trade
+equilibrium `x₀ > 0` only: the path of tariff equilibria exists near free trade. -/
+theorem branderSpencer_b_exists {V P dP d2P : ℝ → ℝ} {D : Set ℝ} {L c η' x₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P D) (hmr : ∀ x ∈ D, 2 * dP x + x * d2P x < 0) (hx₀ : x₀ ∈ D)
+    (h0 : P x₀ + x₀ * dP x₀ = c) (hc : 0 < c) (hpos : 0 < x₀) (hslope : dP x₀ < 0)
+    (hη : HasDerivAt (fun x => foreignMonopolyElasticity (P x) x (dP x)) η' x₀) (hηd : η' < 0)
+    (hV : HasDerivAt V (-x₀) (P x₀)) :
+    ∃ xp : ℝ → ℝ, xp 0 = x₀ ∧
+      (∀ᶠ τ in 𝓝 0, xp τ ∈ D ∧ P (xp τ) + xp τ * dP (xp τ) - (1 + τ) * c = 0) ∧
+      (∀ᶠ τ in 𝓝 0, ∀ x ∈ D, P x + x * dP x - (1 + τ) * c = 0 → x = xp τ) ∧
+      (∃ q < 0, HasDerivAt (fun τ => P (xp τ) / (1 + τ)) q 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ, adValoremWelfare V (fun τ => P (xp τ) / (1 + τ)) xp L 0 <
+        adValoremWelfare V (fun τ => P (xp τ) / (1 + τ)) xp L τ := by
+  have hs : HasDerivAt (fun τ : ℝ => (1 + τ) * c) c 0 := by
+    simpa using ((hasDerivAt_id' (0 : ℝ)).const_add 1).mul_const c
+  obtain ⟨xp, h1, h2, -, h4⟩ := monopolyPath_exists (dCs := fun _ => 0) (d2Cs := fun _ => 0)
+    hP (fun x _ => hasDerivAt_const x 0) (fun x hx => by simpa using hmr x hx) hs hx₀
+    (by linarith)
+  simp only [zero_add] at h2 h4
+  subst h1
+  obtain ⟨h5, h6⟩ := branderSpencer_b_solved (L := L) hP hmr h2 hc hpos hslope hη hηd hV
+  exact ⟨xp, rfl, h2, h4, h5, h6⟩
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (a), p. 223, an instance of
+`branderSpencer_a_exists`: demand `p(x) = 10 - x`, consumer surplus `V(p) = (10 - p)²/2`, marginal
+cost `2`, free-trade sales `4`. -/
+theorem branderSpencer_a_exists_example (L : ℝ) :
+    ∃ xp : ℝ → ℝ, xp 0 = 4 ∧
+      (∀ᶠ t in 𝓝 0, 0 < xp t ∧ 10 - 1 * xp t + xp t * (-1) - (2 + t) = 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        foreignMonopolyWelfare (fun p => (10 - p) ^ 2 / 2) (fun x => 10 - 1 * x) xp L 0 <
+          foreignMonopolyWelfare (fun p => (10 - p) ^ 2 / 2) (fun x => 10 - 1 * x) xp L t := by
+  have hV : HasDerivAt (fun p : ℝ => (10 - p) ^ 2 / 2) (-4) (10 - 1 * 4) := by
+    refine ((((hasDerivAt_id' (10 - 1 * 4 : ℝ)).const_sub 10).pow 2).div_const 2).congr_deriv ?_
+    norm_num
+  obtain ⟨xp, h1, h2, -, -, h5⟩ := branderSpencer_a_exists (L := L) (c := 2)
+    (smoothDemandOn_linear 10 1 isOpen_Ioi (convex_Ioi 0)) (fun x _ => by norm_num)
+    (show (4 : ℝ) ∈ Ioi 0 by norm_num) (by norm_num) (by norm_num) (by norm_num) hV
+  exact ⟨xp, h1, h2, h5⟩
+
+/-- Feenstra, Theorem (Brander and Spencer 1984) (b), p. 223, an instance of
+`branderSpencer_b_exists`: demand `p(x) = 10 - x` (elasticity `(10 - x)/x`, decreasing), marginal
+cost `2`, free-trade sales `4`. -/
+theorem branderSpencer_b_exists_example (L : ℝ) :
+    ∃ xp : ℝ → ℝ, xp 0 = 4 ∧
+      (∀ᶠ τ in 𝓝 0, 0 < xp τ ∧ 10 - 1 * xp τ + xp τ * (-1) - (1 + τ) * 2 = 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ,
+        adValoremWelfare (fun p => (10 - p) ^ 2 / 2) (fun τ => (10 - 1 * xp τ) / (1 + τ)) xp L 0 <
+          adValoremWelfare (fun p => (10 - p) ^ 2 / 2) (fun τ => (10 - 1 * xp τ) / (1 + τ)) xp L
+            τ := by
+  have hV : HasDerivAt (fun p : ℝ => (10 - p) ^ 2 / 2) (-4) (10 - 1 * 4) := by
+    refine ((((hasDerivAt_id' (10 - 1 * 4 : ℝ)).const_sub 10).pow 2).div_const 2).congr_deriv ?_
+    norm_num
+  have hη : HasDerivAt (fun x : ℝ => foreignMonopolyElasticity (10 - 1 * x) x (-1)) (-5 / 8) 4 := by
+    unfold foreignMonopolyElasticity
+    refine ((((hasDerivAt_id' (4 : ℝ)).const_mul 1).const_sub 10).fun_neg.fun_div
+      ((hasDerivAt_id' (4 : ℝ)).mul_const (-1)) (by norm_num)).congr_deriv ?_
+    norm_num
+  obtain ⟨xp, h1, h2, -, -, h5⟩ := branderSpencer_b_exists (L := L) (c := 2)
+    (smoothDemandOn_linear 10 1 isOpen_Ioi (convex_Ioi 0)) (fun x _ => by norm_num)
+    (show (4 : ℝ) ∈ Ioi 0 by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hη
+    (by norm_num) hV
+  exact ⟨xp, h1, h2, h5⟩
+
+end Feenstra.TariffsDumping
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Small and large country: supply and world prices without assuming differentiability
+(Feenstra, Ch. 7, pp. 215–220)
+
+The results of `SmallCountry` and `LargeCountry` with the differentiability (and continuity) of the
+supply function `S(p)` and of the world price `p*(t)` proved from primitives.
+
+* `CompetitiveHome`: demand `d` and consumer surplus `V` (`V' = -d`) on an open interval `Q` of
+  prices, a cost function with `C'' > 0` on an open interval `D` of outputs, and supply `S(p) ∈ D`
+  with price equal to marginal cost, `C'(S(p)) = p`, on `Q`. Nothing is assumed about `S` beyond
+  this equation. Instance: `competitiveHome_example`.
+* Supply: `competitiveSupply_hasDerivAt` (`S' = 1/C''`, local form), `competitiveSupply_exists`,
+  `smallCountry_supply_deriv_solved`, `smallCountry_dm_dp_solved`.
+* Small country: `equation_7_4_solved`, `equation_7_4_prime_solved`, `equation_7_5_solved`,
+  `smallCountry_unique_critical_solved`, `smallCountry_globalMax_solved` (the optimal tariff is
+  zero), with the instance `smallCountry_solved_example`. All hold for tariffs that keep the price
+  in `Q`, for example `Q = (0, ∞)`; `Q = ℝ` gives the statements of `SmallCountry`.
+* Large country: `largeCountryPath_hasDerivAt`, `largeCountryPath_exists` (reusable: any
+  exogenous wedge `s(t)` in `M(p* + s(t)) = X(p*)`), `largeCountry_foreignPrice_deriv_solved`,
+  `equation_7_8_solved`, `largeCountry_small_tariff_gain_solved`, and
+  `largeCountry_small_tariff_gain_exists` from a free-trade equilibrium only, with the instance
+  `largeCountry_solved_example`.
+-/
+
+namespace Feenstra.TariffsDumping
+
+open Filter Topology Set
+
+/-- Primitives of a competitive home economy (Feenstra, pp. 213–216) on an open interval `Q` of
+prices and an open interval `D` of outputs: demand `d` with derivative `d'`, consumer surplus `V`
+with `V' = -d` (7.1), costs `C` with `C' = dC`, `C'' = d2C > 0`, and supply `S` defined by
+`C'(S(p)) = p`. -/
+structure CompetitiveHome (V C d d' dC d2C S : ℝ → ℝ) (Q D : Set ℝ) : Prop where
+  isOpen_prices : IsOpen Q
+  convex_prices : Convex ℝ Q
+  isOpen_outputs : IsOpen D
+  convex_outputs : Convex ℝ D
+  surplus : ∀ q ∈ Q, HasDerivAt V (-d q) q
+  demand : ∀ q ∈ Q, HasDerivAt d (d' q) q
+  cost : ∀ y ∈ D, HasDerivAt C (dC y) y
+  marginalCost : ∀ y ∈ D, HasDerivAt dC (d2C y) y
+  marginalCost_pos : ∀ y ∈ D, 0 < d2C y
+  supply_mem : ∀ q ∈ Q, S q ∈ D
+  supply_foc : ∀ q ∈ Q, dC (S q) = q
+
+/-- An instance of `CompetitiveHome` on positive prices and outputs: demand `d(p) = 2/p`, consumer
+surplus `V(p) = -2 log p`, costs `C(y) = y²/2`, supply `S(p) = p`. -/
+theorem competitiveHome_example :
+    CompetitiveHome (fun q => -2 * Real.log q) (fun y => y ^ 2 / 2) (fun q => 2 * q⁻¹)
+      (fun q => 2 * -(q ^ 2)⁻¹) (fun y => y) (fun _ => 1) (fun q => q) (Ioi 0) (Ioi 0) where
+  isOpen_prices := isOpen_Ioi
+  convex_prices := convex_Ioi 0
+  isOpen_outputs := isOpen_Ioi
+  convex_outputs := convex_Ioi 0
+  surplus := fun q hq =>
+    ((Real.hasDerivAt_log (ne_of_gt hq)).const_mul (-2)).congr_deriv (by ring)
+  demand := fun q hq => (hasDerivAt_inv (ne_of_gt hq)).const_mul 2
+  cost := fun y _ => ((hasDerivAt_pow 2 y).div_const 2).congr_deriv (by push_cast; ring)
+  marginalCost := fun y _ => hasDerivAt_id' y
+  marginalCost_pos := fun _ _ => one_pos
+  supply_mem := fun _ hq => hq
+  supply_foc := fun _ _ => rfl
+
+/-- Feenstra, p. 216 (below (7.5)): price equal to marginal cost near `q`, `C'(S(r)) = r` with
+`C'' > 0` on an open interval `D` containing the outputs, makes supply differentiable with
+`S'(q) = 1/C''(S(q))`; neither continuity nor differentiability of `S` is assumed. -/
+theorem competitiveSupply_hasDerivAt {S dC d2C : ℝ → ℝ} {D : Set ℝ} {q : ℝ} (hDo : IsOpen D)
+    (hDc : Convex ℝ D) (hdC : ∀ y ∈ D, HasDerivAt dC (d2C y) y) (hpos : ∀ y ∈ D, 0 < d2C y)
+    (hS : ∀ᶠ r in 𝓝 q, S r ∈ D ∧ dC (S r) = r) : HasDerivAt S (1 / d2C (S q)) q := by
+  have hq := hS.self_of_nhds.1
+  exact TwoSectorModels.separablePath_hasDerivAt_of_strictMonoOn (hDo.mem_nhds hq)
+    (strictMonoOn_of_hasDerivAt_pos hDc hdC hpos) (hS.mono fun _ h => h.1)
+    (hS.mono fun _ h => h.2) (hdC _ hq) (hasDerivAt_id' q) (hpos _ hq).ne'
+
+/-- Existence and uniqueness of the supply function: if `C'' > 0` on `D` and marginal cost takes
+every price in `Q` on `D`, there is a supply function on `Q` with price equal to marginal cost, and
+any two agree on `Q`. -/
+theorem competitiveSupply_exists {dC d2C : ℝ → ℝ} {Q D : Set ℝ} (hDc : Convex ℝ D)
+    (hdC : ∀ y ∈ D, HasDerivAt dC (d2C y) y) (hpos : ∀ y ∈ D, 0 < d2C y) (hQ : Q ⊆ dC '' D) :
+    ∃ S : ℝ → ℝ, (∀ q ∈ Q, S q ∈ D ∧ dC (S q) = q) ∧
+      ∀ S₁ : ℝ → ℝ, (∀ q ∈ Q, S₁ q ∈ D ∧ dC (S₁ q) = q) → EqOn S₁ S Q := by
+  refine ⟨Function.invFunOn dC D, fun q hq => Function.invFunOn_pos (hQ hq), fun S₁ h₁ q hq => ?_⟩
+  have h := Function.invFunOn_pos (hQ hq)
+  exact (strictMonoOn_of_hasDerivAt_pos hDc hdC hpos).injOn (h₁ q hq).1 h.1
+    ((h₁ q hq).2.trans h.2.symm)
+
+/-- Feenstra, p. 216 (below (7.5)), with the differentiability of supply proved: `S'(p) = 1/C''`. -/
+theorem smallCountry_supply_deriv_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {q : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (hq : q ∈ Q) :
+    HasDerivAt S (1 / d2C (S q)) q :=
+  competitiveSupply_hasDerivAt H.isOpen_outputs H.convex_outputs H.marginalCost H.marginalCost_pos
+    (Filter.mem_of_superset (H.isOpen_prices.mem_nhds hq) fun r hr =>
+      ⟨H.supply_mem r hr, H.supply_foc r hr⟩)
+
+/-- Feenstra, p. 216 (below (7.5)), with the differentiability of supply proved: import demand
+`M = d - S` has slope `dm/dp = d'(p) - 1/C''`, negative when `d'(p) ≤ 0`. -/
+theorem smallCountry_dm_dp_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {q : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (hq : q ∈ Q) :
+    HasDerivAt (fun r => d r - S r) (d' q - 1 / d2C (S q)) q ∧
+      (d' q ≤ 0 → d' q - 1 / d2C (S q) < 0) := by
+  refine ⟨(H.demand q hq).fun_sub (smallCountry_supply_deriv_solved H hq), fun hd => ?_⟩
+  have := one_div_pos.2 (H.marginalCost_pos _ (H.supply_mem q hq))
+  linarith
+
+/-- Feenstra, (7.8), p. 218, at one tariff `t` and with the differentiability of supply proved: if
+the world price has derivative `q` at `t` and the domestic price `p*(t) + t` lies in `Q`, then
+`dW/dt = t (dm/dp)(dp/dt) - m dp*/dt` with `dm/dp = d' - 1/C''`. -/
+theorem largeCountry_welfare_hasDerivAt {V C d d' dC d2C S pstar : ℝ → ℝ} {Q D : Set ℝ} {L t q : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (ht : pstar t + t ∈ Q)
+    (hps : HasDerivAt pstar q t) :
+    HasDerivAt (largeCountryWelfare V C d S pstar L)
+      (t * (d' (pstar t + t) - 1 / d2C (S (pstar t + t))) * (q + 1) -
+        (d (pstar t + t) - S (pstar t + t)) * q) t := by
+  have hp : HasDerivAt (fun s => pstar s + s) (q + 1) t := hps.fun_add (hasDerivAt_id' t)
+  have hy : HasDerivAt (fun s => S (pstar s + s)) (1 / d2C (S (pstar t + t)) * (q + 1)) t :=
+    (smallCountry_supply_deriv_solved H ht).comp (h := fun s => pstar s + s) t hp
+  have hm : HasDerivAt (fun s => d (pstar s + s) - S (pstar s + s))
+      ((d' (pstar t + t) - 1 / d2C (S (pstar t + t))) * (q + 1)) t :=
+    (smallCountry_dm_dp_solved H ht).1.comp (h := fun s => pstar s + s) t hp
+  have hV' : HasDerivAt V
+      (-((d (pstar t + t) - S (pstar t + t)) + S (pstar t + t))) (pstar t + t) := by
+    simpa using H.surplus _ ht
+  have h := equation_7_3_tariff (L := L) hV' hps hm hy (H.cost _ (H.supply_mem _ ht))
+  rw [H.supply_foc _ ht] at h
+  unfold largeCountryWelfare
+  refine h.congr_deriv ?_
+  ring
+
+/-- Feenstra, (7.4), p. 216, with the differentiability of supply proved: at every tariff that keeps
+the price in `Q`, `dW/dt = t (dm/dp)`, `dm/dp = d'(p) - 1/C''(S(p))`, `p = p* + t`. -/
+theorem equation_7_4_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {L pstar t : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (ht : pstar + t ∈ Q) :
+    HasDerivAt (smallCountryWelfare V C d S L pstar)
+      (t * (d' (pstar + t) - 1 / d2C (S (pstar + t)))) t := by
+  have h := largeCountry_welfare_hasDerivAt (L := L) H ht (hasDerivAt_const t pstar)
+  exact h.congr_deriv (by ring)
+
+/-- Feenstra, (7.4′), p. 216, with the differentiability of supply proved: free trade is a critical
+point of welfare. -/
+theorem equation_7_4_prime_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {L pstar : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (hp : pstar ∈ Q) :
+    HasDerivAt (smallCountryWelfare V C d S L pstar) 0 0 := by
+  simpa using equation_7_4_solved (L := L) (pstar := pstar) (t := 0) H (by simpa using hp)
+
+/-- Feenstra, (7.5), p. 216, with the differentiability of supply proved: if `d'` is continuous at
+`p*` and `C''` at `S(p*)`, the second derivative of welfare at free trade is
+`dm/dp = d'(p*) - 1/C''`, negative when `d'(p*) ≤ 0`. -/
+theorem equation_7_5_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {L pstar : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (hp : pstar ∈ Q) (hd'c : ContinuousAt d' pstar)
+    (hd2C : ContinuousAt d2C (S pstar)) :
+    HasDerivAt (deriv (smallCountryWelfare V C d S L pstar)) (d' pstar - 1 / d2C (S pstar)) 0 ∧
+      (d' pstar ≤ 0 → d' pstar - 1 / d2C (S pstar) < 0) := by
+  refine ⟨?_, (smallCountry_dm_dp_solved H hp).2⟩
+  have hadd : ContinuousAt (fun t : ℝ => pstar + t) 0 :=
+    (continuous_const.add continuous_id).continuousAt
+  have hev : ∀ᶠ t in 𝓝 (0 : ℝ), pstar + t ∈ Q :=
+    hadd.eventually (by simpa using H.isOpen_prices.mem_nhds hp)
+  have hne : d2C (S pstar) ≠ 0 := (H.marginalCost_pos _ (H.supply_mem _ hp)).ne'
+  have hg : ContinuousAt (fun q => d' q - 1 / d2C (S q)) pstar :=
+    hd'c.sub (continuousAt_const.div (ContinuousAt.comp (g := d2C) hd2C
+      (smallCountry_supply_deriv_solved H hp).continuousAt) hne)
+  have hg' : ContinuousAt (fun t => d' (pstar + t) - 1 / d2C (S (pstar + t))) 0 :=
+    ContinuousAt.comp (g := fun q => d' q - 1 / d2C (S q)) (by simpa using hg) hadd
+  have h := smallCountry_hasDerivAt_mul_zero hg'
+  simp only [add_zero] at h
+  exact h.congr_of_eventuallyEq
+    (hev.mono fun t ht => (equation_7_4_solved (L := L) H ht).deriv)
+
+/-- Feenstra, p. 216, from primitives and price = marginal cost only: with `d' ≤ 0`, `t = 0` is the
+only critical point of welfare among the tariffs that keep the price in `Q`. -/
+theorem smallCountry_unique_critical_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ}
+    {L pstar t : ℝ} (H : CompetitiveHome V C d d' dC d2C S Q D) (hd' : ∀ q ∈ Q, d' q ≤ 0)
+    (ht : pstar + t ∈ Q) :
+    deriv (smallCountryWelfare V C d S L pstar) t = 0 ↔ t = 0 := by
+  rw [(equation_7_4_solved (L := L) H ht).deriv, mul_eq_zero, or_iff_left]
+  exact ((smallCountry_dm_dp_solved H ht).2 (hd' _ ht)).ne
+
+/-- A function whose derivative is `t g(t)` with `g < 0` on a convex set `T` containing `0` has a
+strict maximum over `T` at `0`. -/
+theorem smallCountry_globalMaxOn_of_deriv {W g : ℝ → ℝ} {T : Set ℝ} (hT : Convex ℝ T)
+    (h0 : (0 : ℝ) ∈ T) (hW : ∀ t ∈ T, HasDerivAt W (t * g t) t) (hg : ∀ t ∈ T, g t < 0) {t : ℝ}
+    (htT : t ∈ T) (ht : t ≠ 0) : W t < W 0 := by
+  have hc : ∀ s ∈ T, ContinuousAt W s := fun s hs => (hW s hs).continuousAt
+  rcases lt_or_gt_of_ne ht with hlt | hgt
+  · have hmono : StrictMonoOn W (T ∩ Iic 0) := by
+      refine strictMonoOn_of_hasDerivWithinAt_pos (hT.inter (convex_Iic 0))
+        (fun s hs => (hc s hs.1).continuousWithinAt)
+        (fun s hs => (hW s (interior_subset hs).1).hasDerivWithinAt) fun s hs => ?_
+      have hs0 : s < 0 := by
+        have := interior_mono inter_subset_right hs
+        rwa [interior_Iic] at this
+      exact mul_pos_of_neg_of_neg hs0 (hg s (interior_subset hs).1)
+    exact hmono ⟨htT, hlt.le⟩ ⟨h0, mem_Iic.2 le_rfl⟩ hlt
+  · have hanti : StrictAntiOn W (T ∩ Ici 0) := by
+      refine strictAntiOn_of_hasDerivWithinAt_neg (hT.inter (convex_Ici 0))
+        (fun s hs => (hc s hs.1).continuousWithinAt)
+        (fun s hs => (hW s (interior_subset hs).1).hasDerivWithinAt) fun s hs => ?_
+      have hs0 : 0 < s := by
+        have := interior_mono inter_subset_right hs
+        rwa [interior_Ici] at this
+      exact mul_neg_of_pos_of_neg hs0 (hg s (interior_subset hs).1)
+    exact hanti ⟨h0, mem_Ici.2 le_rfl⟩ ⟨htT, hgt.le⟩ hgt
+
+/-- Feenstra, p. 216, from primitives and price = marginal cost only: the optimal tariff for a small
+country is zero. With `d' ≤ 0` and `C'' > 0`, free trade gives strictly higher welfare than any
+other tariff (or import subsidy) that keeps the price in `Q`. -/
+theorem smallCountry_globalMax_solved {V C d d' dC d2C S : ℝ → ℝ} {Q D : Set ℝ} {L pstar t : ℝ}
+    (H : CompetitiveHome V C d d' dC d2C S Q D) (hd' : ∀ q ∈ Q, d' q ≤ 0) (hp : pstar ∈ Q)
+    (htQ : pstar + t ∈ Q) (ht : t ≠ 0) :
+    smallCountryWelfare V C d S L pstar t < smallCountryWelfare V C d S L pstar 0 := by
+  refine smallCountry_globalMaxOn_of_deriv (T := (fun s => pstar + s) ⁻¹' Q)
+    (g := fun s => d' (pstar + s) - 1 / d2C (S (pstar + s)))
+    (H.convex_prices.translate_preimage_right _) (by simpa using hp)
+    (fun s hs => equation_7_4_solved H hs)
+    (fun s hs => (smallCountry_dm_dp_solved H hs).2 (hd' _ hs)) htQ ht
+
+/-- Feenstra, p. 216, an instance of `smallCountry_globalMax_solved` on positive prices: demand
+`2/p`, consumer surplus `-2 log p`, costs `y²/2`; any tariff `t ≠ 0` with `p* + t > 0` lowers
+welfare. -/
+theorem smallCountry_solved_example {L pstar t : ℝ} (hp : 0 < pstar) (htQ : 0 < pstar + t)
+    (ht : t ≠ 0) :
+    smallCountryWelfare (fun q => -2 * Real.log q) (fun y => y ^ 2 / 2) (fun q => 2 * q⁻¹)
+        (fun q => q) L pstar t <
+      smallCountryWelfare (fun q => -2 * Real.log q) (fun y => y ^ 2 / 2) (fun q => 2 * q⁻¹)
+        (fun q => q) L pstar 0 :=
+  smallCountry_globalMax_solved competitiveHome_example
+    (fun q _ => by have : 0 ≤ (q ^ 2)⁻¹ := by positivity
+                   linarith) hp htQ ht
+
+/-- The excess supply `X(r) - M(r + w)` in the market for imports is strictly increasing in the
+world price `r` where `r ∈ E` and `r + w ∈ Q`, when `X' > 0` on `E` and `M' ≤ 0` on `Q`. -/
+theorem largeCountry_excessSupply_strictMonoOn {M M' X X' : ℝ → ℝ} {Q E : Set ℝ} (hQc : Convex ℝ Q)
+    (hEc : Convex ℝ E) (hM : ∀ r ∈ Q, HasDerivAt M (M' r) r) (hM' : ∀ r ∈ Q, M' r ≤ 0)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r) (w : ℝ) :
+    StrictMonoOn (fun r => X r - M (r + w)) {r | r ∈ E ∧ r + w ∈ Q} := by
+  have h1 := strictMonoOn_of_hasDerivAt_pos hEc hX hX'
+  have h2 : AntitoneOn M Q := antitoneOn_of_hasDerivWithinAt_nonpos hQc
+    (fun x hx => (hM x hx).continuousAt.continuousWithinAt)
+    (fun x hx => (hM x (interior_subset hx)).hasDerivWithinAt)
+    fun x hx => hM' x (interior_subset hx)
+  intro a ha b hb hab
+  have := h1 ha.1 hb.1 hab
+  have := h2 ha.2 hb.2 (show a + w ≤ b + w by linarith)
+  simp only
+  linarith
+
+/-- Equilibrium world price with an exogenous wedge `s(t)` between the domestic and the world price
+(a specific tariff when `s(t) = t`): if home import demand `M` slopes down on the open interval `Q`,
+foreign export supply `X` slopes up on the open interval `E`, and `p*(t) ∈ E` clears the market,
+`M(p*(t) + s(t)) = X(p*(t))` with `p*(t) + s(t) ∈ Q`, for `t` near `t₀`, then `p*` is differentiable
+and `dp*/dt = M' s'/(X' - M')`. Neither continuity nor differentiability of `p*` is assumed. -/
+theorem largeCountryPath_hasDerivAt {M M' X X' s pstar : ℝ → ℝ} {Q E : Set ℝ} {t₀ s' : ℝ}
+    (hQo : IsOpen Q) (hQc : Convex ℝ Q) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hM : ∀ r ∈ Q, HasDerivAt M (M' r) r) (hM' : ∀ r ∈ Q, M' r ≤ 0)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r) (hs : HasDerivAt s s' t₀)
+    (hclear : ∀ᶠ t in 𝓝 t₀,
+      (pstar t ∈ E ∧ pstar t + s t ∈ Q) ∧ M (pstar t + s t) = X (pstar t)) :
+    HasDerivAt pstar (M' (pstar t₀ + s t₀) * s' /
+      (X' (pstar t₀) - M' (pstar t₀ + s t₀))) t₀ := by
+  obtain ⟨⟨hE0, hQ0⟩, -⟩ := hclear.self_of_nhds
+  have hsol : ∀ᶠ t in 𝓝 t₀, pstar t ∈ {r | r ∈ E ∧ r + s t ∈ Q} ∧
+      X (pstar t) - M (pstar t + s t) = 0 :=
+    hclear.mono fun t ht => ⟨ht.1, by rw [ht.2, sub_self]⟩
+  have hnear : ∀ᶠ r in 𝓝 (pstar t₀), r ∈ E ∧ r + s t₀ ∈ Q :=
+    (hEo.eventually_mem hE0).and ((continuousAt_id.add continuousAt_const).eventually
+      (hQo.mem_nhds hQ0))
+  have hc : ContinuousAt pstar t₀ := by
+    refine monotonePath_continuousAt (F := fun t r => X r - M (r + s t))
+      (D := fun t => {r | r ∈ E ∧ r + s t ∈ Q})
+      (Eventually.of_forall fun t =>
+        largeCountry_excessSupply_strictMonoOn hQc hEc hM hM' hX hX' (s t)) ?_ ?_ hsol
+    · filter_upwards [hnear] with r hr
+      filter_upwards [(continuousAt_const.add hs.continuousAt).eventually (hQo.mem_nhds hr.2)]
+        with t ht using ⟨hr.1, ht⟩
+    · filter_upwards [hnear] with r hr
+      exact continuousAt_const.sub (ContinuousAt.comp (g := M) (hM _ hr.2).continuousAt
+        (continuousAt_const.add hs.continuousAt))
+  have hXd := hX _ hE0
+  have hMd := hM _ hQ0
+  have h := TwoSectorModels.scalarPath_hasDerivAt (p := pstar)
+    (F := fun v : ℝ × ℝ => X v.2 - M (v.2 + s v.1)) (a := -(M' (pstar t₀ + s t₀) * s'))
+    (b := X' (pstar t₀) - M' (pstar t₀ + s t₀)) ?_ ?_ ?_ ?_ hc (hsol.mono fun _ h => h.2)
+  · exact h.congr_deriv (by rw [neg_div, neg_neg])
+  · refine (hXd.differentiableAt.comp (t₀, pstar t₀) differentiableAt_snd).sub ?_
+    exact DifferentiableAt.comp (t₀, pstar t₀) (g := M) (f := fun v : ℝ × ℝ => v.2 + s v.1)
+      hMd.differentiableAt (differentiableAt_snd.add
+        (hs.differentiableAt.comp (t₀, pstar t₀) differentiableAt_fst))
+  · exact (hMd.comp (h := fun t => pstar t₀ + s t) t₀ (hs.const_add _)).const_sub (X (pstar t₀))
+  · have h2 := hMd.comp (h := fun r => r + s t₀) (pstar t₀) ((hasDerivAt_id' _).add_const _)
+    rw [mul_one] at h2
+    exact hXd.fun_sub h2
+  · have := hX' _ hE0
+    have := hM' _ hQ0
+    linarith
+
+/-- Existence of the equilibrium world price of `largeCountryPath_hasDerivAt` near an equilibrium
+`p₀` at `t₀`, and its uniqueness among the prices in `E` that keep the domestic price in `Q`. -/
+theorem largeCountryPath_exists {M M' X X' s : ℝ → ℝ} {Q E : Set ℝ} {t₀ s' p₀ : ℝ}
+    (hQo : IsOpen Q) (hQc : Convex ℝ Q) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hM : ∀ r ∈ Q, HasDerivAt M (M' r) r) (hM' : ∀ r ∈ Q, M' r ≤ 0)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r) (hs : HasDerivAt s s' t₀)
+    (hE0 : p₀ ∈ E) (hQ0 : p₀ + s t₀ ∈ Q) (h0 : M (p₀ + s t₀) = X p₀) :
+    ∃ pstar : ℝ → ℝ, pstar t₀ = p₀ ∧
+      (∀ᶠ t in 𝓝 t₀, (pstar t ∈ E ∧ pstar t + s t ∈ Q) ∧ M (pstar t + s t) = X (pstar t)) ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ r, r ∈ E → r + s t ∈ Q → M (r + s t) = X r → r = pstar t := by
+  have hnear : ∀ᶠ r in 𝓝 p₀, r ∈ E ∧ r + s t₀ ∈ Q :=
+    (hEo.eventually_mem hE0).and ((continuousAt_id.add continuousAt_const).eventually
+      (hQo.mem_nhds hQ0))
+  obtain ⟨p, h1, h2, -, h4⟩ := monotonePath_exists (F := fun t r => X r - M (r + s t))
+    (D := fun t => {r | r ∈ E ∧ r + s t ∈ Q}) (t₀ := t₀) (p₀ := p₀)
+    (Eventually.of_forall fun t =>
+      largeCountry_excessSupply_strictMonoOn hQc hEc hM hM' hX hX' (s t))
+    ((continuousAt_snd.eventually (hEo.mem_nhds hE0)).and
+      ((continuousAt_snd.add (ContinuousAt.comp (x := (t₀, p₀)) (g := s) hs.continuousAt
+        continuousAt_fst)).eventually (hQo.mem_nhds hQ0)))
+    (Eventually.of_forall fun t r hr => (ContinuousAt.sub (hX r hr.1).continuousAt
+      (ContinuousAt.comp (g := M) (hM _ hr.2).continuousAt
+        (continuousAt_id.add continuousAt_const))).continuousWithinAt)
+    (by
+      filter_upwards [hnear] with r hr
+      exact continuousAt_const.sub (ContinuousAt.comp (g := M) (hM _ hr.2).continuousAt
+        (continuousAt_const.add hs.continuousAt)))
+    (by rw [h0, sub_self])
+  exact ⟨p, h1, h2.mono fun t ht => ⟨ht.1, (sub_eq_zero.1 ht.2).symm⟩,
+    h4.mono fun t ht r hr1 hr2 hr3 => ht r ⟨hr1, hr2⟩ (by rw [hr3, sub_self])⟩
+
+/-- Feenstra, p. 218 and Figure 7.2, from primitives and market clearing only: with home demand
+sloping down, `C'' > 0` and foreign export supply sloping up, the tariff lowers the world price,
+`dp*/dt = M'/(X' - M') < 0` with `M' = d' - 1/C''`, and raises the domestic price by less than the
+tariff, `0 < dp/dt < 1`. -/
+theorem largeCountry_foreignPrice_deriv_solved {V C d d' dC d2C S X X' pstar : ℝ → ℝ}
+    {Q D E : Set ℝ} {t₀ : ℝ} (H : CompetitiveHome V C d d' dC d2C S Q D)
+    (hd' : ∀ q ∈ Q, d' q ≤ 0) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r)
+    (hclear : ∀ᶠ t in 𝓝 t₀, (pstar t ∈ E ∧ pstar t + t ∈ Q) ∧
+      d (pstar t + t) - S (pstar t + t) = X (pstar t)) :
+    ∃ q, q = (d' (pstar t₀ + t₀) - 1 / d2C (S (pstar t₀ + t₀))) /
+          (X' (pstar t₀) - (d' (pstar t₀ + t₀) - 1 / d2C (S (pstar t₀ + t₀)))) ∧
+      HasDerivAt pstar q t₀ ∧ q < 0 ∧ 0 < q + 1 ∧ q + 1 < 1 := by
+  obtain ⟨⟨hE0, hQ0⟩, -⟩ := hclear.self_of_nhds
+  have hneg : ∀ r ∈ Q, d' r - 1 / d2C (S r) < 0 := fun r hr =>
+    (smallCountry_dm_dp_solved H hr).2 (hd' r hr)
+  have h := largeCountryPath_hasDerivAt (M := fun r => d r - S r)
+    (M' := fun r => d' r - 1 / d2C (S r)) (s := fun t => t) H.isOpen_prices H.convex_prices hEo
+    hEc (fun r hr => (smallCountry_dm_dp_solved H hr).1) (fun r hr => (hneg r hr).le) hX hX'
+    (hasDerivAt_id' t₀) hclear
+  simp only [mul_one] at h
+  exact ⟨_, rfl, h, largeCountry_foreignPrice_falls (hneg _ hQ0) (hX' _ hE0) rfl⟩
+
+/-- Feenstra, (7.8), p. 218, from primitives and market clearing only:
+`dW/dt = t (dm/dp)(dp/dt) - m dp*/dt` with `dm/dp = M' = d' - 1/C''` and
+`dp*/dt = M'/(X' - M')`, `dp/dt = 1 + dp*/dt`. -/
+theorem equation_7_8_solved {V C d d' dC d2C S X X' pstar : ℝ → ℝ}
+    {Q D E : Set ℝ} {L t₀ : ℝ} (H : CompetitiveHome V C d d' dC d2C S Q D)
+    (hd' : ∀ q ∈ Q, d' q ≤ 0) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r)
+    (hclear : ∀ᶠ t in 𝓝 t₀, (pstar t ∈ E ∧ pstar t + t ∈ Q) ∧
+      d (pstar t + t) - S (pstar t + t) = X (pstar t)) :
+    ∃ q, q = (d' (pstar t₀ + t₀) - 1 / d2C (S (pstar t₀ + t₀))) /
+          (X' (pstar t₀) - (d' (pstar t₀ + t₀) - 1 / d2C (S (pstar t₀ + t₀)))) ∧
+      HasDerivAt (largeCountryWelfare V C d S pstar L)
+        (t₀ * (d' (pstar t₀ + t₀) - 1 / d2C (S (pstar t₀ + t₀))) * (q + 1) -
+          (d (pstar t₀ + t₀) - S (pstar t₀ + t₀)) * q) t₀ := by
+  obtain ⟨q, hq, hps, -⟩ := largeCountry_foreignPrice_deriv_solved H hd' hEo hEc hX hX' hclear
+  exact ⟨q, hq, largeCountry_welfare_hasDerivAt H hclear.self_of_nhds.1.2 hps⟩
+
+/-- Feenstra, (7.9), p. 219, from primitives and market clearing only: for a large country with
+positive imports at free trade, a small tariff lowers the world price and raises welfare. -/
+theorem largeCountry_small_tariff_gain_solved {V C d d' dC d2C S X X' pstar : ℝ → ℝ}
+    {Q D E : Set ℝ} {L : ℝ} (H : CompetitiveHome V C d d' dC d2C S Q D)
+    (hd' : ∀ q ∈ Q, d' q ≤ 0) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r)
+    (hclear : ∀ᶠ t in 𝓝 0, (pstar t ∈ E ∧ pstar t + t ∈ Q) ∧
+      d (pstar t + t) - S (pstar t + t) = X (pstar t)) (hm : 0 < X (pstar 0)) :
+    (∃ q < 0, HasDerivAt pstar q 0) ∧ ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+      largeCountryWelfare V C d S pstar L 0 < largeCountryWelfare V C d S pstar L t := by
+  obtain ⟨q, -, hps, hq, -⟩ := largeCountry_foreignPrice_deriv_solved H hd' hEo hEc hX hX' hclear
+  obtain ⟨⟨-, hQ0⟩, hc0⟩ := hclear.self_of_nhds
+  refine ⟨⟨q, hq, hps⟩, tariff_small_gain_of_deriv_pos
+    (largeCountry_welfare_hasDerivAt (L := L) H hQ0 hps) ?_⟩
+  rw [hc0]
+  nlinarith
+
+/-- Feenstra, (7.9), p. 219, starting from a free-trade equilibrium `p₀` only: the equilibrium world
+price exists for tariffs near zero (and is unique), falls with the tariff, and a small tariff raises
+welfare. -/
+theorem largeCountry_small_tariff_gain_exists {V C d d' dC d2C S X X' : ℝ → ℝ}
+    {Q D E : Set ℝ} {L p₀ : ℝ} (H : CompetitiveHome V C d d' dC d2C S Q D)
+    (hd' : ∀ q ∈ Q, d' q ≤ 0) (hEo : IsOpen E) (hEc : Convex ℝ E)
+    (hX : ∀ r ∈ E, HasDerivAt X (X' r) r) (hX' : ∀ r ∈ E, 0 < X' r) (hE0 : p₀ ∈ E) (hQ0 : p₀ ∈ Q)
+    (h0 : d p₀ - S p₀ = X p₀) (hm : 0 < X p₀) :
+    ∃ pstar : ℝ → ℝ, pstar 0 = p₀ ∧
+      (∀ᶠ t in 𝓝 0, (pstar t ∈ E ∧ pstar t + t ∈ Q) ∧
+        d (pstar t + t) - S (pstar t + t) = X (pstar t)) ∧
+      (∀ᶠ t in 𝓝 0, ∀ r, r ∈ E → r + t ∈ Q → d (r + t) - S (r + t) = X r → r = pstar t) ∧
+      (∃ q < 0, HasDerivAt pstar q 0) ∧ ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        largeCountryWelfare V C d S pstar L 0 < largeCountryWelfare V C d S pstar L t := by
+  obtain ⟨p, h1, h2, h3⟩ := largeCountryPath_exists (M := fun r => d r - S r)
+    (M' := fun r => d' r - 1 / d2C (S r)) (s := fun t => t) (t₀ := 0) H.isOpen_prices
+    H.convex_prices hEo hEc (fun r hr => (smallCountry_dm_dp_solved H hr).1)
+    (fun r hr => ((smallCountry_dm_dp_solved H hr).2 (hd' r hr)).le) hX hX' (hasDerivAt_id' 0) hE0
+    (by simpa using hQ0) (by simpa using h0)
+  subst h1
+  obtain ⟨h4, h5⟩ := largeCountry_small_tariff_gain_solved (L := L) H hd' hEo hEc hX hX' h2 hm
+  exact ⟨p, rfl, h2, h3, h4, h5⟩
+
+/-- Feenstra, pp. 218–219, an instance of `largeCountry_small_tariff_gain_exists`: demand `2/p`,
+costs `y²/2` (supply `S(p) = p`) and foreign export supply `X(p*) = p*`; the free-trade price is
+`1`. -/
+theorem largeCountry_solved_example (L : ℝ) :
+    ∃ pstar : ℝ → ℝ, pstar 0 = 1 ∧
+      (∀ᶠ t in 𝓝 0, 0 < pstar t ∧ 2 * (pstar t + t)⁻¹ - (pstar t + t) = pstar t) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        largeCountryWelfare (fun q => -2 * Real.log q) (fun y => y ^ 2 / 2) (fun q => 2 * q⁻¹)
+            (fun q => q) pstar L 0 <
+          largeCountryWelfare (fun q => -2 * Real.log q) (fun y => y ^ 2 / 2) (fun q => 2 * q⁻¹)
+            (fun q => q) pstar L t := by
+  obtain ⟨p, h1, h2, -, -, h5⟩ := largeCountry_small_tariff_gain_exists (L := L) (p₀ := 1)
+    competitiveHome_example
+    (fun q _ => by have : 0 ≤ (q ^ 2)⁻¹ := by positivity
+                   linarith) isOpen_Ioi (convex_Ioi 0) (X := fun r => r) (X' := fun _ => 1)
+    (fun r _ => hasDerivAt_id' r) (fun _ _ => one_pos) (show (1 : ℝ) ∈ Ioi 0 by simp)
+    (show (1 : ℝ) ∈ Ioi 0 by simp) (by norm_num) one_pos
+  exact ⟨p, h1, h2.mono fun t ht => ⟨ht.1.1, ht.2⟩, h5⟩
+
+end Feenstra.TariffsDumping
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Cournot duopoly: equilibrium paths without assuming differentiability
+(Feenstra, Ch. 7, pp. 224–227)
+
+The comparative statics of `CournotDuopoly` with the differentiability of the reaction curves and of
+the equilibrium path `(x(t), y(t))` proved from primitives. Marginal costs may carry any exogenous
+differentiable shifters `s₁(t)`, `s₂(t)` (tariffs, or minus subsidies), so that the results can be
+reused for export subsidies.
+
+* One firm, given its rival's sales `y(t)`: `cournotReaction_hasDerivAt`, `cournotReaction_exists`;
+  `problem_7_3_foreign_solved`, `problem_7_3_home_solved`, `cournotTariff_reaction_shift_solved`.
+  Continuity of the reaction curve is derived from the second-order condition.
+* Constant marginal costs: `cournotIndustry_hasDerivAt` (total sales), `equation_7_24a_solved`,
+  `equation_7_24b_solved`, `cournotConstMC_hasDerivAt`, `cournotConstMC_exists`,
+  `problem_7_4_b_constMC_solved`, and the welfare results `cournotTariff_small_tariff_gain_solved`
+  and `cournotTariff_small_tariff_gain_exists` (from a free-trade equilibrium only). Continuity of
+  the path is derived: total sales solve a strictly monotone equation.
+* General costs: `cournotPath_hasDerivAt`, `cournotPath_exists` (implicit function theorem),
+  `cournotTariff_totalDiff_solved`, `cournotTariff_totalDiff_exists`, `equation_7_3_prime_solved`,
+  `problem_7_4_b_solved`. Here a *given* path is assumed continuous at `t₀` (not differentiable);
+  the existence theorem supplies such a path and shows that it is locally the only equilibrium.
+* Instances: `cournotTariff_small_tariff_gain_exists_example`,
+  `cournotTariff_totalDiff_exists_example`.
+-/
+
+namespace Feenstra.TariffsDumping
+
+open Filter Topology Set
+
+/-- For given rival sales `y`, the second-order condition makes a Cournot firm's marginal profit
+strictly decreasing in its own sales `x`, where `x ∈ D` and `x + y ∈ Z`. -/
+theorem cournotReaction_strictAntiOn {P dP d2P dCs d2Cs : ℝ → ℝ} {Z D : Set ℝ} {y k : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDc : Convex ℝ D)
+    (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, x + y ∈ Z → 2 * dP (x + y) + x * d2P (x + y) - d2Cs x < 0) :
+    StrictAntiOn (fun x => P (x + y) + x * dP (x + y) - (dCs x + k)) {x | x ∈ D ∧ x + y ∈ Z} :=
+  strictAntiOn_of_hasDerivAt_neg (hDc.inter (hP.convex.translate_preimage_left y))
+    (fun x hx => (cournotTariff_partials (dC := fun _ => 0) (y := y) (hP.hasDeriv _ hx.2)
+      (hP.hasDeriv2 _ hx.2) (hdC x hx.1) (hasDerivAt_const _ 0)).1)
+    fun x hx => hsoc x hx.1 hx.2
+
+/-- Best response of a Cournot firm along exogenous differentiable paths of its rival's sales
+`y(t)` and of a marginal-cost shifter `s(t)`: if the second-order condition holds for own sales in
+the open interval `D` and rival sales near `y(t₀)`, and `x(t) ∈ D` solves the first-order condition
+near `t₀`, then `x' = [s' - (p' + x p'') y']/(2p' + x p'' - C*'')`. Neither continuity nor
+differentiability of `x` is assumed. -/
+theorem cournotReaction_hasDerivAt {P dP d2P dCs d2Cs s xp yp : ℝ → ℝ} {Z D : Set ℝ} {t₀ s' y' : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDo : IsOpen D) (hDc : Convex ℝ D)
+    (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ᶠ y in 𝓝 (yp t₀), ∀ x ∈ D, x + y ∈ Z →
+      2 * dP (x + y) + x * d2P (x + y) - d2Cs x < 0)
+    (hs : HasDerivAt s s' t₀) (hy : HasDerivAt yp y' t₀)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, (xp t ∈ D ∧ xp t + yp t ∈ Z) ∧
+      P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + s t) = 0) :
+    HasDerivAt xp ((s' - (dP (xp t₀ + yp t₀) + xp t₀ * d2P (xp t₀ + yp t₀)) * y') /
+      (2 * dP (xp t₀ + yp t₀) + xp t₀ * d2P (xp t₀ + yp t₀) - d2Cs (xp t₀))) t₀ := by
+  obtain ⟨⟨hD0, hZ0⟩, -⟩ := hfoc.self_of_nhds
+  have hnear : ∀ᶠ x in 𝓝 (xp t₀), x ∈ D ∧ x + yp t₀ ∈ Z :=
+    (hDo.eventually_mem hD0).and ((continuousAt_id.add continuousAt_const).eventually
+      (hP.isOpen.mem_nhds hZ0))
+  have hc : ContinuousAt xp t₀ := by
+    refine antitonePath_continuousAt
+      (F := fun t x => P (x + yp t) + x * dP (x + yp t) - (dCs x + s t))
+      (D := fun t => {x | x ∈ D ∧ x + yp t ∈ Z}) ?_ ?_ ?_ hfoc
+    · filter_upwards [hy.continuousAt.eventually hsoc] with t ht
+      exact cournotReaction_strictAntiOn hP hDc hdC ht
+    · filter_upwards [hnear] with x hx
+      filter_upwards [(continuousAt_const.add hy.continuousAt).eventually
+        (hP.isOpen.mem_nhds hx.2)] with t ht using ⟨hx.1, ht⟩
+    · filter_upwards [hnear] with x hx
+      have h : ContinuousAt (fun t => x + yp t) t₀ := continuousAt_const.add hy.continuousAt
+      have h1 : ContinuousAt (fun t => P (x + yp t)) t₀ :=
+        ContinuousAt.comp (f := fun t => x + yp t) (hP.hasDeriv _ hx.2).continuousAt h
+      have h2 : ContinuousAt (fun t => dP (x + yp t)) t₀ :=
+        ContinuousAt.comp (f := fun t => x + yp t) (hP.hasDeriv2 _ hx.2).continuousAt h
+      exact (h1.add (continuousAt_const.mul h2)).sub (continuousAt_const.add hs.continuousAt)
+  have hPd := hP.hasDeriv _ hZ0
+  have hdPd := hP.hasDeriv2 _ hZ0
+  have hz : DifferentiableAt ℝ (fun v : ℝ × ℝ => v.2 + yp v.1) (t₀, xp t₀) :=
+    differentiableAt_snd.add (hy.differentiableAt.comp (t₀, xp t₀) differentiableAt_fst)
+  have hyc : HasDerivAt (fun t => xp t₀ + yp t) y' t₀ := hy.const_add _
+  have h := TwoSectorModels.scalarPath_hasDerivAt (p := xp)
+    (F := fun v : ℝ × ℝ => P (v.2 + yp v.1) + v.2 * dP (v.2 + yp v.1) - (dCs v.2 + s v.1))
+    (a := (dP (xp t₀ + yp t₀) + xp t₀ * d2P (xp t₀ + yp t₀)) * y' - s')
+    (b := 2 * dP (xp t₀ + yp t₀) + xp t₀ * d2P (xp t₀ + yp t₀) - d2Cs (xp t₀)) ?_ ?_ ?_
+    (hsoc.self_of_nhds _ hD0 hZ0).ne hc (hfoc.mono fun _ h => h.2)
+  · exact h.congr_deriv (by rw [← neg_div, neg_sub])
+  · exact ((DifferentiableAt.comp (t₀, xp t₀) (g := P) hPd.differentiableAt hz).add
+      (differentiableAt_snd.mul (DifferentiableAt.comp (t₀, xp t₀) (g := dP)
+        hdPd.differentiableAt hz))).sub
+      (((hdC _ hD0).differentiableAt.comp (t₀, xp t₀) differentiableAt_snd).add
+        (hs.differentiableAt.comp (t₀, xp t₀) differentiableAt_fst))
+  · refine (((hPd.comp (h := fun t => xp t₀ + yp t) t₀ hyc).fun_add
+      ((hdPd.comp (h := fun t => xp t₀ + yp t) t₀ hyc).const_mul (xp t₀))).fun_sub
+      (hs.const_add (dCs (xp t₀)))).congr_deriv ?_
+    ring
+  · exact (cournotTariff_partials (dC := fun _ => 0) (t := s t₀) hPd hdPd (hdC _ hD0)
+      (hasDerivAt_const _ 0)).1
+
+/-- Existence of the best response path of `cournotReaction_hasDerivAt` near a best response `x₀` at
+`t₀`, and its uniqueness among own sales in `D` with total sales in `Z`. -/
+theorem cournotReaction_exists {P dP d2P dCs d2Cs s yp : ℝ → ℝ} {Z D : Set ℝ} {t₀ s' y' x₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDo : IsOpen D) (hDc : Convex ℝ D)
+    (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ᶠ y in 𝓝 (yp t₀), ∀ x ∈ D, x + y ∈ Z →
+      2 * dP (x + y) + x * d2P (x + y) - d2Cs x < 0)
+    (hs : HasDerivAt s s' t₀) (hy : HasDerivAt yp y' t₀) (hD0 : x₀ ∈ D) (hZ0 : x₀ + yp t₀ ∈ Z)
+    (h0 : P (x₀ + yp t₀) + x₀ * dP (x₀ + yp t₀) - (dCs x₀ + s t₀) = 0) :
+    ∃ xp : ℝ → ℝ, xp t₀ = x₀ ∧
+      (∀ᶠ t in 𝓝 t₀, (xp t ∈ D ∧ xp t + yp t ∈ Z) ∧
+        P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + s t) = 0) ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ x, x ∈ D → x + yp t ∈ Z →
+        P (x + yp t) + x * dP (x + yp t) - (dCs x + s t) = 0 → x = xp t := by
+  have hnear : ∀ᶠ x in 𝓝 x₀, x ∈ D ∧ x + yp t₀ ∈ Z :=
+    (hDo.eventually_mem hD0).and ((continuousAt_id.add continuousAt_const).eventually
+      (hP.isOpen.mem_nhds hZ0))
+  have hanti : ∀ᶠ t in 𝓝 t₀, StrictAntiOn
+      (fun x => P (x + yp t) + x * dP (x + yp t) - (dCs x + s t)) {x | x ∈ D ∧ x + yp t ∈ Z} := by
+    filter_upwards [hy.continuousAt.eventually hsoc] with t ht
+    exact cournotReaction_strictAntiOn hP hDc hdC ht
+  obtain ⟨xp, h1, h2, -, h4⟩ := antitonePath_exists
+    (F := fun t x => P (x + yp t) + x * dP (x + yp t) - (dCs x + s t))
+    (D := fun t => {x | x ∈ D ∧ x + yp t ∈ Z}) (t₀ := t₀) (p₀ := x₀) hanti
+    ((continuousAt_snd.eventually (hDo.mem_nhds hD0)).and
+      ((continuousAt_snd.add (ContinuousAt.comp (x := (t₀, x₀)) (g := yp) hy.continuousAt
+        continuousAt_fst)).eventually (hP.isOpen.mem_nhds hZ0)))
+    (Eventually.of_forall fun t x hx => (cournotTariff_partials (dC := fun _ => 0) (t := s t)
+      (hP.hasDeriv _ hx.2) (hP.hasDeriv2 _ hx.2) (hdC x hx.1)
+      (hasDerivAt_const _ 0)).1.continuousAt.continuousWithinAt)
+    (by
+      filter_upwards [hnear] with x hx
+      have h : ContinuousAt (fun t => x + yp t) t₀ := continuousAt_const.add hy.continuousAt
+      have h1 : ContinuousAt (fun t => P (x + yp t)) t₀ :=
+        ContinuousAt.comp (f := fun t => x + yp t) (hP.hasDeriv _ hx.2).continuousAt h
+      have h2 : ContinuousAt (fun t => dP (x + yp t)) t₀ :=
+        ContinuousAt.comp (f := fun t => x + yp t) (hP.hasDeriv2 _ hx.2).continuousAt h
+      exact (h1.add (continuousAt_const.mul h2)).sub (continuousAt_const.add hs.continuousAt)) h0
+  exact ⟨xp, h1, h2, h4.mono fun t ht x hx1 hx2 hx3 => ht x ⟨hx1, hx2⟩ hx3⟩
+
+/-- The slope `-π*ₓᵧ/π*ₓₓ` of a reaction curve is negative iff `π*ₓᵧ < 0`, when `π*ₓₓ < 0`. -/
+theorem cournotReaction_slope_neg_iff {sxy sxx : ℝ} (hsxx : sxx < 0) :
+    -sxy / sxx < 0 ↔ sxy < 0 := by
+  rw [div_neg_iff]
+  constructor
+  · rintro (⟨h1, -⟩ | ⟨-, h2⟩) <;> linarith
+  · exact fun h => Or.inl ⟨neg_pos.2 h, hsxx⟩
+
+/-- Feenstra, Problem 7.3, p. 251 (foreign reaction curve, Figure 7.4), with the differentiability
+of the curve proved: if the second-order condition holds for own sales in `D` and rival sales near
+`y₀`, the reaction curve `x = r*(y) ∈ D` solving (7.22a) has slope `r*' = -π*ₓᵧ/π*ₓₓ`, negative iff
+`p' + x p'' < 0`. -/
+theorem problem_7_3_foreign_solved {P dP d2P dCs d2Cs r : ℝ → ℝ} {Z D : Set ℝ} {t y₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDo : IsOpen D) (hDc : Convex ℝ D)
+    (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ᶠ y in 𝓝 y₀, ∀ x ∈ D, x + y ∈ Z → 2 * dP (x + y) + x * d2P (x + y) - d2Cs x < 0)
+    (hfoc : ∀ᶠ y in 𝓝 y₀, (r y ∈ D ∧ r y + y ∈ Z) ∧
+      P (r y + y) + r y * dP (r y + y) - (dCs (r y) + t) = 0) :
+    HasDerivAt r (-(dP (r y₀ + y₀) + r y₀ * d2P (r y₀ + y₀)) /
+        (2 * dP (r y₀ + y₀) + r y₀ * d2P (r y₀ + y₀) - d2Cs (r y₀))) y₀ ∧
+      (-(dP (r y₀ + y₀) + r y₀ * d2P (r y₀ + y₀)) /
+        (2 * dP (r y₀ + y₀) + r y₀ * d2P (r y₀ + y₀) - d2Cs (r y₀)) < 0 ↔
+          dP (r y₀ + y₀) + r y₀ * d2P (r y₀ + y₀) < 0) := by
+  obtain ⟨⟨hD0, hZ0⟩, -⟩ := hfoc.self_of_nhds
+  have h := cournotReaction_hasDerivAt (yp := fun y => y) (s := fun _ => t) hP hDo hDc hdC hsoc
+    (hasDerivAt_const y₀ t) (hasDerivAt_id' y₀) hfoc
+  exact ⟨h.congr_deriv (by rw [zero_sub, mul_one]),
+    cournotReaction_slope_neg_iff (hsoc.self_of_nhds _ hD0 hZ0)⟩
+
+/-- Feenstra, Problem 7.3, p. 251 (home reaction curve, Figure 7.4), with the differentiability of
+the curve proved: `y = r(x)` solving (7.22b) has slope `r' = -π_yx/π_yy`, negative iff
+`p' + y p'' < 0`. -/
+theorem problem_7_3_home_solved {P dP d2P dC d2C r : ℝ → ℝ} {Z D : Set ℝ} {x₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDo : IsOpen D) (hDc : Convex ℝ D)
+    (hdC : ∀ y ∈ D, HasDerivAt dC (d2C y) y)
+    (hsoc : ∀ᶠ x in 𝓝 x₀, ∀ y ∈ D, x + y ∈ Z → 2 * dP (x + y) + y * d2P (x + y) - d2C y < 0)
+    (hfoc : ∀ᶠ x in 𝓝 x₀, (r x ∈ D ∧ x + r x ∈ Z) ∧
+      P (x + r x) + r x * dP (x + r x) - dC (r x) = 0) :
+    HasDerivAt r (-(dP (x₀ + r x₀) + r x₀ * d2P (x₀ + r x₀)) /
+        (2 * dP (x₀ + r x₀) + r x₀ * d2P (x₀ + r x₀) - d2C (r x₀))) x₀ ∧
+      (-(dP (x₀ + r x₀) + r x₀ * d2P (x₀ + r x₀)) /
+        (2 * dP (x₀ + r x₀) + r x₀ * d2P (x₀ + r x₀) - d2C (r x₀)) < 0 ↔
+          dP (x₀ + r x₀) + r x₀ * d2P (x₀ + r x₀) < 0) := by
+  have h := problem_7_3_foreign_solved (t := 0) (y₀ := x₀) (r := r) hP hDo hDc hdC
+    (hsoc.mono fun x h y hy hz => by rw [add_comm y x] at hz ⊢; exact h y hy hz)
+    (hfoc.mono fun x h => by rw [add_comm (r x) x, add_zero]; exact h)
+  rwa [add_comm (r x₀) x₀] at h
+
+/-- Feenstra, p. 225 (Figure 7.5), with the differentiability of the path proved: for fixed home
+sales `y`, the tariff lowers foreign sales, `dx/dt = 1/π*ₓₓ < 0`. -/
+theorem cournotTariff_reaction_shift_solved {P dP d2P dCs d2Cs xp : ℝ → ℝ} {Z D : Set ℝ} {y t₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hDo : IsOpen D) (hDc : Convex ℝ D)
+    (hdC : ∀ x ∈ D, HasDerivAt dCs (d2Cs x) x)
+    (hsoc : ∀ x ∈ D, x + y ∈ Z → 2 * dP (x + y) + x * d2P (x + y) - d2Cs x < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, (xp t ∈ D ∧ xp t + y ∈ Z) ∧
+      P (xp t + y) + xp t * dP (xp t + y) - (dCs (xp t) + t) = 0) :
+    HasDerivAt xp (1 / (2 * dP (xp t₀ + y) + xp t₀ * d2P (xp t₀ + y) - d2Cs (xp t₀))) t₀ ∧
+      1 / (2 * dP (xp t₀ + y) + xp t₀ * d2P (xp t₀ + y) - d2Cs (xp t₀)) < 0 := by
+  obtain ⟨⟨hD0, hZ0⟩, -⟩ := hfoc.self_of_nhds
+  -- the residual demand `x ↦ p(x + y)` of the foreign firm
+  have hPy : SmoothDemandOn (fun x => P (x + y)) (fun x => dP (x + y)) (fun x => d2P (x + y))
+      {x | x ∈ D ∧ x + y ∈ Z} :=
+    { isOpen := hDo.inter (hP.isOpen.preimage (continuous_id.add continuous_const))
+      convex := hDc.inter (hP.convex.translate_preimage_left y)
+      hasDeriv := fun x hx => by
+        have := (hP.hasDeriv _ hx.2).comp x ((hasDerivAt_id' x).add_const y)
+        rwa [mul_one] at this
+      hasDeriv2 := fun x hx => by
+        have := (hP.hasDeriv2 _ hx.2).comp x ((hasDerivAt_id' x).add_const y)
+        rwa [mul_one] at this }
+  exact equation_7_15_solved hPy (fun x hx => hdC x hx.1) (fun x hx => hsoc x hx.1 hx.2) hfoc
+
+/-- Total sales with constant marginal costs whose sum is any exogenous differentiable path `K(t)`:
+if industry marginal revenue satisfies `3p' + zp'' < 0` on the open interval `Z` and `z(t) ∈ Z`
+solves the summed first-order condition (7.23), `2p(z) + z p'(z) = K(t)`, then
+`dz/dt = K'/(3p' + zp'')`. Neither continuity nor differentiability of `z` is assumed. -/
+theorem cournotIndustry_hasDerivAt {P dP d2P K zp : ℝ → ℝ} {Z : Set ℝ} {t₀ K' : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0)
+    (hK : HasDerivAt K K' t₀)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, zp t ∈ Z ∧ 2 * P (zp t) + zp t * dP (zp t) = K t) :
+    HasDerivAt zp (K' / (3 * dP (zp t₀) + zp t₀ * d2P (zp t₀))) t₀ := by
+  have hd : ∀ z ∈ Z, HasDerivAt (fun z => 2 * P z + z * dP z) (3 * dP z + z * d2P z) z :=
+    fun z hz => (((hP.hasDeriv z hz).const_mul 2).fun_add
+      ((hasDerivAt_id' z).fun_mul (hP.hasDeriv2 z hz))).congr_deriv (by ring)
+  have hz := hfoc.self_of_nhds.1
+  exact TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn (hP.isOpen.mem_nhds hz)
+    (strictAntiOn_of_hasDerivAt_neg hP.convex hd h3) (hfoc.mono fun _ h => h.1)
+    (hfoc.mono fun _ h => h.2) (hd _ hz) hK (h3 _ hz).ne
+
+/-- Feenstra, (7.24a), p. 225, with the differentiability of total sales proved: with constant
+marginal costs, `dz/dt = 1/(3p' + zp'') < 0`. -/
+theorem equation_7_24a_solved {P dP d2P zp : ℝ → ℝ} {Z : Set ℝ} {t₀ c cs : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, zp t ∈ Z ∧ 2 * P (zp t) + zp t * dP (zp t) - (c + (cs + t)) = 0) :
+    HasDerivAt zp (1 / (3 * dP (zp t₀) + zp t₀ * d2P (zp t₀))) t₀ ∧
+      1 / (3 * dP (zp t₀) + zp t₀ * d2P (zp t₀)) < 0 :=
+  ⟨cournotIndustry_hasDerivAt hP h3 (((hasDerivAt_id' t₀).const_add cs).const_add c)
+    (hfoc.mono fun _ h => ⟨h.1, sub_eq_zero.1 h.2⟩), one_div_neg.2 (h3 _ hfoc.self_of_nhds.1)⟩
+
+/-- Feenstra, (7.24b) and (7.25), p. 226, with the differentiability of total sales proved: the
+import price moves by `dp/dt = p'/(3p' + zp'')`, which is below one iff `2p' + zp'' < 0`. -/
+theorem equation_7_24b_solved {P dP d2P zp : ℝ → ℝ} {Z : Set ℝ} {t₀ c cs : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, zp t ∈ Z ∧ 2 * P (zp t) + zp t * dP (zp t) - (c + (cs + t)) = 0) :
+    HasDerivAt (fun t => P (zp t)) (dP (zp t₀) / (3 * dP (zp t₀) + zp t₀ * d2P (zp t₀))) t₀ ∧
+      (dP (zp t₀) / (3 * dP (zp t₀) + zp t₀ * d2P (zp t₀)) < 1 ↔
+        2 * dP (zp t₀) + zp t₀ * d2P (zp t₀) < 0) := by
+  have hz := hfoc.self_of_nhds.1
+  exact ⟨equation_7_24b (hfoc.mono fun _ h => h.2) (equation_7_24a_solved hP h3 hfoc).1
+    (hP.hasDeriv _ hz) (hP.hasDeriv2 _ hz) (h3 _ hz).ne, equation_7_25 (h3 _ hz)⟩
+
+/-- Cournot equilibrium path with constant marginal costs that are any exogenous differentiable
+paths, `k*(t)` for the foreign firm and `k(t)` for the home firm (including tariffs or minus
+subsidies): if `3p' + zp'' < 0` on the open interval `Z`, `p' < 0` at the equilibrium, total sales
+lie in `Z` and both first-order conditions hold near `t₀`, then, with `z' = (k*' + k')/(3p' +
+zp'')`, `x' = [k*' - (p' + xp'') z']/p'` and `y' = [k' - (p' + yp'') z']/p'`. Neither continuity
+nor differentiability of `x`, `y` is assumed. -/
+theorem cournotConstMC_hasDerivAt {P dP d2P ks kh xp yp : ℝ → ℝ} {Z : Set ℝ} {t₀ ks' kh' : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0)
+    (hks : HasDerivAt ks ks' t₀) (hkh : HasDerivAt kh kh' t₀) (hslope : dP (xp t₀ + yp t₀) < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t + yp t ∈ Z ∧
+      P (xp t + yp t) + xp t * dP (xp t + yp t) - ks t = 0 ∧
+      P (xp t + yp t) + yp t * dP (xp t + yp t) - kh t = 0) :
+    ∃ z', z' = (ks' + kh') / (3 * dP (xp t₀ + yp t₀) + (xp t₀ + yp t₀) * d2P (xp t₀ + yp t₀)) ∧
+      HasDerivAt (fun t => xp t + yp t) z' t₀ ∧
+      HasDerivAt xp ((ks' - (dP (xp t₀ + yp t₀) + xp t₀ * d2P (xp t₀ + yp t₀)) * z') /
+        dP (xp t₀ + yp t₀)) t₀ ∧
+      HasDerivAt yp ((kh' - (dP (xp t₀ + yp t₀) + yp t₀ * d2P (xp t₀ + yp t₀)) * z') /
+        dP (xp t₀ + yp t₀)) t₀ := by
+  obtain ⟨hZ0, -, -⟩ := hfoc.self_of_nhds
+  have hz := cournotIndustry_hasDerivAt (zp := fun t => xp t + yp t) hP h3 (hks.fun_add hkh)
+    (hfoc.mono fun t h => ⟨h.1, by linear_combination h.2.1 + h.2.2⟩)
+  set z' := (ks' + kh') / (3 * dP (xp t₀ + yp t₀) + (xp t₀ + yp t₀) * d2P (xp t₀ + yp t₀))
+  have hPz : HasDerivAt (fun t => P (xp t + yp t)) (dP (xp t₀ + yp t₀) * z') t₀ :=
+    (hP.hasDeriv _ hZ0).comp (h := fun t => xp t + yp t) t₀ hz
+  have hdPz : HasDerivAt (fun t => dP (xp t + yp t)) (d2P (xp t₀ + yp t₀) * z') t₀ :=
+    (hP.hasDeriv2 _ hZ0).comp (h := fun t => xp t + yp t) t₀ hz
+  have hne : ∀ᶠ t in 𝓝 t₀, dP (xp t + yp t) ≠ 0 := hdPz.continuousAt.eventually_ne hslope.ne
+  -- one firm's sales, `w = (k - p(z))/p'(z)`
+  have key : ∀ {w k : ℝ → ℝ} {k' : ℝ}, HasDerivAt k k' t₀ →
+      (∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + w t * dP (xp t + yp t) - k t = 0) →
+      HasDerivAt w ((k' - (dP (xp t₀ + yp t₀) + w t₀ * d2P (xp t₀ + yp t₀)) * z') /
+        dP (xp t₀ + yp t₀)) t₀ := by
+    intro w k k' hk hw
+    have h := (hk.fun_sub hPz).fun_div hdPz hslope.ne
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
+    · filter_upwards [hw, hne] with t h1 h2
+      rw [eq_div_iff h2]
+      linarith
+    · have h0 : k t₀ - P (xp t₀ + yp t₀) = w t₀ * dP (xp t₀ + yp t₀) := by
+        linarith [hw.self_of_nhds]
+      rw [h0]
+      have := hslope.ne
+      field_simp
+      ring
+  exact ⟨z', rfl, hz, key hks (hfoc.mono fun _ h => h.2.1), key hkh (hfoc.mono fun _ h => h.2.2)⟩
+
+/-- Existence of the Cournot equilibrium path of `cournotConstMC_hasDerivAt` near an equilibrium
+`(x₀, y₀)` at `t₀`, and its uniqueness among pairs with total sales in `Z`. Only the
+differentiability of `p'` is used, not its continuous differentiability. -/
+theorem cournotConstMC_exists {P dP d2P ks kh : ℝ → ℝ} {Z : Set ℝ} {t₀ ks' kh' x₀ y₀ : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0)
+    (hslope : ∀ z ∈ Z, dP z < 0) (hks : HasDerivAt ks ks' t₀) (hkh : HasDerivAt kh kh' t₀)
+    (hZ0 : x₀ + y₀ ∈ Z) (ha : P (x₀ + y₀) + x₀ * dP (x₀ + y₀) - ks t₀ = 0)
+    (hb : P (x₀ + y₀) + y₀ * dP (x₀ + y₀) - kh t₀ = 0) :
+    ∃ xp yp : ℝ → ℝ, xp t₀ = x₀ ∧ yp t₀ = y₀ ∧
+      (∀ᶠ t in 𝓝 t₀, xp t + yp t ∈ Z ∧
+        P (xp t + yp t) + xp t * dP (xp t + yp t) - ks t = 0 ∧
+        P (xp t + yp t) + yp t * dP (xp t + yp t) - kh t = 0) ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ x y, x + y ∈ Z → P (x + y) + x * dP (x + y) - ks t = 0 →
+        P (x + y) + y * dP (x + y) - kh t = 0 → x = xp t ∧ y = yp t := by
+  have hd : ∀ z ∈ Z, HasDerivAt (fun z => 2 * P z + z * dP z) (3 * dP z + z * d2P z) z :=
+    fun z hz => (((hP.hasDeriv z hz).const_mul 2).fun_add
+      ((hasDerivAt_id' z).fun_mul (hP.hasDeriv2 z hz))).congr_deriv (by ring)
+  obtain ⟨zp, h1, h2, -, h4⟩ := separableAntitonePath_exists hP.isOpen
+    (strictAntiOn_of_hasDerivAt_neg hP.convex hd h3)
+    (fun z hz => (hd z hz).continuousAt.continuousWithinAt) hZ0 (s := fun t => ks t + kh t)
+    (by linear_combination ha + hb) (hd _ hZ0) (h3 _ hZ0).ne (hks.fun_add hkh)
+  have hsum : ∀ t, zp t - (kh t - P (zp t)) / dP (zp t) + (kh t - P (zp t)) / dP (zp t) = zp t :=
+    fun t => by ring
+  have hy0 : (kh t₀ - P (zp t₀)) / dP (zp t₀) = y₀ := by
+    rw [h1, div_eq_iff (hslope _ hZ0).ne]
+    linarith
+  refine ⟨fun t => zp t - (kh t - P (zp t)) / dP (zp t), fun t => (kh t - P (zp t)) / dP (zp t),
+    ?_, hy0, ?_, ?_⟩
+  · simp only [hy0]
+    rw [h1, add_sub_cancel_right]
+  · filter_upwards [h2] with t ht
+    have hne := (hslope _ ht.1).ne
+    have hy : (kh t - P (zp t)) / dP (zp t) * dP (zp t) = kh t - P (zp t) :=
+      div_mul_cancel₀ _ hne
+    simp only [hsum]
+    refine ⟨ht.1, ?_, ?_⟩
+    · linear_combination ht.2 - hy
+    · linear_combination hy
+  · filter_upwards [h4] with t ht x y hz hx hy
+    have e : x + y = zp t := ht _ hz (by linear_combination hx + hy)
+    have hne := (hslope _ hz).ne
+    rw [← e]
+    have hy' : y = (kh t - P (x + y)) / dP (x + y) := by
+      rw [eq_div_iff hne]
+      linarith
+    exact ⟨by rw [← hy']; ring, hy'⟩
+
+/-- Feenstra, pp. 226–227, from primitives and the first-order conditions only: under Cournot
+duopoly with constant marginal costs `c`, `c*`, demand and industry marginal revenue sloping down on
+the range `Z` of total sales (`p' < 0`, `2p' + zp'' < 0`, (7.25)), and `p' + y p'' < 0` at free
+trade, the tariff lowers the foreign price `p - t`, raises home sales, and a small tariff raises
+home welfare. -/
+theorem cournotTariff_small_tariff_gain_solved {V C P dP d2P xp yp : ℝ → ℝ} {Z : Set ℝ}
+    {L c cs : ℝ} (hP : SmoothDemandOn P dP d2P Z) (hslope : ∀ z ∈ Z, dP z < 0)
+    (h725 : ∀ z ∈ Z, 2 * dP z + z * d2P z < 0)
+    (hfoc : ∀ᶠ t in 𝓝 0, xp t + yp t ∈ Z ∧
+      P (xp t + yp t) + xp t * dP (xp t + yp t) - (cs + t) = 0 ∧
+      P (xp t + yp t) + yp t * dP (xp t + yp t) - c = 0)
+    (hC : HasDerivAt C c (yp 0)) (hV : HasDerivAt V (-(xp 0 + yp 0)) (P (xp 0 + yp 0)))
+    (hmr : dP (xp 0 + yp 0) + yp 0 * d2P (xp 0 + yp 0) < 0) (hx0 : 0 < xp 0) (hy0 : 0 < yp 0) :
+    (∃ q < 0, HasDerivAt (fun t => P (xp t + yp t) - t) q 0) ∧ (∃ y' > 0, HasDerivAt yp y' 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ, cournotWelfare V C P xp yp L 0 < cournotWelfare V C P xp yp L t := by
+  have hZ0 := hfoc.self_of_nhds.1
+  obtain ⟨z', -, -, hx, hy⟩ := cournotConstMC_hasDerivAt (ks := fun t => cs + t) (kh := fun _ => c)
+    hP (fun z hz => by linarith [hslope z hz, h725 z hz]) ((hasDerivAt_id' (0 : ℝ)).const_add cs)
+    (hasDerivAt_const 0 c) (hslope _ hZ0) hfoc
+  obtain ⟨h1, h2, h3⟩ := cournotTariff_small_tariff_gain (L := L) (hfoc.mono fun _ h => h.2.1)
+    (hfoc.mono fun _ h => h.2.2) hx hy (hP.hasDeriv _ hZ0) (hP.hasDeriv2 _ hZ0) hC hV
+    (hslope _ hZ0) (h725 _ hZ0) hmr hx0 hy0
+  exact ⟨⟨_, sub_neg.2 h1, ((hP.hasDeriv _ hZ0).comp (h := fun t => xp t + yp t) 0
+    (hx.fun_add hy)).fun_sub (hasDerivAt_id' 0)⟩, ⟨_, h2, hy⟩, h3⟩
+
+/-- Feenstra, pp. 226–227, starting from a free-trade Cournot equilibrium `x₀, y₀ > 0` only: the
+path of tariff equilibria exists near free trade (and is unique with total sales in `Z`), the
+foreign price falls, home sales rise, and a small tariff raises home welfare. -/
+theorem cournotTariff_small_tariff_gain_exists {V C P dP d2P : ℝ → ℝ} {Z : Set ℝ}
+    {L c cs x₀ y₀ : ℝ} (hP : SmoothDemandOn P dP d2P Z) (hslope : ∀ z ∈ Z, dP z < 0)
+    (h725 : ∀ z ∈ Z, 2 * dP z + z * d2P z < 0) (hZ0 : x₀ + y₀ ∈ Z)
+    (ha : P (x₀ + y₀) + x₀ * dP (x₀ + y₀) = cs) (hb : P (x₀ + y₀) + y₀ * dP (x₀ + y₀) = c)
+    (hC : HasDerivAt C c y₀) (hV : HasDerivAt V (-(x₀ + y₀)) (P (x₀ + y₀)))
+    (hmr : dP (x₀ + y₀) + y₀ * d2P (x₀ + y₀) < 0) (hx0 : 0 < x₀) (hy0 : 0 < y₀) :
+    ∃ xp yp : ℝ → ℝ, xp 0 = x₀ ∧ yp 0 = y₀ ∧
+      (∀ᶠ t in 𝓝 0, xp t + yp t ∈ Z ∧
+        P (xp t + yp t) + xp t * dP (xp t + yp t) - (cs + t) = 0 ∧
+        P (xp t + yp t) + yp t * dP (xp t + yp t) - c = 0) ∧
+      (∀ᶠ t in 𝓝 0, ∀ x y, x + y ∈ Z → P (x + y) + x * dP (x + y) - (cs + t) = 0 →
+        P (x + y) + y * dP (x + y) - c = 0 → x = xp t ∧ y = yp t) ∧
+      (∃ q < 0, HasDerivAt (fun t => P (xp t + yp t) - t) q 0) ∧ (∃ y' > 0, HasDerivAt yp y' 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ, cournotWelfare V C P xp yp L 0 < cournotWelfare V C P xp yp L t := by
+  obtain ⟨xp, yp, h1, h2, h3, h4⟩ := cournotConstMC_exists (t₀ := 0) (ks := fun t => cs + t)
+    (kh := fun _ => c) hP (fun z hz => by linarith [hslope z hz, h725 z hz]) hslope
+    ((hasDerivAt_id' (0 : ℝ)).const_add cs) (hasDerivAt_const 0 c) hZ0 (by linarith)
+    (by linarith)
+  subst h1 h2
+  obtain ⟨h5, h6, h7⟩ := cournotTariff_small_tariff_gain_solved (L := L) hP hslope h725 h3 hC hV
+    hmr hx0 hy0
+  exact ⟨xp, yp, rfl, rfl, h3, h4, h5, h6, h7⟩
+
+/-- Feenstra, Problem 7.4(b), p. 251, with constant marginal costs, from primitives and the
+first-order conditions only: under the demand conditions of `cournotTariff_small_tariff_gain_solved`
+(at any tariff `t₀`) and `y > 0`, home profits `y p - C(y)` rise with the tariff. -/
+theorem problem_7_4_b_constMC_solved {C P dP d2P xp yp : ℝ → ℝ} {Z : Set ℝ} {t₀ c cs : ℝ}
+    (hP : SmoothDemandOn P dP d2P Z) (hslope : ∀ z ∈ Z, dP z < 0)
+    (h725 : ∀ z ∈ Z, 2 * dP z + z * d2P z < 0)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, xp t + yp t ∈ Z ∧
+      P (xp t + yp t) + xp t * dP (xp t + yp t) - (cs + t) = 0 ∧
+      P (xp t + yp t) + yp t * dP (xp t + yp t) - c = 0)
+    (hC : HasDerivAt C c (yp t₀)) (hmr : dP (xp t₀ + yp t₀) + yp t₀ * d2P (xp t₀ + yp t₀) < 0)
+    (hy0 : 0 < yp t₀) :
+    ∃ v > 0, HasDerivAt (fun t => cournotHomeProfit P C (xp t) (yp t)) v t₀ := by
+  obtain ⟨hZ0, -, hb0⟩ := hfoc.self_of_nhds
+  have h3 : ∀ z ∈ Z, 3 * dP z + z * d2P z < 0 := fun z hz => by linarith [hslope z hz, h725 z hz]
+  obtain ⟨z', hz', -, hx, hy⟩ := cournotConstMC_hasDerivAt (ks := fun t => cs + t)
+    (kh := fun _ => c) hP h3 ((hasDerivAt_id' t₀).const_add cs)
+    (hasDerivAt_const t₀ c) (hslope _ hZ0) hfoc
+  obtain ⟨h1, h2⟩ := problem_7_4_b hx hy (hP.hasDeriv _ hZ0) hC hb0
+  refine ⟨_, h2 hy0 (hslope _ hZ0) ?_, h1⟩
+  have hs := hslope _ hZ0
+  have h3' := h3 _ hZ0
+  set p' := dP (xp t₀ + yp t₀)
+  set p'' := d2P (xp t₀ + yp t₀)
+  refine div_neg_of_pos_of_neg ?_ hs
+  have e : 1 - (p' + xp t₀ * p'') * z' =
+      (2 * p' + yp t₀ * p'') / (3 * p' + (xp t₀ + yp t₀) * p'') := by
+    rw [hz', add_zero, eq_div_iff h3'.ne, sub_mul, mul_one_div, div_mul_cancel₀ _ h3'.ne]
+    ring
+  rw [e]
+  exact div_pos_of_neg_of_neg (by linarith) h3'
+
+/-- The first-order conditions (7.22a,b) as functions of `(x, y)`: their derivatives have the
+entries `π*ₓₓ`, `π*ₓᵧ` and `π_yx`, `π_yy` of `cournotTariff_partials`. -/
+theorem cournot_marginalProfit_hasFDerivAt {P dP dCs dC : ℝ → ℝ} {x y p'' cs'' c'' : ℝ}
+    (hP : HasDerivAt P (dP (x + y)) (x + y)) (hdP : HasDerivAt dP p'' (x + y))
+    (hdCs : HasDerivAt dCs cs'' x) (hdC : HasDerivAt dC c'' y) :
+    HasFDerivAt (fun v : ℝ × ℝ => P (v.1 + v.2) + v.1 * dP (v.1 + v.2) - dCs v.1)
+        ((2 * dP (x + y) + x * p'' - cs'') • ContinuousLinearMap.fst ℝ ℝ ℝ +
+          (dP (x + y) + x * p'') • ContinuousLinearMap.snd ℝ ℝ ℝ) (x, y) ∧
+      HasFDerivAt (fun v : ℝ × ℝ => P (v.1 + v.2) + v.2 * dP (v.1 + v.2) - dC v.2)
+        ((dP (x + y) + y * p'') • ContinuousLinearMap.fst ℝ ℝ ℝ +
+          (2 * dP (x + y) + y * p'' - c'') • ContinuousLinearMap.snd ℝ ℝ ℝ) (x, y) := by
+  have h1 : HasFDerivAt (fun v : ℝ × ℝ => v.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (x, y) :=
+    hasFDerivAt_fst
+  have h2 : HasFDerivAt (fun v : ℝ × ℝ => v.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (x, y) :=
+    hasFDerivAt_snd
+  have hz := h1.fun_add h2
+  have hPz := hP.comp_hasFDerivAt (x, y) hz
+  have hdPz := hdP.comp_hasFDerivAt (x, y) hz
+  constructor
+  · refine ((hPz.fun_add (h1.fun_mul hdPz)).fun_sub
+      (hdCs.comp_hasFDerivAt (x, y) h1)).congr_fderiv ?_
+    ext
+    · simp
+      ring
+    · simp
+  · refine ((hPz.fun_add (h2.fun_mul hdPz)).fun_sub
+      (hdC.comp_hasFDerivAt (x, y) h2)).congr_fderiv ?_
+    ext
+    · simp
+    · simp
+      ring
+
+/-- Cournot equilibrium path with general costs and exogenous differentiable shifters `s₁(t)`,
+`s₂(t)` of the foreign and home marginal cost: if the path `(x(t), y(t))` is continuous at `t₀`,
+solves both first-order conditions near `t₀`, and `Δ = π*ₓₓπ_yy - π*ₓᵧπ_yx ≠ 0`, then it is
+differentiable at `t₀` with `x' = (π_yy s₁' - π*ₓᵧ s₂')/Δ` and `y' = (π*ₓₓ s₂' - π_yx s₁')/Δ`. -/
+theorem cournotPath_hasDerivAt {P dP dCs dC s₁ s₂ xp yp : ℝ → ℝ} {t₀ s₁' s₂' p'' cs'' c'' : ℝ}
+    (hP : HasDerivAt P (dP (xp t₀ + yp t₀)) (xp t₀ + yp t₀))
+    (hdP : HasDerivAt dP p'' (xp t₀ + yp t₀)) (hdCs : HasDerivAt dCs cs'' (xp t₀))
+    (hdC : HasDerivAt dC c'' (yp t₀)) (hs₁ : HasDerivAt s₁ s₁' t₀) (hs₂ : HasDerivAt s₂ s₂' t₀)
+    (hΔ : (2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'') *
+        (2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') -
+      (dP (xp t₀ + yp t₀) + xp t₀ * p'') * (dP (xp t₀ + yp t₀) + yp t₀ * p'') ≠ 0)
+    (hx : ContinuousAt xp t₀) (hy : ContinuousAt yp t₀)
+    (hfa : ∀ᶠ t in 𝓝 t₀,
+      P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + s₁ t) = 0)
+    (hfb : ∀ᶠ t in 𝓝 t₀,
+      P (xp t + yp t) + yp t * dP (xp t + yp t) - (dC (yp t) + s₂ t) = 0) :
+    HasDerivAt xp (((2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') * s₁' -
+        (dP (xp t₀ + yp t₀) + xp t₀ * p'') * s₂') /
+      ((2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'') *
+        (2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') -
+      (dP (xp t₀ + yp t₀) + xp t₀ * p'') * (dP (xp t₀ + yp t₀) + yp t₀ * p''))) t₀ ∧
+    HasDerivAt yp (((2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'') * s₂' -
+        (dP (xp t₀ + yp t₀) + yp t₀ * p'') * s₁') /
+      ((2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'') *
+        (2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') -
+      (dP (xp t₀ + yp t₀) + xp t₀ * p'') * (dP (xp t₀ + yp t₀) + yp t₀ * p''))) t₀ := by
+  obtain ⟨h1, h2⟩ := cournot_marginalProfit_hasFDerivAt hP hdP hdCs hdC
+  exact TwoSectorModels.separablePair_hasDerivAt h1 h2 hs₁ hs₂ hΔ hx hy
+    (hfa.mono fun t h => by linear_combination h) (hfb.mono fun t h => by linear_combination h)
+
+/-- Existence of the Cournot equilibrium path with general costs (implicit function theorem): if
+`p`, `p'`, `C*'`, `C'` are continuously differentiable at an equilibrium `(x₀, y₀)` at `t₀` with `Δ
+≠ 0`, there is a path of equilibria through `(x₀, y₀)`, differentiable at `t₀` with the derivatives
+of `cournotPath_hasDerivAt`, and near `(t₀, x₀, y₀)` there are no other equilibria. The shifters
+need only be differentiable at `t₀`. -/
+theorem cournotPath_exists {P dP dCs dC s₁ s₂ : ℝ → ℝ} {t₀ s₁' s₂' p'' cs'' c'' x₀ y₀ : ℝ}
+    (hPC : ContDiffAt ℝ 1 P (x₀ + y₀)) (hdPC : ContDiffAt ℝ 1 dP (x₀ + y₀))
+    (hdCsC : ContDiffAt ℝ 1 dCs x₀) (hdCC : ContDiffAt ℝ 1 dC y₀)
+    (hP : HasDerivAt P (dP (x₀ + y₀)) (x₀ + y₀)) (hdP : HasDerivAt dP p'' (x₀ + y₀))
+    (hdCs : HasDerivAt dCs cs'' x₀) (hdC : HasDerivAt dC c'' y₀)
+    (hs₁ : HasDerivAt s₁ s₁' t₀) (hs₂ : HasDerivAt s₂ s₂' t₀)
+    (hΔ : (2 * dP (x₀ + y₀) + x₀ * p'' - cs'') * (2 * dP (x₀ + y₀) + y₀ * p'' - c'') -
+      (dP (x₀ + y₀) + x₀ * p'') * (dP (x₀ + y₀) + y₀ * p'') ≠ 0)
+    (ha : P (x₀ + y₀) + x₀ * dP (x₀ + y₀) - (dCs x₀ + s₁ t₀) = 0)
+    (hb : P (x₀ + y₀) + y₀ * dP (x₀ + y₀) - (dC y₀ + s₂ t₀) = 0) :
+    ∃ xp yp : ℝ → ℝ, xp t₀ = x₀ ∧ yp t₀ = y₀ ∧ ContinuousAt xp t₀ ∧ ContinuousAt yp t₀ ∧
+      (∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + s₁ t) = 0 ∧
+        P (xp t + yp t) + yp t * dP (xp t + yp t) - (dC (yp t) + s₂ t) = 0) ∧
+      ∀ᶠ v : ℝ × ℝ × ℝ in 𝓝 (t₀, x₀, y₀),
+        (P (v.2.1 + v.2.2) + v.2.1 * dP (v.2.1 + v.2.2) - (dCs v.2.1 + s₁ v.1) = 0 ∧
+          P (v.2.1 + v.2.2) + v.2.2 * dP (v.2.1 + v.2.2) - (dC v.2.2 + s₂ v.1) = 0) ↔
+        v.2 = (xp v.1, yp v.1) := by
+  obtain ⟨h1, h2⟩ := cournot_marginalProfit_hasFDerivAt hP hdP hdCs hdC
+  have hz : ContDiffAt ℝ 1 (fun v : ℝ × ℝ => v.1 + v.2) (x₀, y₀) :=
+    contDiffAt_fst.add contDiffAt_snd
+  have hPz := ContDiffAt.comp (x₀, y₀) (g := P) hPC hz
+  have hdPz := ContDiffAt.comp (x₀, y₀) (g := dP) hdPC hz
+  obtain ⟨X, Y, hX0, hY0, hXC, hYC, -, -, hsol, hiff⟩ := TwoSectorModels.separablePair_exists
+    one_ne_zero (s₀ := (s₁ t₀, s₂ t₀))
+    (φ₁ := fun v : ℝ × ℝ => P (v.1 + v.2) + v.1 * dP (v.1 + v.2) - dCs v.1)
+    (φ₂ := fun v : ℝ × ℝ => P (v.1 + v.2) + v.2 * dP (v.1 + v.2) - dC v.2)
+    ((hPz.add (contDiffAt_fst.mul hdPz)).sub (ContDiffAt.comp (x₀, y₀) (g := dCs) hdCsC
+      contDiffAt_fst))
+    ((hPz.add (contDiffAt_snd.mul hdPz)).sub (ContDiffAt.comp (x₀, y₀) (g := dC) hdCC
+      contDiffAt_snd)) h1 h2 (by linear_combination ha) (by linear_combination hb) hΔ
+  have hs : ContinuousAt (fun t => (s₁ t, s₂ t)) t₀ := hs₁.continuousAt.prodMk hs₂.continuousAt
+  refine ⟨fun t => X (s₁ t, s₂ t), fun t => Y (s₁ t, s₂ t), hX0, hY0,
+    ContinuousAt.comp (g := X) hXC.continuousAt hs, ContinuousAt.comp (g := Y) hYC.continuousAt hs,
+    ?_, ?_⟩
+  · filter_upwards [hs.eventually hsol] with t ht
+    exact ⟨by linear_combination ht.1, by linear_combination ht.2⟩
+  · have hc : ContinuousAt (fun v : ℝ × ℝ × ℝ => ((s₁ v.1, s₂ v.1), v.2)) (t₀, x₀, y₀) :=
+      (ContinuousAt.comp (g := fun t => (s₁ t, s₂ t)) hs continuousAt_fst).prodMk continuousAt_snd
+    filter_upwards [hc.eventually hiff] with v hv
+    rw [← hv]
+    constructor
+    · rintro ⟨k1, k2⟩
+      exact ⟨by linear_combination k1, by linear_combination k2⟩
+    · rintro ⟨k1, k2⟩
+      exact ⟨by linear_combination k1, by linear_combination k2⟩
+
+/-- Feenstra, p. 225 (movement from C to D) and Problem 7.4(a), with general costs and the path's
+differentiability proved: along a continuous path of Cournot equilibria with `π_yy < 0` and
+stability `Δ > 0`, `dx/dt = π_yy/Δ < 0`, and `dy/dt = -π_yx/Δ` is positive iff `p' + y p'' < 0`. -/
+theorem cournotTariff_totalDiff_solved {P dP dCs dC xp yp : ℝ → ℝ}
+    {t₀ p'' cs'' c'' sxx sxy syx syy : ℝ}
+    (hfa : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + t) = 0)
+    (hfb : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + yp t * dP (xp t + yp t) - dC (yp t) = 0)
+    (hx : ContinuousAt xp t₀) (hy : ContinuousAt yp t₀)
+    (hP : HasDerivAt P (dP (xp t₀ + yp t₀)) (xp t₀ + yp t₀))
+    (hdP : HasDerivAt dP p'' (xp t₀ + yp t₀)) (hdCs : HasDerivAt dCs cs'' (xp t₀))
+    (hdC : HasDerivAt dC c'' (yp t₀))
+    (hsxx : sxx = 2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'')
+    (hsxy : sxy = dP (xp t₀ + yp t₀) + xp t₀ * p'')
+    (hsyx : syx = dP (xp t₀ + yp t₀) + yp t₀ * p'')
+    (hsyy : syy = 2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') (hsoc : syy < 0)
+    (hΔ : 0 < sxx * syy - sxy * syx) :
+    HasDerivAt xp (syy / (sxx * syy - sxy * syx)) t₀ ∧ syy / (sxx * syy - sxy * syx) < 0 ∧
+      HasDerivAt yp (-syx / (sxx * syy - sxy * syx)) t₀ ∧
+      (0 < -syx / (sxx * syy - sxy * syx) ↔ syx < 0) := by
+  have h := cournotPath_hasDerivAt (s₁ := fun t => t) (s₂ := fun _ => 0) hP hdP hdCs hdC
+    (hasDerivAt_id' t₀) (hasDerivAt_const t₀ 0)
+    (by rw [← hsxx, ← hsxy, ← hsyx, ← hsyy]; exact hΔ.ne') hx hy hfa
+    (hfb.mono fun t h => by linear_combination h)
+  rw [← hsxx, ← hsxy, ← hsyx, ← hsyy] at h
+  exact ⟨h.1.congr_deriv (by ring), div_neg_of_neg_of_pos hsoc hΔ, h.2.congr_deriv (by ring),
+    problem_7_4_a rfl hΔ⟩
+
+/-- Feenstra, p. 225, starting from one Cournot equilibrium `(x₀, y₀)` at the tariff `t₀`, general
+costs: with `p`, `p'`, `C*'`, `C'` continuously differentiable there, `π_yy < 0` and stability
+`Δ > 0`, a path of equilibria exists near `t₀`, is locally unique, and has the comparative statics
+of `cournotTariff_totalDiff_solved`. -/
+theorem cournotTariff_totalDiff_exists {P dP dCs dC : ℝ → ℝ}
+    {t₀ p'' cs'' c'' x₀ y₀ sxx sxy syx syy : ℝ}
+    (hPC : ContDiffAt ℝ 1 P (x₀ + y₀)) (hdPC : ContDiffAt ℝ 1 dP (x₀ + y₀))
+    (hdCsC : ContDiffAt ℝ 1 dCs x₀) (hdCC : ContDiffAt ℝ 1 dC y₀)
+    (hP : HasDerivAt P (dP (x₀ + y₀)) (x₀ + y₀)) (hdP : HasDerivAt dP p'' (x₀ + y₀))
+    (hdCs : HasDerivAt dCs cs'' x₀) (hdC : HasDerivAt dC c'' y₀)
+    (ha : P (x₀ + y₀) + x₀ * dP (x₀ + y₀) - (dCs x₀ + t₀) = 0)
+    (hb : P (x₀ + y₀) + y₀ * dP (x₀ + y₀) - dC y₀ = 0)
+    (hsxx : sxx = 2 * dP (x₀ + y₀) + x₀ * p'' - cs'') (hsxy : sxy = dP (x₀ + y₀) + x₀ * p'')
+    (hsyx : syx = dP (x₀ + y₀) + y₀ * p'') (hsyy : syy = 2 * dP (x₀ + y₀) + y₀ * p'' - c'')
+    (hsoc : syy < 0) (hΔ : 0 < sxx * syy - sxy * syx) :
+    ∃ xp yp : ℝ → ℝ, xp t₀ = x₀ ∧ yp t₀ = y₀ ∧
+      (∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + t) = 0 ∧
+        P (xp t + yp t) + yp t * dP (xp t + yp t) - dC (yp t) = 0) ∧
+      (∀ᶠ v : ℝ × ℝ × ℝ in 𝓝 (t₀, x₀, y₀),
+        (P (v.2.1 + v.2.2) + v.2.1 * dP (v.2.1 + v.2.2) - (dCs v.2.1 + v.1) = 0 ∧
+          P (v.2.1 + v.2.2) + v.2.2 * dP (v.2.1 + v.2.2) - dC v.2.2 = 0) ↔
+        v.2 = (xp v.1, yp v.1)) ∧
+      HasDerivAt xp (syy / (sxx * syy - sxy * syx)) t₀ ∧ syy / (sxx * syy - sxy * syx) < 0 ∧
+      HasDerivAt yp (-syx / (sxx * syy - sxy * syx)) t₀ := by
+  obtain ⟨xp, yp, h1, h2, h3, h4, h5, h6⟩ := cournotPath_exists (s₁ := fun t => t)
+    (s₂ := fun _ => 0) hPC hdPC hdCsC hdCC hP hdP hdCs hdC (hasDerivAt_id' t₀)
+    (hasDerivAt_const t₀ 0) (by rw [← hsxx, ← hsxy, ← hsyx, ← hsyy]; exact hΔ.ne') ha
+    (by linear_combination hb)
+  simp only [add_zero] at h5 h6
+  subst h1 h2
+  obtain ⟨k1, k2, k3, -⟩ := cournotTariff_totalDiff_solved (h5.mono fun _ h => h.1)
+    (h5.mono fun _ h => h.2) h3 h4 hP hdP hdCs hdC hsxx hsxy hsyx hsyy hsoc hΔ
+  exact ⟨xp, yp, rfl, rfl, h5, h6, k1, k2, k3⟩
+
+/-- Feenstra, (7.3′), p. 227, with general costs and the path's differentiability proved: along a
+continuous path of Cournot equilibria with `Δ > 0`, `π_yy < 0`,
+`dW/dt = t x' - x (p'(x' + y') - 1) + [p - C'(y)] y'` with `x' = π_yy/Δ`, `y' = -π_yx/Δ`. -/
+theorem equation_7_3_prime_solved {V C P dP dCs dC xp yp : ℝ → ℝ}
+    {L t₀ p'' cs'' c'' sxx sxy syx syy : ℝ}
+    (hfa : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + t) = 0)
+    (hfb : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + yp t * dP (xp t + yp t) - dC (yp t) = 0)
+    (hx : ContinuousAt xp t₀) (hy : ContinuousAt yp t₀)
+    (hP : HasDerivAt P (dP (xp t₀ + yp t₀)) (xp t₀ + yp t₀))
+    (hdP : HasDerivAt dP p'' (xp t₀ + yp t₀)) (hdCs : HasDerivAt dCs cs'' (xp t₀))
+    (hC : HasDerivAt C (dC (yp t₀)) (yp t₀)) (hdC : HasDerivAt dC c'' (yp t₀))
+    (hV : HasDerivAt V (-(xp t₀ + yp t₀)) (P (xp t₀ + yp t₀)))
+    (hsxx : sxx = 2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'')
+    (hsxy : sxy = dP (xp t₀ + yp t₀) + xp t₀ * p'')
+    (hsyx : syx = dP (xp t₀ + yp t₀) + yp t₀ * p'')
+    (hsyy : syy = 2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') (hsoc : syy < 0)
+    (hΔ : 0 < sxx * syy - sxy * syx) :
+    HasDerivAt (cournotWelfare V C P xp yp L)
+      (t₀ * (syy / (sxx * syy - sxy * syx)) -
+        xp t₀ * (dP (xp t₀ + yp t₀) * (syy / (sxx * syy - sxy * syx) +
+          -syx / (sxx * syy - sxy * syx)) - 1) +
+        (P (xp t₀ + yp t₀) - dC (yp t₀)) * (-syx / (sxx * syy - sxy * syx))) t₀ := by
+  obtain ⟨h1, -, h2, -⟩ := cournotTariff_totalDiff_solved hfa hfb hx hy hP hdP hdCs hdC hsxx hsxy
+    hsyx hsyy hsoc hΔ
+  exact equation_7_3_prime hV h1 h2 hP hC
+
+/-- Feenstra, Problem 7.4(b), p. 251 (and p. 227), with general costs and the path's
+differentiability proved: along a continuous path of Cournot equilibria with `π_yy < 0`, stability
+`Δ > 0`, `y > 0` and `p' < 0`, home profits rise, `dπ/dt = y p' π_yy/Δ > 0`. -/
+theorem problem_7_4_b_solved {C P dP dCs dC xp yp : ℝ → ℝ}
+    {t₀ p'' cs'' c'' sxx sxy syx syy : ℝ}
+    (hfa : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + xp t * dP (xp t + yp t) - (dCs (xp t) + t) = 0)
+    (hfb : ∀ᶠ t in 𝓝 t₀, P (xp t + yp t) + yp t * dP (xp t + yp t) - dC (yp t) = 0)
+    (hx : ContinuousAt xp t₀) (hy : ContinuousAt yp t₀)
+    (hP : HasDerivAt P (dP (xp t₀ + yp t₀)) (xp t₀ + yp t₀))
+    (hdP : HasDerivAt dP p'' (xp t₀ + yp t₀)) (hdCs : HasDerivAt dCs cs'' (xp t₀))
+    (hC : HasDerivAt C (dC (yp t₀)) (yp t₀)) (hdC : HasDerivAt dC c'' (yp t₀))
+    (hsxx : sxx = 2 * dP (xp t₀ + yp t₀) + xp t₀ * p'' - cs'')
+    (hsxy : sxy = dP (xp t₀ + yp t₀) + xp t₀ * p'')
+    (hsyx : syx = dP (xp t₀ + yp t₀) + yp t₀ * p'')
+    (hsyy : syy = 2 * dP (xp t₀ + yp t₀) + yp t₀ * p'' - c'') (hsoc : syy < 0)
+    (hΔ : 0 < sxx * syy - sxy * syx) (hy0 : 0 < yp t₀) (hslope : dP (xp t₀ + yp t₀) < 0) :
+    HasDerivAt (fun t => cournotHomeProfit P C (xp t) (yp t))
+        (yp t₀ * dP (xp t₀ + yp t₀) * (syy / (sxx * syy - sxy * syx))) t₀ ∧
+      0 < yp t₀ * dP (xp t₀ + yp t₀) * (syy / (sxx * syy - sxy * syx)) := by
+  obtain ⟨h1, h2, h3, -⟩ := cournotTariff_totalDiff_solved hfa hfb hx hy hP hdP hdCs hdC hsxx hsxy
+    hsyx hsyy hsoc hΔ
+  obtain ⟨k1, k2⟩ := problem_7_4_b h1 h3 hP hC hfb.self_of_nhds
+  exact ⟨k1, k2 hy0 hslope h2⟩
+
+/-- Feenstra, pp. 226–227, an instance of `cournotTariff_small_tariff_gain_exists`: inverse demand
+`p(z) = 10 - z` on `z > 0`, marginal costs `1`, free-trade equilibrium `x = y = 3`. -/
+theorem cournotTariff_small_tariff_gain_exists_example (L : ℝ) :
+    ∃ xp yp : ℝ → ℝ, xp 0 = 3 ∧ yp 0 = 3 ∧
+      (∀ᶠ t in 𝓝 0, 0 < xp t + yp t ∧
+        10 - 1 * (xp t + yp t) + xp t * (-1) - (1 + t) = 0 ∧
+        10 - 1 * (xp t + yp t) + yp t * (-1) - 1 = 0) ∧
+      ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
+        cournotWelfare (fun p => (10 - p) ^ 2 / 2) (fun y => y) (fun z => 10 - 1 * z) xp yp L 0 <
+          cournotWelfare (fun p => (10 - p) ^ 2 / 2) (fun y => y) (fun z => 10 - 1 * z) xp yp L
+            t := by
+  have hV : HasDerivAt (fun p : ℝ => (10 - p) ^ 2 / 2) (-(3 + 3)) (10 - 1 * (3 + 3)) := by
+    refine ((((hasDerivAt_id' (10 - 1 * (3 + 3) : ℝ)).const_sub 10).pow 2).div_const
+      2).congr_deriv ?_
+    norm_num
+  obtain ⟨xp, yp, h1, h2, h3, -, -, -, h4⟩ := cournotTariff_small_tariff_gain_exists (L := L)
+    (C := fun y => y) (c := 1) (cs := 1) (smoothDemandOn_linear 10 1 isOpen_Ioi (convex_Ioi 0))
+    (fun _ _ => by norm_num) (fun _ _ => by norm_num) (show (3 + 3 : ℝ) ∈ Ioi 0 by norm_num)
+    (by norm_num) (by norm_num) (hasDerivAt_id' _) hV (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨xp, yp, h1, h2, h3, h4⟩
+
+/-- Feenstra, p. 225, an instance of `cournotTariff_totalDiff_exists` with increasing marginal
+costs: inverse demand `p(z) = 10 - z`, costs `x²/2` and `y²/2`, free-trade equilibrium `x = y =
+5/2`; the responses to the tariff are `dx/dt = -3/8` and `dy/dt = 1/8`. -/
+theorem cournotTariff_totalDiff_exists_example :
+    ∃ xp yp : ℝ → ℝ, xp 0 = 5 / 2 ∧ yp 0 = 5 / 2 ∧
+      (∀ᶠ t in 𝓝 0, 10 - (xp t + yp t) + xp t * (-1) - (xp t + t) = 0 ∧
+        10 - (xp t + yp t) + yp t * (-1) - yp t = 0) ∧
+      HasDerivAt xp (-3 / 8) 0 ∧ HasDerivAt yp (1 / 8) 0 := by
+  obtain ⟨xp, yp, h1, h2, h3, -, h4, -, h5⟩ := cournotTariff_totalDiff_exists (t₀ := 0)
+    (P := fun z => 10 - z) (dP := fun _ => -1) (dCs := fun x => x) (dC := fun y => y)
+    (x₀ := 5 / 2) (y₀ := 5 / 2) (p'' := 0) (cs'' := 1) (c'' := 1) (sxx := -3) (sxy := -1)
+    (syx := -1) (syy := -3) (contDiffAt_const.sub contDiffAt_id) contDiffAt_const contDiffAt_id
+    contDiffAt_id ((hasDerivAt_id' _).const_sub 10) (hasDerivAt_const _ _) (hasDerivAt_id' _)
+    (hasDerivAt_id' _) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨xp, yp, h1, h2, h3, h4.congr_deriv (by norm_num), h5.congr_deriv (by norm_num)⟩
+
+end Feenstra.TariffsDumping
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Bertrand duopoly: equilibrium paths without assuming differentiability
+(Feenstra, Ch. 7, pp. 228–233; Problems 7.6–7.8)
+
+The comparative statics of `BertrandDuopoly` with the differentiability (and continuity) of the
+reaction curves and of the equilibrium prices `(p(τ), q(τ))` proved from primitives. The primitives
+are the elasticities `η*(p/q)`, `η(q/p)`, each above one and nondecreasing on an open set of price
+ratios (`ElasticDemandOn`) and differentiable at the equilibrium ratio; the equilibrium condition is
+that prices solve the first-order conditions (7.28a,b) near the point.
+
+* One firm: `bertrandReaction_hasDerivAt` (rival's price and marginal cost any exogenous paths),
+  `problem_7_6_a_foreign_solved`, `problem_7_6_a_home_solved`, `problem_7_6_b_solved`,
+  `problem_7_7_b_solved`; in the form of marginal profits, `bertrand_reaction_slope_sign_solved`.
+* Equilibrium: dividing the two first-order conditions gives one strictly monotone equation in
+  `u = p/q`, `bertrand_ratio_strictMonoOn`; hence `bertrandPath_hasDerivAt` and
+  `bertrandPath_exists` for any exogenous marginal-cost paths `a(t)`, `b(t)` (tariffs, subsidies,
+  exchange rates). No Jacobian or stability condition has to be assumed.
+* `problem_7_6_c_solved`, `bertrand_footnote_8_solved`, `bertrand_tariff_termsOfTrade_solved`,
+  `equation_7_30_solved`, `bertrand_constElasticity_noTermsOfTrade_solved`, `problem_7_8_solved`.
+* Welfare: `equation_7_31_solved`, `bertrand_small_tariff_gain_solved`, and
+  `bertrand_small_tariff_gain_exists` from a free-trade equilibrium only. Non-falling home output is
+  derived from the elasticity condition of Problem 7.7(b), and `q > C'` from (7.28b).
+* `bertrand_ces_example`: demands from a constant-elasticity-of-substitution price index with
+  substitution elasticity `2`; every hypothesis of the welfare result and of Problem 7.8 holds.
+-/
+
+namespace Feenstra.TariffsDumping
+
+open Filter Topology Set
+
+/-- An elasticity of demand `η`, as a function of the relative price of the good, that is above one
+and nondecreasing on an open set `U` of positive relative prices. -/
+structure ElasticDemandOn (η : ℝ → ℝ) (U : Set ℝ) : Prop where
+  isOpen : IsOpen U
+  pos : ∀ u ∈ U, 0 < u
+  gt_one : ∀ u ∈ U, 1 < η u
+  mono : MonotoneOn η U
+
+/-- The factor `1 - 1/η` lies in `(0, 1)` when `η > 1`. -/
+theorem bertrand_markup_pos {η : ℝ} (h : 1 < η) : 0 < 1 - 1 / η := by
+  rw [sub_pos, div_lt_one (by linarith)]
+  exact h
+
+/-- `1 - 1/η` is nondecreasing in `η` for `η > 1`. -/
+theorem bertrand_markup_mono {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) : 1 - 1 / a ≤ 1 - 1 / b := by
+  have : 1 / b ≤ 1 / a := one_div_le_one_div_of_le (by linarith) hab
+  linarith
+
+/-- `u (1 - 1/η(u))` is strictly increasing on `U`. -/
+theorem bertrand_marginalRevenue_strictMonoOn {η : ℝ → ℝ} {U : Set ℝ} (H : ElasticDemandOn η U) :
+    StrictMonoOn (fun u => u * (1 - 1 / η u)) U := by
+  intro a ha b hb hab
+  have h1 := bertrand_markup_pos (H.gt_one a ha)
+  have h2 := bertrand_markup_mono (H.gt_one a ha) (H.mono ha hb hab.le)
+  have h3 := H.pos b hb
+  simp only
+  nlinarith
+
+/-- The derivative of the markup factor `1 - 1/η(u)` is `η'/η²`. -/
+theorem bertrand_markup_hasDerivAt {η : ℝ → ℝ} {e' u : ℝ} (hη : HasDerivAt η e' u)
+    (h0 : η u ≠ 0) : HasDerivAt (fun u => 1 - 1 / η u) (e' / η u ^ 2) u := by
+  refine ((hη.fun_inv h0).const_sub 1 |>.congr_of_eventuallyEq
+    (Eventually.of_forall fun x => by simp only [one_div])).congr_deriv ?_
+  ring
+
+/-- Reaction of a Bertrand firm along exogenous differentiable paths of its rival's price `q(t)` and
+of its own tariff-inclusive marginal cost `a(t)`: if `r(t)` solves `r(1 - 1/η(r/q)) = a` near `t₀`
+with `r/q` in the set `U` where `η` is above one and nondecreasing, then `r` is differentiable at
+`t₀`, with `r' = [a' + B r q'/q]/(A + B)`, `A = 1 - 1/η`, `B = (r/q) η'/η²`. Neither continuity nor
+differentiability of `r` is assumed. -/
+theorem bertrandReaction_hasDerivAt {η a q r : ℝ → ℝ} {U : Set ℝ} {t₀ a' q' e' A B : ℝ}
+    (H : ElasticDemandOn η U) (ha : HasDerivAt a a' t₀) (hq : HasDerivAt q q' t₀)
+    (hq0 : 0 < q t₀)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, r t / q t ∈ U ∧ r t * (1 - 1 / η (r t / q t)) = a t)
+    (hη : HasDerivAt η e' (r t₀ / q t₀)) (he : 0 ≤ e') (hA : A = 1 - 1 / η (r t₀ / q t₀))
+    (hB : B = r t₀ / q t₀ * e' / η (r t₀ / q t₀) ^ 2) :
+    HasDerivAt r ((a' + B * r t₀ * (q' / q t₀)) / (A + B)) t₀ := by
+  have hU := hfoc.self_of_nhds.1
+  have hη1 := H.gt_one _ hU
+  have hη0 : η (r t₀ / q t₀) ≠ 0 := by linarith
+  have hu0 := H.pos _ hU
+  have hA0 : 0 < A := hA ▸ bertrand_markup_pos hη1
+  have hB0 : 0 ≤ B := by rw [hB]; positivity
+  have hqne : ∀ᶠ t in 𝓝 t₀, q t ≠ 0 := hq.continuousAt.eventually_ne hq0.ne'
+  have hφ := (hasDerivAt_id' (r t₀ / q t₀)).fun_mul (bertrand_markup_hasDerivAt hη hη0)
+  have hne : 1 * (1 - 1 / η (r t₀ / q t₀)) + r t₀ / q t₀ * (e' / η (r t₀ / q t₀) ^ 2) ≠ 0 := by
+    have : 1 * (1 - 1 / η (r t₀ / q t₀)) + r t₀ / q t₀ * (e' / η (r t₀ / q t₀) ^ 2) = A + B := by
+      rw [hA, hB]
+      ring
+    rw [this]
+    linarith
+  have hu := TwoSectorModels.separablePath_hasDerivAt_of_strictMonoOn (x := fun t => r t / q t)
+    (H.isOpen.mem_nhds hU) (bertrand_marginalRevenue_strictMonoOn H) (hfoc.mono fun _ h => h.1)
+    (s := fun t => a t / q t)
+    (by
+      filter_upwards [hfoc] with t h
+      rw [← h.2]
+      ring) hφ (ha.fun_div hq hq0.ne') hne
+  have hr : HasDerivAt r _ t₀ := (hu.fun_mul hq).congr_of_eventuallyEq
+    (by filter_upwards [hqne] with t ht using (div_mul_cancel₀ _ ht).symm)
+  have h := (bertrand_foc_hasDerivAt hr hq hη hq0.ne' hη0).unique
+    (ha.congr_of_eventuallyEq (hfoc.mono fun _ h => h.2))
+  refine hr.congr_deriv ?_
+  generalize (_ : ℝ) * q t₀ + r t₀ / q t₀ * q' = r' at h ⊢
+  rw [eq_div_iff (by linarith), ← h, hA, hB]
+  have := hq0.ne'
+  field_simp
+  ring
+
+/-- Feenstra, Problem 7.6(a), p. 252 (foreign reaction curve, Figure 7.6), with the
+differentiability of the curve proved: `p = r*(q)` solving (7.28a) with constant marginal cost `k =
+(1 + τ)c*` has elasticity `B*/(A* + B*) ∈ (0, 1)`. -/
+theorem problem_7_6_a_foreign_solved {ηs r : ℝ → ℝ} {U : Set ℝ} {q₀ es' k : ℝ}
+    (H : ElasticDemandOn ηs U)
+    (hfoc : ∀ᶠ q in 𝓝 q₀, r q / q ∈ U ∧ r q * (1 - 1 / ηs (r q / q)) = k)
+    (hηs : HasDerivAt ηs es' (r q₀ / q₀)) (hq0 : 0 < q₀) (hes : 0 < es') :
+    ∃ r', HasDerivAt r r' q₀ ∧
+      r' * q₀ / r q₀ = (r q₀ / q₀ * es' / ηs (r q₀ / q₀) ^ 2) /
+        ((1 - 1 / ηs (r q₀ / q₀)) + r q₀ / q₀ * es' / ηs (r q₀ / q₀) ^ 2) ∧
+      0 < r' * q₀ / r q₀ ∧ r' * q₀ / r q₀ < 1 := by
+  have hU := hfoc.self_of_nhds.1
+  have hr := bertrandReaction_hasDerivAt H (hasDerivAt_const q₀ k) (hasDerivAt_id' q₀) hq0 hfoc hηs
+    hes.le rfl rfl
+  exact ⟨_, hr, problem_7_6_a_foreign (hfoc.mono fun _ h => h.2) hr hηs
+    ((div_pos_iff_of_pos_right hq0).1 (H.pos _ hU)) hq0 (H.gt_one _ hU) hes⟩
+
+/-- Feenstra, Problem 7.6(a), p. 252 (home reaction curve, Figure 7.6), with the differentiability
+of the curve proved: `q = r(p)` solving (7.28b) with constant marginal cost `c` has elasticity
+`B/(A + B) ∈ (0, 1)`. -/
+theorem problem_7_6_a_home_solved {ηh r : ℝ → ℝ} {U : Set ℝ} {p₀ eh' c : ℝ}
+    (H : ElasticDemandOn ηh U)
+    (hfoc : ∀ᶠ p in 𝓝 p₀, r p / p ∈ U ∧ r p * (1 - 1 / ηh (r p / p)) = c)
+    (hηh : HasDerivAt ηh eh' (r p₀ / p₀)) (hp0 : 0 < p₀) (heh : 0 < eh') :
+    ∃ r', HasDerivAt r r' p₀ ∧
+      r' * p₀ / r p₀ = (r p₀ / p₀ * eh' / ηh (r p₀ / p₀) ^ 2) /
+        ((1 - 1 / ηh (r p₀ / p₀)) + r p₀ / p₀ * eh' / ηh (r p₀ / p₀) ^ 2) ∧
+      0 < r' * p₀ / r p₀ ∧ r' * p₀ / r p₀ < 1 :=
+  problem_7_6_a_foreign_solved H hfoc hηh hp0 heh
+
+/-- The tariff-inclusive marginal cost `(1 + τ) c*` has derivative `c*`. -/
+theorem bertrand_tariffCost_hasDerivAt (cs τ₀ : ℝ) :
+    HasDerivAt (fun τ => (1 + τ) * cs) cs τ₀ := by
+  simpa using ((hasDerivAt_id' τ₀).const_add 1).mul_const cs
+
+/-- Feenstra, Problem 7.6(b), p. 252, with the differentiability of the path proved: for a fixed
+home price `q`, the foreign best response `p = r*(q, τ)` has elasticity `A*/(A* + B*) ∈ (0, 1)`
+with respect to `1 + τ`. -/
+theorem problem_7_6_b_solved {ηs r : ℝ → ℝ} {U : Set ℝ} {q τ₀ es' cs : ℝ}
+    (H : ElasticDemandOn ηs U)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, r τ / q ∈ U ∧ r τ * (1 - 1 / ηs (r τ / q)) = (1 + τ) * cs)
+    (hηs : HasDerivAt ηs es' (r τ₀ / q)) (hq0 : 0 < q) (hes : 0 < es') :
+    ∃ r', HasDerivAt r r' τ₀ ∧
+      r' * (1 + τ₀) / r τ₀ = (1 - 1 / ηs (r τ₀ / q)) /
+        ((1 - 1 / ηs (r τ₀ / q)) + r τ₀ / q * es' / ηs (r τ₀ / q) ^ 2) ∧
+      0 < r' * (1 + τ₀) / r τ₀ ∧ r' * (1 + τ₀) / r τ₀ < 1 := by
+  have hU := hfoc.self_of_nhds.1
+  have hr := bertrandReaction_hasDerivAt (q := fun _ => q) H (bertrand_tariffCost_hasDerivAt cs τ₀)
+    (hasDerivAt_const τ₀ q) hq0 hfoc hηs hes.le rfl rfl
+  exact ⟨_, hr, problem_7_6_b (hfoc.mono fun _ h => h.2) hr hηs
+    ((div_pos_iff_of_pos_right hq0).1 (H.pos _ hU)) hq0 (H.gt_one _ hU) hes⟩
+
+/-- Feenstra, Problem 7.7(b), p. 252, with the differentiability of the home reaction curve `q =
+r(p)` proved: home output `y = d(r(p), p)` rises with the import price iff the elasticity of the
+curve is below `(η - 1)/η`, iff `(q/p) η'/η < (η - 1)²`. -/
+theorem problem_7_7_b_solved {ηh r : ℝ → ℝ} {Y : ℝ → ℝ → ℝ} {U : Set ℝ} {p₀ eh' c yq yp : ℝ}
+    (H : ElasticDemandOn ηh U)
+    (hfoc : ∀ᶠ p in 𝓝 p₀, r p / p ∈ U ∧ r p * (1 - 1 / ηh (r p / p)) = c)
+    (hηh : HasDerivAt ηh eh' (r p₀ / p₀)) (hp0 : 0 < p₀) (heh : 0 < eh')
+    (hY : HasFDerivAt (fun w : ℝ × ℝ => Y w.1 w.2)
+      (yq • ContinuousLinearMap.fst ℝ ℝ ℝ + yp • ContinuousLinearMap.snd ℝ ℝ ℝ) (r p₀, p₀))
+    (hY0 : 0 < Y (r p₀) p₀) (hη : -(yq * r p₀) / Y (r p₀) p₀ = ηh (r p₀ / p₀))
+    (hinc : yp * p₀ / Y (r p₀) p₀ = ηh (r p₀ / p₀) - 1) :
+    ∃ r', HasDerivAt r r' p₀ ∧ HasDerivAt (fun p => Y (r p) p) (yq * r' + yp) p₀ ∧
+      (0 < yq * r' + yp ↔ r' * p₀ / r p₀ < (ηh (r p₀ / p₀) - 1) / ηh (r p₀ / p₀)) ∧
+      (0 < yq * r' + yp ↔ r p₀ / p₀ * eh' / ηh (r p₀ / p₀) < (ηh (r p₀ / p₀) - 1) ^ 2) := by
+  have hU := hfoc.self_of_nhds.1
+  obtain ⟨r', hr, -⟩ := problem_7_6_a_home_solved H hfoc hηh hp0 heh
+  exact ⟨r', hr, problem_7_7_b (hfoc.mono fun _ h => h.2) hr hηh
+    ((div_pos_iff_of_pos_right hp0).1 (H.pos _ hU)) hp0 (H.gt_one _ hU) heh hY hY0 hη hinc⟩
+
+/-- Feenstra, p. 230 (Figure 7.6), with the differentiability of the reaction curve proved: let the
+foreign marginal profit `D(p, q)` be strictly decreasing in the own price `p` on a neighbourhood `E`
+of `R(q₀)` (the second-order condition there), continuous in `q`, and differentiable at the point
+with partial derivatives `D₁ < 0`, `D₂`. If `R(q) ∈ E` solves `D(R(q), q) = 0` near `q₀`, then
+`R' = -D₂/D₁`, and the curve slopes up iff `D₂ > 0`. -/
+theorem bertrand_reaction_slope_sign_solved {D : ℝ → ℝ → ℝ} {R : ℝ → ℝ} {E : Set ℝ} {D₁ D₂ q₀ : ℝ}
+    (hE : E ∈ 𝓝 (R q₀)) (hanti : ∀ᶠ q in 𝓝 q₀, StrictAntiOn (fun p => D p q) E)
+    (hcont : ∀ p ∈ E, ContinuousAt (fun q => D p q) q₀)
+    (hfoc : ∀ᶠ q in 𝓝 q₀, R q ∈ E ∧ D (R q) q = 0)
+    (hD : HasFDerivAt (fun z : ℝ × ℝ => D z.1 z.2)
+      (D₁ • ContinuousLinearMap.fst ℝ ℝ ℝ + D₂ • ContinuousLinearMap.snd ℝ ℝ ℝ) (R q₀, q₀))
+    (hsoc : D₁ < 0) : HasDerivAt R (-(D₂ / D₁)) q₀ ∧ (0 < -(D₂ / D₁) ↔ 0 < D₂) := by
+  constructor
+  · refine TwoSectorModels.scalarPath_hasDerivAt_of_strictAntiOn (F := fun v : ℝ × ℝ => D v.2 v.1)
+      hE hanti hcont (hfoc.mono fun _ h => h.1) (hfoc.mono fun _ h => h.2) ?_ ?_ ?_ hsoc.ne
+    · exact DifferentiableAt.comp (q₀, R q₀) (g := fun z : ℝ × ℝ => D z.1 z.2)
+        (f := fun v : ℝ × ℝ => (v.2, v.1)) hD.differentiableAt
+        (differentiableAt_snd.prodMk differentiableAt_fst)
+    · have h := hD.comp_hasDerivAt (x := q₀) (f := fun q => (R q₀, q))
+        ((hasDerivAt_const q₀ (R q₀)).prodMk (hasDerivAt_id' q₀))
+      exact h.congr_deriv (by simp)
+    · have h := hD.comp_hasDerivAt (x := R q₀) (f := fun p => (p, q₀))
+        ((hasDerivAt_id' (R q₀)).prodMk (hasDerivAt_const (R q₀) q₀))
+      exact h.congr_deriv (by simp)
+  · rw [neg_pos, div_neg_iff]
+    constructor
+    · rintro (⟨h1, -⟩ | ⟨-, h2⟩) <;> linarith
+    · exact fun h => Or.inl ⟨h, hsoc⟩
+
+/-- Dividing the first-order conditions (7.28a,b): the ratio of marginal revenues
+`u (1 - 1/η*(u))/(1 - 1/η(1/u))` is strictly increasing in the relative price `u = p/q`. -/
+theorem bertrand_ratio_strictMonoOn {ηs ηh : ℝ → ℝ} {Us Uh : Set ℝ} (Hs : ElasticDemandOn ηs Us)
+    (Hh : ElasticDemandOn ηh Uh) :
+    StrictMonoOn (fun u => u * (1 - 1 / ηs u) / (1 - 1 / ηh u⁻¹)) {u | u ∈ Us ∧ u⁻¹ ∈ Uh} := by
+  intro a ha b hb hab
+  have h1 := bertrand_marginalRevenue_strictMonoOn Hs ha.1 hb.1 hab
+  have hinv : b⁻¹ ≤ a⁻¹ := inv_anti₀ (Hs.pos _ ha.1) hab.le
+  have h2 := bertrand_markup_mono (Hh.gt_one _ hb.2) (Hh.mono hb.2 ha.2 hinv)
+  have h3 := bertrand_markup_pos (Hh.gt_one _ hb.2)
+  have h4 := mul_pos (Hs.pos _ hb.1) (bertrand_markup_pos (Hs.gt_one _ hb.1))
+  simp only at h1 ⊢
+  exact div_lt_div₀ h1 h2 h4.le h3
+
+/-- The set of relative prices `u` with `u ∈ Us` and `1/u ∈ Uh` is open. -/
+theorem bertrand_ratio_isOpen {ηs ηh : ℝ → ℝ} {Us Uh : Set ℝ} (Hs : ElasticDemandOn ηs Us)
+    (Hh : ElasticDemandOn ηh Uh) : IsOpen {u | u ∈ Us ∧ u⁻¹ ∈ Uh} := by
+  refine isOpen_iff_mem_nhds.2 fun u hu => ?_
+  exact (Hs.isOpen.eventually_mem hu.1).and
+    ((continuousAt_inv₀ (Hs.pos _ hu.1).ne').eventually (Hh.isOpen.mem_nhds hu.2))
+
+/-- The derivative of the ratio of marginal revenues of `bertrand_ratio_strictMonoOn` is positive.
+-/
+theorem bertrand_ratio_hasDerivAt {ηs ηh : ℝ → ℝ} {u es' eh' : ℝ} (hu : 0 < u) (hs1 : 1 < ηs u)
+    (hh1 : 1 < ηh u⁻¹) (hηs : HasDerivAt ηs es' u) (hηh : HasDerivAt ηh eh' u⁻¹) (hes : 0 ≤ es')
+    (heh : 0 ≤ eh') :
+    ∃ g' > 0, HasDerivAt (fun u => u * (1 - 1 / ηs u) / (1 - 1 / ηh u⁻¹)) g' u := by
+  have hs0 : ηs u ≠ 0 := by linarith
+  have hh0 : ηh u⁻¹ ≠ 0 := by linarith
+  have hAs := bertrand_markup_pos hs1
+  have hAh := bertrand_markup_pos hh1
+  have h1 := (hasDerivAt_id' u).fun_mul (bertrand_markup_hasDerivAt hηs hs0)
+  have h2 : HasDerivAt (fun u => 1 - 1 / ηh u⁻¹) (eh' / ηh u⁻¹ ^ 2 * -(u ^ 2)⁻¹) u :=
+    HasDerivAt.comp (h₂ := fun v => 1 - 1 / ηh v) u (bertrand_markup_hasDerivAt hηh hh0)
+      (hasDerivAt_inv hu.ne')
+  refine ⟨_, ?_, h1.fun_div h2 hAh.ne'⟩
+  apply div_pos _ (by positivity)
+  have h3 : 0 ≤ u * (es' / ηs u ^ 2) := by positivity
+  have h4 : 0 ≤ u * (1 - 1 / ηs u) * (eh' / ηh u⁻¹ ^ 2 * (u ^ 2)⁻¹) := by positivity
+  have h5 : 0 < (1 * (1 - 1 / ηs u) + u * (es' / ηs u ^ 2)) * (1 - 1 / ηh u⁻¹) :=
+    mul_pos (by linarith) hAh
+  linarith
+
+/-- Bertrand equilibrium path with any exogenous differentiable marginal costs, `a(t)` for the
+foreign firm (inclusive of the tariff) and `b(t)` for the home firm. If the elasticities are above
+one and nondecreasing on `Us`, `Uh`, differentiable at the equilibrium ratios with derivatives
+`η*', η' ≥ 0`, and prices solve (7.28a,b) near `t₀` with `p/q ∈ Us`, `q/p ∈ Uh`, then `p` and `q`
+are differentiable at `t₀` with `p' = [(A + B) a' + B* (p/q) b']/Δ`, `q' = [(A* + B*) b' + B (q/p)
+a']/Δ`, `Δ = A*A + A*B + B*A > 0`. Neither continuity nor differentiability of the prices is
+assumed. -/
+theorem bertrandPath_hasDerivAt {ηs ηh a b pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {t₀ a' b' es' eh' As Bs Ah Bh : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (ha : HasDerivAt a a' t₀) (hb : HasDerivAt b b' t₀)
+    (hfoc : ∀ᶠ t in 𝓝 t₀, (0 < qp t ∧ pp t / qp t ∈ Us ∧ qp t / pp t ∈ Uh) ∧
+      pp t * (1 - 1 / ηs (pp t / qp t)) = a t ∧ qp t * (1 - 1 / ηh (qp t / pp t)) = b t)
+    (hηs : HasDerivAt ηs es' (pp t₀ / qp t₀)) (hηh : HasDerivAt ηh eh' (qp t₀ / pp t₀))
+    (hes : 0 ≤ es') (heh : 0 ≤ eh') (hAs : As = 1 - 1 / ηs (pp t₀ / qp t₀))
+    (hBs : Bs = pp t₀ / qp t₀ * es' / ηs (pp t₀ / qp t₀) ^ 2)
+    (hAh : Ah = 1 - 1 / ηh (qp t₀ / pp t₀))
+    (hBh : Bh = qp t₀ / pp t₀ * eh' / ηh (qp t₀ / pp t₀) ^ 2) :
+    0 < As * Ah + As * Bh + Bs * Ah ∧
+      HasDerivAt pp (((Ah + Bh) * a' + Bs * (pp t₀ / qp t₀) * b') /
+        (As * Ah + As * Bh + Bs * Ah)) t₀ ∧
+      HasDerivAt qp (((As + Bs) * b' + Bh * (qp t₀ / pp t₀) * a') /
+        (As * Ah + As * Bh + Bs * Ah)) t₀ := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, hfa0, hfb0⟩ := hfoc.self_of_nhds
+  have hp0 : 0 < pp t₀ := (div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)
+  have hs1 := Hs.gt_one _ hUs
+  have hh1 := Hh.gt_one _ hUh
+  have hs0 : ηs (pp t₀ / qp t₀) ≠ 0 := by linarith
+  have hh0 : ηh (qp t₀ / pp t₀) ≠ 0 := by linarith
+  have hAs0 : 0 < As := hAs ▸ bertrand_markup_pos hs1
+  have hAh0 : 0 < Ah := hAh ▸ bertrand_markup_pos hh1
+  have hBs0 : 0 ≤ Bs := by rw [hBs]; positivity
+  have hBh0 : 0 ≤ Bh := by rw [hBh]; positivity
+  have hΔ : 0 < As * Ah + As * Bh + Bs * Ah := by positivity
+  have hb0 : 0 < b t₀ := by rw [← hfb0]; exact mul_pos hq0 (bertrand_markup_pos hh1)
+  -- the relative price solves one strictly monotone equation
+  have hηh' : HasDerivAt ηh eh' (pp t₀ / qp t₀)⁻¹ := by rwa [inv_div]
+  obtain ⟨g', hg', hg⟩ := bertrand_ratio_hasDerivAt (Hs.pos _ hUs) hs1 (by rwa [inv_div]) hηs hηh'
+    hes heh
+  have hu := TwoSectorModels.separablePath_hasDerivAt_of_strictMonoOn (x := fun t => pp t / qp t)
+    ((bertrand_ratio_isOpen Hs Hh).mem_nhds ⟨hUs, by rwa [inv_div]⟩)
+    (bertrand_ratio_strictMonoOn Hs Hh)
+    (hfoc.mono fun t h => ⟨h.1.2.1, by rw [inv_div]; exact h.1.2.2⟩) (s := fun t => a t / b t)
+    (by
+      filter_upwards [hfoc] with t h
+      have h1 := h.1.1.ne'
+      have h2 := (bertrand_markup_pos (Hh.gt_one _ h.1.2.2)).ne'
+      rw [← h.2.1, ← h.2.2, inv_div]
+      rw [div_eq_div_iff h2 (mul_ne_zero h1 h2)]
+      field_simp) hg (ha.fun_div hb hb0.ne') hg'.ne'
+  -- hence both prices are differentiable
+  have hηsu := bertrand_markup_hasDerivAt hηs hs0
+  obtain ⟨p', hp⟩ : ∃ p', HasDerivAt pp p' t₀ := ⟨_,
+    (ha.fun_div (hηsu.comp (h := fun t => pp t / qp t) t₀ hu)
+    (bertrand_markup_pos hs1).ne').congr_of_eventuallyEq (by
+      filter_upwards [hfoc] with t h
+      rw [← h.2.1]
+      exact (mul_div_cancel_right₀ _ (bertrand_markup_pos (Hs.gt_one _ h.1.2.1)).ne').symm)⟩
+  obtain ⟨q', hq⟩ : ∃ q', HasDerivAt qp q' t₀ := ⟨_,
+    (hp.fun_div hu (Hs.pos _ hUs).ne').congr_of_eventuallyEq (by
+      filter_upwards [hfoc] with t h
+      have h1 := h.1.1.ne'
+      have h2 := ((div_pos_iff_of_pos_right h.1.1).1 (Hs.pos _ h.1.2.1)).ne'
+      field_simp)⟩
+  have hDa := (bertrand_foc_hasDerivAt hp hq hηs hq0.ne' hs0).unique
+    (ha.congr_of_eventuallyEq (hfoc.mono fun _ h => h.2.1))
+  have hDb := (bertrand_foc_hasDerivAt hq hp hηh hp0.ne' hh0).unique
+    (hb.congr_of_eventuallyEq (hfoc.mono fun _ h => h.2.2))
+  have e1 : (As + Bs) * p' - Bs * (pp t₀ / qp t₀) * q' = a' := by
+    rw [← hDa, hAs, hBs]
+    field_simp
+    ring
+  have e2 : (Ah + Bh) * q' - Bh * (qp t₀ / pp t₀) * p' = b' := by
+    rw [← hDb, hAh, hBh]
+    field_simp
+    ring
+  have e3 : pp t₀ / qp t₀ * (qp t₀ / pp t₀) = 1 := by field_simp
+  refine ⟨hΔ, hp.congr_deriv ?_, hq.congr_deriv ?_⟩
+  · rw [eq_div_iff hΔ.ne', ← e1, ← e2]
+    linear_combination (Bs * Bh * p') * e3
+  · rw [eq_div_iff hΔ.ne', ← e1, ← e2]
+    linear_combination (Bs * Bh * q') * e3
+
+/-- Existence of the Bertrand equilibrium path of `bertrandPath_hasDerivAt` near an equilibrium
+`(p₀, q₀)` at `t₀`, when the elasticities are also continuous on `Us`, `Uh`, and its uniqueness
+among prices with `p/q ∈ Us`, `q/p ∈ Uh`. -/
+theorem bertrandPath_exists {ηs ηh a b : ℝ → ℝ} {Us Uh : Set ℝ} {t₀ a' b' es' eh' p₀ q₀ : ℝ}
+    (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh) (hcs : ContinuousOn ηs Us)
+    (hch : ContinuousOn ηh Uh) (ha : HasDerivAt a a' t₀) (hb : HasDerivAt b b' t₀) (hq0 : 0 < q₀)
+    (hUs : p₀ / q₀ ∈ Us) (hUh : q₀ / p₀ ∈ Uh) (hfa0 : p₀ * (1 - 1 / ηs (p₀ / q₀)) = a t₀)
+    (hfb0 : q₀ * (1 - 1 / ηh (q₀ / p₀)) = b t₀) (hηs : HasDerivAt ηs es' (p₀ / q₀))
+    (hηh : HasDerivAt ηh eh' (q₀ / p₀)) (hes : 0 ≤ es') (heh : 0 ≤ eh') :
+    ∃ pp qp : ℝ → ℝ, pp t₀ = p₀ ∧ qp t₀ = q₀ ∧
+      (∀ᶠ t in 𝓝 t₀, (0 < qp t ∧ pp t / qp t ∈ Us ∧ qp t / pp t ∈ Uh) ∧
+        pp t * (1 - 1 / ηs (pp t / qp t)) = a t ∧ qp t * (1 - 1 / ηh (qp t / pp t)) = b t) ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ p q, 0 < q → p / q ∈ Us → q / p ∈ Uh →
+        p * (1 - 1 / ηs (p / q)) = a t → q * (1 - 1 / ηh (q / p)) = b t →
+        p = pp t ∧ q = qp t := by
+  have hu0 := Hs.pos _ hUs
+  have hs1 := Hs.gt_one _ hUs
+  have hh1 := Hh.gt_one _ hUh
+  have hb0 : 0 < b t₀ := by rw [← hfb0]; exact mul_pos hq0 (bertrand_markup_pos hh1)
+  obtain ⟨g', hg', hg⟩ := bertrand_ratio_hasDerivAt hu0 hs1 (by rwa [inv_div]) hηs
+    (by rwa [inv_div]) hes heh
+  -- the ratio equation for any pair of prices
+  have hratio : ∀ {p q : ℝ}, 0 < q → q / p ∈ Uh → p / q * (1 - 1 / ηs (p / q)) /
+      (1 - 1 / ηh (p / q)⁻¹) =
+        p * (1 - 1 / ηs (p / q)) / (q * (1 - 1 / ηh (q / p))) := by
+    intro p q hq hU
+    have h1 := hq.ne'
+    have h2 := (bertrand_markup_pos (Hh.gt_one _ hU)).ne'
+    rw [inv_div, div_eq_div_iff h2 (mul_ne_zero h1 h2)]
+    field_simp
+  have hcg : ContinuousOn (fun u => u * (1 - 1 / ηs u) / (1 - 1 / ηh u⁻¹))
+      {u | u ∈ Us ∧ u⁻¹ ∈ Uh} := by
+    have hc1 : ContinuousOn (fun u => 1 - 1 / ηs u) {u | u ∈ Us ∧ u⁻¹ ∈ Uh} :=
+      continuousOn_const.sub (continuousOn_const.div (hcs.mono fun _ h => h.1) fun u hu => by
+        linarith [Hs.gt_one u hu.1])
+    have hc2 : ContinuousOn (fun u => 1 - 1 / ηh u⁻¹) {u | u ∈ Us ∧ u⁻¹ ∈ Uh} :=
+      continuousOn_const.sub (continuousOn_const.div (hch.comp
+        (continuousOn_id.inv₀ fun u hu => (Hs.pos u hu.1).ne') fun _ h => h.2) fun u hu => by
+          have := Hh.gt_one _ hu.2
+          linarith)
+    exact (continuousOn_id.mul hc1).div hc2 fun u hu =>
+      (bertrand_markup_pos (Hh.gt_one _ hu.2)).ne'
+  obtain ⟨u, h1, h2, -, h4⟩ := separableMonotonePath_exists (bertrand_ratio_isOpen Hs Hh)
+    (bertrand_ratio_strictMonoOn Hs Hh) hcg (x₀ := p₀ / q₀) ⟨hUs, by rwa [inv_div]⟩
+    (s := fun t => a t / b t) (by simp only [hratio hq0 hUh, hfa0, hfb0]) hg hg'.ne'
+    (ha.fun_div hb hb0.ne')
+  have hbpos : ∀ᶠ t in 𝓝 t₀, 0 < b t := hb.continuousAt.eventually (lt_mem_nhds hb0)
+  have hqt : b t₀ / (1 - 1 / ηh (u t₀)⁻¹) = q₀ := by
+    rw [h1, inv_div, ← hfb0, mul_div_cancel_right₀ _ (bertrand_markup_pos hh1).ne']
+  refine ⟨fun t => u t * (b t / (1 - 1 / ηh (u t)⁻¹)), fun t => b t / (1 - 1 / ηh (u t)⁻¹), ?_, hqt,
+    ?_, ?_⟩
+  · simp only [hqt]
+    rw [h1, div_mul_cancel₀ _ hq0.ne']
+  · filter_upwards [h2, hbpos] with t ht hbt
+    have hu := Hs.pos _ ht.1.1
+    have hA := bertrand_markup_pos (Hh.gt_one _ ht.1.2)
+    have hq : 0 < b t / (1 - 1 / ηh (u t)⁻¹) := div_pos hbt hA
+    have e1 : u t * (b t / (1 - 1 / ηh (u t)⁻¹)) / (b t / (1 - 1 / ηh (u t)⁻¹)) = u t :=
+      mul_div_cancel_right₀ _ hq.ne'
+    have e2 : b t / (1 - 1 / ηh (u t)⁻¹) / (u t * (b t / (1 - 1 / ηh (u t)⁻¹))) = (u t)⁻¹ := by
+      rw [← inv_div, e1]
+    simp only [e1, e2]
+    refine ⟨⟨hq, ht.1.1, ht.1.2⟩, ?_, div_mul_cancel₀ _ hA.ne'⟩
+    have h := ht.2
+    rw [div_eq_div_iff hA.ne' hbt.ne'] at h
+    rw [mul_right_comm, mul_div_assoc', div_eq_iff hA.ne']
+    exact h
+  · filter_upwards [h4, hbpos] with t ht hbt p q hq hU1 hU2 ha1 hb1
+    have hA := bertrand_markup_pos (Hh.gt_one _ hU2)
+    have e : p / q = u t := ht _ ⟨hU1, by rwa [inv_div]⟩ (by simp only [hratio hq hU2, ha1, hb1])
+    have hqe : q = b t / (1 - 1 / ηh (u t)⁻¹) := by
+      rw [← e, inv_div, ← hb1, mul_div_cancel_right₀ _ hA.ne']
+    refine ⟨?_, hqe⟩
+    rw [← hqe, ← e, div_mul_cancel₀ _ hq.ne']
+
+/-- Feenstra, Problem 7.6(c), p. 252, from primitives and (7.28a,b) only: the equilibrium prices
+are differentiable in the tariff, with `(dp/dτ)(1 + τ)/p = A*(A + B)/Δ` and `(dq/dτ)(1 + τ)/q = A*
+B/Δ`. -/
+theorem problem_7_6_c_solved {ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ es' eh' cs c As Bs Ah Bh : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs) (hAs : As = 1 - 1 / ηs (pp τ₀ / qp τ₀))
+    (hBs : Bs = pp τ₀ / qp τ₀ * es' / ηs (pp τ₀ / qp τ₀) ^ 2)
+    (hAh : Ah = 1 - 1 / ηh (qp τ₀ / pp τ₀))
+    (hBh : Bh = qp τ₀ / pp τ₀ * eh' / ηh (qp τ₀ / pp τ₀) ^ 2) :
+    ∃ p' q', HasDerivAt pp p' τ₀ ∧ HasDerivAt qp q' τ₀ ∧
+      p' * (1 + τ₀) / pp τ₀ = As * (Ah + Bh) / (As * Ah + As * Bh + Bs * Ah) ∧
+      q' * (1 + τ₀) / qp τ₀ = As * Bh / (As * Ah + As * Bh + Bs * Ah) ∧
+      0 < As ∧ 0 < Bs ∧ 0 < Ah ∧ 0 < Bh ∧ 0 < 1 + τ₀ := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, -, -⟩ := hfoc.self_of_nhds
+  obtain ⟨-, hp, hq⟩ := bertrandPath_hasDerivAt Hs Hh (bertrand_tariffCost_hasDerivAt cs τ₀)
+    (hasDerivAt_const τ₀ c) hfoc hηs hηh hes.le heh.le hAs hBs hAh hBh
+  exact ⟨_, _, hp, hq, problem_7_6_c (hfoc.mono fun _ h => h.2.1) (hfoc.mono fun _ h => h.2.2) hp hq
+    hηs hηh ((div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)) hq0 (Hs.gt_one _ hUs)
+    (Hh.gt_one _ hUh) hes heh hcs hAs hBs hAh hBh⟩
+
+/-- Feenstra, pp. 230–232 (Figure 7.7), from primitives and (7.28a,b) only: the ad valorem tariff is
+passed through by less than one for one, `0 < (dp/dτ)(1 + τ)/p < 1`; both prices rise; the relative
+price `p/q` rises; and the foreign price `p* = p/(1 + τ)` falls. -/
+theorem bertrand_tariff_termsOfTrade_solved {ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ es' eh' cs c : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs) :
+    ∃ p' q' u' ps', HasDerivAt pp p' τ₀ ∧ HasDerivAt qp q' τ₀ ∧
+      HasDerivAt (fun τ => pp τ / qp τ) u' τ₀ ∧ HasDerivAt (fun τ => pp τ / (1 + τ)) ps' τ₀ ∧
+      0 < p' * (1 + τ₀) / pp τ₀ ∧ p' * (1 + τ₀) / pp τ₀ < 1 ∧ 0 < p' ∧ 0 < q' ∧ 0 < u' ∧
+      ps' < 0 := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, -, -⟩ := hfoc.self_of_nhds
+  obtain ⟨p', q', hp, hq, -⟩ := problem_7_6_c_solved Hs Hh hfoc hηs hηh hes heh hcs rfl rfl rfl rfl
+  obtain ⟨⟨h1, h2⟩, h3, h4, h5, h6, h7, h8⟩ := bertrand_tariff_termsOfTrade
+    (hfoc.mono fun _ h => h.2.1) (hfoc.mono fun _ h => h.2.2) hp hq hηs hηh
+    ((div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)) hq0 (Hs.gt_one _ hUs) (Hh.gt_one _ hUh) hes
+    heh hcs
+  exact ⟨p', q', _, _, hp, hq, h5, h7, h1, h2, h3, h4, h6, h8⟩
+
+/-- Feenstra, fn 8, p. 230, from primitives and (7.28a,b) only: along the equilibrium path the
+pass-through elasticity is `(dp/dτ)(1 + τ)/p = 1 + (dp*/dτ)(1 + τ)/p*`, with `p* = p/(1 + τ)`, it is
+below one, and `dp*/dτ < 0`. -/
+theorem bertrand_footnote_8_solved {ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ es' eh' cs c : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs) :
+    ∃ p' ps', HasDerivAt pp p' τ₀ ∧ HasDerivAt (fun τ => pp τ / (1 + τ)) ps' τ₀ ∧
+      p' * (1 + τ₀) / pp τ₀ = 1 + ps' * (1 + τ₀) / (pp τ₀ / (1 + τ₀)) ∧
+      p' * (1 + τ₀) / pp τ₀ < 1 ∧ ps' < 0 := by
+  obtain ⟨⟨hq0, hUs, -⟩, -, -⟩ := hfoc.self_of_nhds
+  have hp0 := (div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)
+  obtain ⟨p', q', hp, hq, -, -, -, -, -, -, hτ⟩ := problem_7_6_c_solved Hs Hh hfoc hηs hηh hes heh
+    hcs rfl rfl rfl rfl
+  obtain ⟨p₁, q₁, u', ps', hp₁, -, -, hps, -, h2, -, -, -, h8⟩ :=
+    bertrand_tariff_termsOfTrade_solved Hs Hh hfoc hηs hηh hes heh hcs
+  refine ⟨p₁, ps', hp₁, hps, ?_, h2, h8⟩
+  have e := hps.unique (hp₁.fun_div ((hasDerivAt_id' τ₀).const_add 1) hτ.ne')
+  rw [e]
+  have h3 := hp0.ne'
+  have h4 := hτ.ne'
+  field_simp
+  ring
+
+/-- Feenstra, (7.30), p. 231, from primitives and (7.28a,b) only: with `p* = p/(1 + τ)` and
+`u = p/q` along the equilibrium path, `dp*/dτ = -[p* η*'/(η*(η* - 1))] du/dτ`; here only
+`η*', η' ≥ 0` is needed. -/
+theorem equation_7_30_solved {ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ es' eh' cs c : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 ≤ es') (heh : 0 ≤ eh') (hτ : 0 < 1 + τ₀) :
+    ∃ u', HasDerivAt (fun τ => pp τ / qp τ) u' τ₀ ∧
+      HasDerivAt (fun τ => pp τ / (1 + τ)) (-(pp τ₀ / (1 + τ₀) * es' /
+        (ηs (pp τ₀ / qp τ₀) * (ηs (pp τ₀ / qp τ₀) - 1))) * u') τ₀ := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, -, -⟩ := hfoc.self_of_nhds
+  obtain ⟨-, hp, hq⟩ := bertrandPath_hasDerivAt Hs Hh (bertrand_tariffCost_hasDerivAt cs τ₀)
+    (hasDerivAt_const τ₀ c) hfoc hηs hηh hes heh rfl rfl rfl rfl
+  have hu := hp.fun_div hq hq0.ne'
+  have hps := hp.fun_div ((hasDerivAt_id' τ₀).const_add 1) hτ.ne'
+  have hτe : ∀ᶠ τ in 𝓝 τ₀, 1 + τ ≠ 0 :=
+    ((hasDerivAt_id' τ₀).const_add 1).continuousAt.eventually_ne hτ.ne'
+  have h := (equation_7_30 (ps := fun τ => pp τ / (1 + τ)) (u := fun τ => pp τ / qp τ) (cs := cs)
+    (by filter_upwards [hfoc, hτe] with τ h1 h2 using equation_7_29 h2 h1.2.1) hps hu hηs
+    (Hs.gt_one _ hUs)).2.1
+  exact ⟨_, hu, h ▸ hps⟩
+
+/-- Feenstra, p. 233, from primitives and (7.28a,b) only: if the elasticity of import demand is
+locally constant to first order (`η*' = 0`), the tariff has no effect on the foreign price,
+`dp*/dτ = 0`. -/
+theorem bertrand_constElasticity_noTermsOfTrade_solved {ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ eh' cs c : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs 0 (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (heh : 0 ≤ eh') (hτ : 0 < 1 + τ₀) : HasDerivAt (fun τ => pp τ / (1 + τ)) 0 τ₀ := by
+  obtain ⟨u', -, h⟩ := equation_7_30_solved Hs Hh hfoc hηs hηh le_rfl heh hτ
+  exact h.congr_deriv (by simp)
+
+/-- Feenstra, (7.31), p. 232, from primitives and (7.28a,b) only: with import demand `d*(p, q)` and
+home demand `d(q, p)` differentiable at the equilibrium prices, `x = d*(p(τ), q(τ))`,
+`y = d(q(τ), p(τ))` and `p* = p/(1 + τ)` are differentiable in the tariff, and
+`dW/dτ = τ p* dx/dτ - x dp*/dτ + [q - c] dy/dτ`. -/
+theorem equation_7_31_solved {V Xs Y : ℝ → ℝ → ℝ} {C ηs ηh pp qp : ℝ → ℝ} {Us Uh : Set ℝ}
+    {L τ₀ es' eh' cs c xp xq yq yp : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 ≤ es') (heh : 0 ≤ eh') (hτ : 0 < 1 + τ₀)
+    (hX : HasFDerivAt (fun w : ℝ × ℝ => Xs w.1 w.2)
+      (xp • ContinuousLinearMap.fst ℝ ℝ ℝ + xq • ContinuousLinearMap.snd ℝ ℝ ℝ) (pp τ₀, qp τ₀))
+    (hY : HasFDerivAt (fun w : ℝ × ℝ => Y w.1 w.2)
+      (yq • ContinuousLinearMap.fst ℝ ℝ ℝ + yp • ContinuousLinearMap.snd ℝ ℝ ℝ) (qp τ₀, pp τ₀))
+    (hC : HasDerivAt C c (Y (qp τ₀) (pp τ₀)))
+    (hV : HasFDerivAt (fun w : ℝ × ℝ => V w.1 w.2)
+      ((-Xs (pp τ₀) (qp τ₀)) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (-Y (qp τ₀) (pp τ₀)) • ContinuousLinearMap.snd ℝ ℝ ℝ) (pp τ₀, qp τ₀)) :
+    ∃ p' q' ps', HasDerivAt pp p' τ₀ ∧ HasDerivAt qp q' τ₀ ∧
+      HasDerivAt (fun τ => pp τ / (1 + τ)) ps' τ₀ ∧
+      HasDerivAt (fun τ => Xs (pp τ) (qp τ)) (xp * p' + xq * q') τ₀ ∧
+      HasDerivAt (fun τ => Y (qp τ) (pp τ)) (yq * q' + yp * p') τ₀ ∧
+      HasDerivAt (bertrandWelfare V C (fun τ => pp τ / (1 + τ)) qp (fun τ => Xs (pp τ) (qp τ))
+          (fun τ => Y (qp τ) (pp τ)) L)
+        (τ₀ * (pp τ₀ / (1 + τ₀)) * (xp * p' + xq * q') - Xs (pp τ₀) (qp τ₀) * ps' +
+          (qp τ₀ - c) * (yq * q' + yp * p')) τ₀ := by
+  obtain ⟨p', q', hp, hq⟩ : ∃ p' q', HasDerivAt pp p' τ₀ ∧ HasDerivAt qp q' τ₀ :=
+    ⟨_, _, (bertrandPath_hasDerivAt Hs Hh (bertrand_tariffCost_hasDerivAt cs τ₀)
+      (hasDerivAt_const τ₀ c) hfoc hηs hηh hes heh rfl rfl rfl rfl).2⟩
+  have hps := hp.fun_div ((hasDerivAt_id' τ₀).const_add 1) hτ.ne'
+  have hx : HasDerivAt (fun τ => Xs (pp τ) (qp τ)) (xp * p' + xq * q') τ₀ :=
+    (hX.comp_hasDerivAt (x := τ₀) (f := fun τ => (pp τ, qp τ)) (hp.prodMk hq)).congr_deriv
+      (by simp)
+  have hy : HasDerivAt (fun τ => Y (qp τ) (pp τ)) (yq * q' + yp * p') τ₀ :=
+    (hY.comp_hasDerivAt (x := τ₀) (f := fun τ => (qp τ, pp τ)) (hq.prodMk hp)).congr_deriv
+      (by simp)
+  refine ⟨_, _, _, hp, hq, hps, hx, hy, equation_7_31 ?_ hps hq hx hy hC⟩
+  rw [mul_div_cancel₀ _ hτ.ne']
+  exact hV
+
+/-- Feenstra, p. 232, from primitives and (7.28a,b) only: under Bertrand duopoly with constant
+marginal costs, elasticities above one and rising in the own relative price (`η*', η' > 0`),
+positive imports and home output, home demand satisfying `d_q q/d = -η` and `d_p p/d = η - 1`
+(Problem 7.7(a)), and the elasticity condition `(q/p) η'/η ≤ (η - 1)²` of Problem 7.7(b), a small
+ad valorem tariff lowers the foreign price, does not lower home output, and raises home welfare. -/
+theorem bertrand_small_tariff_gain_solved {V Xs Y : ℝ → ℝ → ℝ} {C ηs ηh pp qp : ℝ → ℝ}
+    {Us Uh : Set ℝ} {L es' eh' cs c xp xq yq yp : ℝ} (Hs : ElasticDemandOn ηs Us)
+    (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 0, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp 0 / qp 0)) (hηh : HasDerivAt ηh eh' (qp 0 / pp 0))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs)
+    (hX : HasFDerivAt (fun w : ℝ × ℝ => Xs w.1 w.2)
+      (xp • ContinuousLinearMap.fst ℝ ℝ ℝ + xq • ContinuousLinearMap.snd ℝ ℝ ℝ) (pp 0, qp 0))
+    (hY : HasFDerivAt (fun w : ℝ × ℝ => Y w.1 w.2)
+      (yq • ContinuousLinearMap.fst ℝ ℝ ℝ + yp • ContinuousLinearMap.snd ℝ ℝ ℝ) (qp 0, pp 0))
+    (hX0 : 0 < Xs (pp 0) (qp 0)) (hY0 : 0 < Y (qp 0) (pp 0))
+    (hη : -(yq * qp 0) / Y (qp 0) (pp 0) = ηh (qp 0 / pp 0))
+    (hinc : yp * pp 0 / Y (qp 0) (pp 0) = ηh (qp 0 / pp 0) - 1)
+    (hcond : qp 0 / pp 0 * eh' / ηh (qp 0 / pp 0) ≤ (ηh (qp 0 / pp 0) - 1) ^ 2)
+    (hC : HasDerivAt C c (Y (qp 0) (pp 0)))
+    (hV : HasFDerivAt (fun w : ℝ × ℝ => V w.1 w.2)
+      ((-Xs (pp 0) (qp 0)) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (-Y (qp 0) (pp 0)) • ContinuousLinearMap.snd ℝ ℝ ℝ) (pp 0, qp 0)) :
+    (∃ ps' < 0, HasDerivAt (fun τ => pp τ / (1 + τ)) ps' 0) ∧
+      (∃ y' ≥ 0, HasDerivAt (fun τ => Y (qp τ) (pp τ)) y' 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ,
+        bertrandWelfare V C (fun τ => pp τ / (1 + τ)) qp (fun τ => Xs (pp τ) (qp τ))
+            (fun τ => Y (qp τ) (pp τ)) L 0 <
+          bertrandWelfare V C (fun τ => pp τ / (1 + τ)) qp (fun τ => Xs (pp τ) (qp τ))
+            (fun τ => Y (qp τ) (pp τ)) L τ := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, -, hfb0⟩ := hfoc.self_of_nhds
+  have hp0 := (div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)
+  have hh1 := Hh.gt_one _ hUh
+  obtain ⟨p', q', ps', hp, hq, hps, hx, hy, hW⟩ := equation_7_31_solved (L := L) Hs Hh hfoc hηs hηh
+    hes.le heh.le (by norm_num) hX hY hC hV
+  obtain ⟨p₁, q₁, hp₁, hq₁, hP, hQ, hAs, hBs, hAh, hBh, -⟩ := problem_7_6_c_solved Hs Hh hfoc hηs
+    hηh hes heh hcs rfl rfl rfl rfl
+  obtain ⟨-, -, -, ps₁, -, -, -, hps₁, -, -, -, -, -, hneg⟩ :=
+    bertrand_tariff_termsOfTrade_solved Hs Hh hfoc hηs hηh hes heh hcs
+  rw [hps₁.unique hps] at hneg
+  rw [hp₁.unique hp, add_zero, mul_one] at hP
+  rw [hq₁.unique hq, add_zero, mul_one] at hQ
+  set η := ηh (qp 0 / pp 0)
+  set As := 1 - 1 / ηs (pp 0 / qp 0)
+  set Bs := pp 0 / qp 0 * es' / ηs (pp 0 / qp 0) ^ 2
+  have hη0 : 0 < η := by linarith
+  have hΔ : 0 < As * (1 - 1 / η) + As * (qp 0 / pp 0 * eh' / η ^ 2) + Bs * (1 - 1 / η) := by
+    positivity
+  have hyq : yq = -η * Y (qp 0) (pp 0) / qp 0 := by
+    rw [← hη]
+    field_simp
+  have hyp : yp = (η - 1) * Y (qp 0) (pp 0) / pp 0 := by
+    rw [← hinc]
+    field_simp
+  have hy' : 0 ≤ yq * q' + yp * p' := by
+    have e : yq * q' + yp * p' = Y (qp 0) (pp 0) * ((η - 1) * (p' / pp 0) - η * (q' / qp 0)) := by
+      rw [hyq, hyp]
+      ring
+    rw [e, hP, hQ]
+    refine mul_nonneg hY0.le ?_
+    have e2 : (η - 1) * (As * ((1 - 1 / η) + qp 0 / pp 0 * eh' / η ^ 2) /
+          (As * (1 - 1 / η) + As * (qp 0 / pp 0 * eh' / η ^ 2) + Bs * (1 - 1 / η))) -
+        η * (As * (qp 0 / pp 0 * eh' / η ^ 2) /
+          (As * (1 - 1 / η) + As * (qp 0 / pp 0 * eh' / η ^ 2) + Bs * (1 - 1 / η))) =
+        As * (((η - 1) ^ 2 - qp 0 / pp 0 * eh' / η) / η) /
+          (As * (1 - 1 / η) + As * (qp 0 / pp 0 * eh' / η ^ 2) + Bs * (1 - 1 / η)) := by
+      generalize As * (1 - 1 / η) + As * (qp 0 / pp 0 * eh' / η ^ 2) + Bs * (1 - 1 / η) = D
+      have e3 : (η - 1) * ((1 - 1 / η) + qp 0 / pp 0 * eh' / η ^ 2) -
+          η * (qp 0 / pp 0 * eh' / η ^ 2) = ((η - 1) ^ 2 - qp 0 / pp 0 * eh' / η) / η := by
+        field_simp
+        ring
+      rw [← e3]
+      ring
+    rw [e2]
+    exact div_nonneg (mul_nonneg hAs.le (div_nonneg (by linarith) hη0.le)) hΔ.le
+  refine ⟨⟨ps', hneg, hps⟩, ⟨_, hy', hy⟩, tariff_small_gain_of_deriv_pos hW ?_⟩
+  have hmargin : 0 ≤ qp 0 - c := by
+    rw [← hfb0]
+    have : 0 ≤ qp 0 * (1 / η) := by positivity
+    linarith
+  have h1 : 0 < -(Xs (pp 0) (qp 0) * ps') := by nlinarith
+  have h2 := mul_nonneg hmargin hy'
+  linarith
+
+/-- Feenstra, p. 232, starting from a free-trade Bertrand equilibrium `(p₀, q₀)` only: with the
+primitives of `bertrand_small_tariff_gain_solved` and elasticities continuous on `Us`, `Uh`, the
+path of tariff equilibria exists near free trade (and is unique with relative prices in `Us`,
+`Uh`), the foreign price falls, and a small ad valorem tariff raises home welfare. -/
+theorem bertrand_small_tariff_gain_exists {V Xs Y : ℝ → ℝ → ℝ} {C ηs ηh : ℝ → ℝ}
+    {Us Uh : Set ℝ} {L es' eh' cs c xp xq yq yp p₀ q₀ : ℝ} (Hs : ElasticDemandOn ηs Us)
+    (Hh : ElasticDemandOn ηh Uh) (hcs' : ContinuousOn ηs Us) (hch : ContinuousOn ηh Uh)
+    (hq0 : 0 < q₀) (hUs : p₀ / q₀ ∈ Us) (hUh : q₀ / p₀ ∈ Uh)
+    (hfa0 : p₀ * (1 - 1 / ηs (p₀ / q₀)) = cs) (hfb0 : q₀ * (1 - 1 / ηh (q₀ / p₀)) = c)
+    (hηs : HasDerivAt ηs es' (p₀ / q₀)) (hηh : HasDerivAt ηh eh' (q₀ / p₀))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs)
+    (hX : HasFDerivAt (fun w : ℝ × ℝ => Xs w.1 w.2)
+      (xp • ContinuousLinearMap.fst ℝ ℝ ℝ + xq • ContinuousLinearMap.snd ℝ ℝ ℝ) (p₀, q₀))
+    (hY : HasFDerivAt (fun w : ℝ × ℝ => Y w.1 w.2)
+      (yq • ContinuousLinearMap.fst ℝ ℝ ℝ + yp • ContinuousLinearMap.snd ℝ ℝ ℝ) (q₀, p₀))
+    (hX0 : 0 < Xs p₀ q₀) (hY0 : 0 < Y q₀ p₀) (hη : -(yq * q₀) / Y q₀ p₀ = ηh (q₀ / p₀))
+    (hinc : yp * p₀ / Y q₀ p₀ = ηh (q₀ / p₀) - 1)
+    (hcond : q₀ / p₀ * eh' / ηh (q₀ / p₀) ≤ (ηh (q₀ / p₀) - 1) ^ 2) (hC : HasDerivAt C c (Y q₀ p₀))
+    (hV : HasFDerivAt (fun w : ℝ × ℝ => V w.1 w.2)
+      ((-Xs p₀ q₀) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (-Y q₀ p₀) • ContinuousLinearMap.snd ℝ ℝ ℝ) (p₀, q₀)) :
+    ∃ pp qp : ℝ → ℝ, pp 0 = p₀ ∧ qp 0 = q₀ ∧
+      (∀ᶠ τ in 𝓝 0, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+        pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+        qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c) ∧
+      (∀ᶠ τ in 𝓝 0, ∀ p q, 0 < q → p / q ∈ Us → q / p ∈ Uh →
+        p * (1 - 1 / ηs (p / q)) = (1 + τ) * cs → q * (1 - 1 / ηh (q / p)) = c →
+        p = pp τ ∧ q = qp τ) ∧
+      (∃ ps' < 0, HasDerivAt (fun τ => pp τ / (1 + τ)) ps' 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ,
+        bertrandWelfare V C (fun τ => pp τ / (1 + τ)) qp (fun τ => Xs (pp τ) (qp τ))
+            (fun τ => Y (qp τ) (pp τ)) L 0 <
+          bertrandWelfare V C (fun τ => pp τ / (1 + τ)) qp (fun τ => Xs (pp τ) (qp τ))
+            (fun τ => Y (qp τ) (pp τ)) L τ := by
+  obtain ⟨pp, qp, h1, h2, h3, h4⟩ := bertrandPath_exists Hs Hh hcs' hch
+    (bertrand_tariffCost_hasDerivAt cs 0) (hasDerivAt_const 0 c) hq0 hUs hUh
+    (by rw [hfa0]; ring) hfb0 hηs hηh hes.le heh.le
+  subst h1 h2
+  obtain ⟨h5, -, h6⟩ := bertrand_small_tariff_gain_solved (L := L) Hs Hh h3 hηs hηh hes heh hcs
+    hX hY hX0 hY0 hη hinc hcond hC hV
+  exact ⟨pp, qp, rfl, rfl, h3, h4, h5, h6⟩
+
+/-- Feenstra, Problem 7.8, p. 252, from primitives and (7.28a,b) only: with import demand
+homogeneous of degree `-1` in prices (unit income elasticity) and `η* = -d*_p p/d*`, foreign
+profits fall with the tariff. -/
+theorem problem_7_8_solved {ηs ηh pp qp : ℝ → ℝ} {Xs : ℝ → ℝ → ℝ} {Us Uh : Set ℝ}
+    {τ₀ es' eh' cs c xp xq : ℝ} (Hs : ElasticDemandOn ηs Us) (Hh : ElasticDemandOn ηh Uh)
+    (hfoc : ∀ᶠ τ in 𝓝 τ₀, (0 < qp τ ∧ pp τ / qp τ ∈ Us ∧ qp τ / pp τ ∈ Uh) ∧
+      pp τ * (1 - 1 / ηs (pp τ / qp τ)) = (1 + τ) * cs ∧
+      qp τ * (1 - 1 / ηh (qp τ / pp τ)) = c)
+    (hηs : HasDerivAt ηs es' (pp τ₀ / qp τ₀)) (hηh : HasDerivAt ηh eh' (qp τ₀ / pp τ₀))
+    (hes : 0 < es') (heh : 0 < eh') (hcs : 0 < cs)
+    (hX : HasFDerivAt (fun w : ℝ × ℝ => Xs w.1 w.2)
+      (xp • ContinuousLinearMap.fst ℝ ℝ ℝ + xq • ContinuousLinearMap.snd ℝ ℝ ℝ) (pp τ₀, qp τ₀))
+    (hXhom : ∀ μ : ℝ, 0 < μ → ∀ a b, Xs (μ * a) (μ * b) = μ⁻¹ * Xs a b)
+    (hX0 : 0 < Xs (pp τ₀) (qp τ₀))
+    (hη : ηs (pp τ₀ / qp τ₀) = -(xp * pp τ₀) / Xs (pp τ₀) (qp τ₀)) :
+    ∃ d < 0, HasDerivAt
+      (fun τ => bertrandForeignProfit Xs (fun x => cs * x) τ (pp τ) (qp τ)) d τ₀ := by
+  obtain ⟨⟨hq0, hUs, hUh⟩, -, -⟩ := hfoc.self_of_nhds
+  obtain ⟨p', q', hp, hq, -⟩ := problem_7_6_c_solved Hs Hh hfoc hηs hηh hes heh hcs rfl rfl rfl rfl
+  obtain ⟨d, h1, h2⟩ := problem_7_8 (hfoc.mono fun _ h => h.2.1) (hfoc.mono fun _ h => h.2.2) hp hq
+    hηs hηh ((div_pos_iff_of_pos_right hq0).1 (Hs.pos _ hUs)) hq0 (Hs.gt_one _ hUs)
+    (Hh.gt_one _ hUh) hes heh hcs hX hXhom hX0 hη
+  exact ⟨d, h2, h1⟩
+
+/-- The elasticity `η(u) = 1 + u/(1 + u)` of a constant-elasticity-of-substitution demand with
+substitution elasticity `2` and unit expenditure is above one and increasing on `u > 0`. -/
+theorem elasticDemandOn_ces : ElasticDemandOn (fun u => 1 + u / (1 + u)) (Ioi 0) where
+  isOpen := isOpen_Ioi
+  pos := fun _ hu => hu
+  gt_one := fun u hu => by
+    have hu' : 0 < u := hu
+    have : 0 < u / (1 + u) := by positivity
+    linarith
+  mono := fun a ha b hb hab => by
+    have ha' : 0 < a := ha
+    have hb' : 0 < b := hb
+    have : a / (1 + a) ≤ b / (1 + b) := by
+      rw [div_le_div_iff₀ (by linarith) (by linarith)]
+      nlinarith
+    simp only
+    linarith
+
+/-- The demand `d(a, b) = b/(a(a + b))` for a good of own price `a` and rival price `b`
+(substitution elasticity `2`, unit expenditure) has derivatives `-1/12` and `1/36` at `a = b = 3`.
+-/
+theorem bertrand_cesDemand_hasFDerivAt :
+    HasFDerivAt (fun w : ℝ × ℝ => w.2 / (w.1 * (w.1 + w.2)))
+      ((-(1 / 12) : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (1 / 36 : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) (3, 3) := by
+  have h1 : HasFDerivAt (fun v : ℝ × ℝ => v.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (3, 3) :=
+    hasFDerivAt_fst
+  have h2 : HasFDerivAt (fun v : ℝ × ℝ => v.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (3, 3) :=
+    hasFDerivAt_snd
+  have h3 := h1.fun_mul (h1.fun_add h2)
+  have h4 := (hasDerivAt_inv (show ((3 : ℝ) * (3 + 3)) ≠ 0 by norm_num)).comp_hasFDerivAt
+    ((3 : ℝ), (3 : ℝ)) h3
+  refine (h2.fun_mul h4).congr_fderiv ?_
+  ext
+  · simp
+    norm_num
+  · simp
+    norm_num
+
+/-- Feenstra, pp. 229–232 and Problem 7.8, a full instance: consumers with unit expenditure and
+indirect utility `V(p, q) = log(1/p + 1/q)` (price index with substitution elasticity `2`), so
+`d*(p, q) = q/(p(p + q))`, `d(q, p) = p/(q(p + q))` and both elasticities are `1 + u/(1 + u)`;
+marginal costs `c* = c = 1` and free-trade prices `p = q = 3`. The equilibrium path exists, the
+foreign price and foreign profits fall with the tariff, and a small tariff raises home welfare. -/
+theorem bertrand_ces_example (L : ℝ) :
+    ∃ pp qp : ℝ → ℝ, pp 0 = 3 ∧ qp 0 = 3 ∧
+      (∀ᶠ τ in 𝓝 0, 0 < qp τ ∧ 0 < pp τ ∧
+        pp τ * (1 - 1 / (1 + pp τ / qp τ / (1 + pp τ / qp τ))) = (1 + τ) * 1 ∧
+        qp τ * (1 - 1 / (1 + qp τ / pp τ / (1 + qp τ / pp τ))) = 1) ∧
+      (∃ ps' < 0, HasDerivAt (fun τ => pp τ / (1 + τ)) ps' 0) ∧
+      (∃ d < 0, HasDerivAt (fun τ => bertrandForeignProfit (fun p q => q / (p * (p + q)))
+        (fun x => 1 * x) τ (pp τ) (qp τ)) d 0) ∧
+      ∃ δ > 0, ∀ τ ∈ Ioo 0 δ,
+        bertrandWelfare (fun p q => Real.log (p⁻¹ + q⁻¹)) (fun y => y) (fun τ => pp τ / (1 + τ)) qp
+            (fun τ => qp τ / (pp τ * (pp τ + qp τ))) (fun τ => pp τ / (qp τ * (qp τ + pp τ))) L 0 <
+          bertrandWelfare (fun p q => Real.log (p⁻¹ + q⁻¹)) (fun y => y) (fun τ => pp τ / (1 + τ))
+            qp (fun τ => qp τ / (pp τ * (pp τ + qp τ))) (fun τ => pp τ / (qp τ * (qp τ + pp τ)))
+            L τ := by
+  have hc : ContinuousOn (fun u : ℝ => 1 + u / (1 + u)) (Ioi 0) :=
+    continuousOn_const.add (continuousOn_id.div (continuousOn_const.add continuousOn_id)
+      fun u hu => by
+        have hu' : 0 < u := hu
+        linarith)
+  have hη : HasDerivAt (fun u : ℝ => 1 + u / (1 + u)) (1 / 4) (3 / 3) := by
+    refine (((hasDerivAt_id' (3 / 3 : ℝ)).fun_div ((hasDerivAt_id' (3 / 3 : ℝ)).const_add 1)
+      (by norm_num)).const_add 1).congr_deriv ?_
+    norm_num
+  have h1 : HasFDerivAt (fun v : ℝ × ℝ => v.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (3, 3) :=
+    hasFDerivAt_fst
+  have h2 : HasFDerivAt (fun v : ℝ × ℝ => v.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (3, 3) :=
+    hasFDerivAt_snd
+  have hV : HasFDerivAt (fun w : ℝ × ℝ => Real.log (w.1⁻¹ + w.2⁻¹))
+      ((-(3 / (3 * (3 + 3))) : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (-(3 / (3 * (3 + 3))) : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ) (3, 3) := by
+    have h3 := ((hasDerivAt_inv (show (3 : ℝ) ≠ 0 by norm_num)).comp_hasFDerivAt
+      ((3 : ℝ), (3 : ℝ)) h1).fun_add ((hasDerivAt_inv (show (3 : ℝ) ≠ 0 by
+        norm_num)).comp_hasFDerivAt ((3 : ℝ), (3 : ℝ)) h2)
+    refine (h3.log (by norm_num)).congr_fderiv ?_
+    ext
+    · simp
+      norm_num
+    · simp
+      norm_num
+  obtain ⟨pp, qp, k1, k2, k3, -, k5, k6⟩ := bertrand_small_tariff_gain_exists (L := L)
+    (V := fun p q => Real.log (p⁻¹ + q⁻¹)) (Xs := fun p q => q / (p * (p + q)))
+    (Y := fun q p => p / (q * (q + p))) (C := fun y => y) (cs := 1) (c := 1) (p₀ := 3) (q₀ := 3)
+    elasticDemandOn_ces elasticDemandOn_ces hc hc (by norm_num)
+    (show (3 / 3 : ℝ) ∈ Ioi 0 by norm_num) (show (3 / 3 : ℝ) ∈ Ioi 0 by norm_num) (by norm_num)
+    (by norm_num) hη hη (by norm_num) (by norm_num) one_pos bertrand_cesDemand_hasFDerivAt
+    bertrand_cesDemand_hasFDerivAt (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (hasDerivAt_id' _) hV
+  refine ⟨pp, qp, k1, k2, k3.mono fun τ h =>
+    ⟨h.1.1, (div_pos_iff_of_pos_right h.1.1).1 h.1.2.1, h.2⟩, k5, ?_, k6⟩
+  refine problem_7_8_solved elasticDemandOn_ces elasticDemandOn_ces k3 (by rw [k1, k2]; exact hη)
+    (by rw [k1, k2]; exact hη) (by norm_num) (by norm_num) one_pos
+    (by rw [k1, k2]; exact bertrand_cesDemand_hasFDerivAt) ?_ (by rw [k1, k2]; norm_num)
+    (by rw [k1, k2]; norm_num)
+  intro μ hμ a b
+  have e : μ * a * (μ * a + μ * b) = μ * (μ * (a * (a + b))) := by ring
+  rw [e, mul_div_mul_left _ _ hμ.ne', div_mul_eq_div_div_swap, inv_mul_eq_div]
+
+end Feenstra.TariffsDumping
+
 set_option linter.style.longLine false
 #print axioms Feenstra.TariffsDumping.problem_7_1
 #print axioms Feenstra.TariffsDumping.problem_7_1_income_free
@@ -3373,3 +5908,130 @@ set_option linter.style.longLine false
 #print axioms Feenstra.TariffsDumping.problem_7_9_price_rises
 #print axioms Feenstra.TariffsDumping.problem_7_9_equilibrium
 #print axioms Feenstra.TariffsDumping.problem_7_9_example
+#print axioms Feenstra.TariffsDumping.strictAntiOn_of_hasDerivAt_neg
+#print axioms Feenstra.TariffsDumping.strictMonoOn_of_hasDerivAt_pos
+#print axioms Feenstra.TariffsDumping.monotonePath_continuousAt
+#print axioms Feenstra.TariffsDumping.antitonePath_continuousAt
+#print axioms Feenstra.TariffsDumping.monotonePath_exists
+#print axioms Feenstra.TariffsDumping.antitonePath_exists
+#print axioms Feenstra.TariffsDumping.separableAntitonePath_exists
+#print axioms Feenstra.TariffsDumping.separableMonotonePath_exists
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn.mk
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn.isOpen
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn.convex
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv
+#print axioms Feenstra.TariffsDumping.SmoothDemandOn.hasDeriv2
+#print axioms Feenstra.TariffsDumping.smoothDemandOn_linear
+#print axioms Feenstra.TariffsDumping.smoothDemandOn_constElasticity
+#print axioms Feenstra.TariffsDumping.monopoly_marginalProfit_hasDerivAt
+#print axioms Feenstra.TariffsDumping.monopoly_marginalProfit_strictAntiOn
+#print axioms Feenstra.TariffsDumping.monopolyPath_foc_of_isLocalMax
+#print axioms Feenstra.TariffsDumping.monopolyPath_hasDerivAt
+#print axioms Feenstra.TariffsDumping.monopolyPath_exists
+#print axioms Feenstra.TariffsDumping.equation_7_15_solved
+#print axioms Feenstra.TariffsDumping.equation_7_16_solved
+#print axioms Feenstra.TariffsDumping.foreignMonopoly_welfare_deriv_solved
+#print axioms Feenstra.TariffsDumping.branderSpencer_a_solved
+#print axioms Feenstra.TariffsDumping.branderSpencer_a_exists
+#print axioms Feenstra.TariffsDumping.equation_7_15_solved_atPoint_false
+#print axioms Feenstra.TariffsDumping.foreignMonopoly_adValorem_dx_solved
+#print axioms Feenstra.TariffsDumping.monopoly_adValorem_elasticity
+#print axioms Feenstra.TariffsDumping.equation_7_20_solved
+#print axioms Feenstra.TariffsDumping.adValoremWelfare_deriv_solved
+#print axioms Feenstra.TariffsDumping.branderSpencer_b_solved
+#print axioms Feenstra.TariffsDumping.branderSpencer_b_exists
+#print axioms Feenstra.TariffsDumping.branderSpencer_a_exists_example
+#print axioms Feenstra.TariffsDumping.branderSpencer_b_exists_example
+#print axioms Feenstra.TariffsDumping.CompetitiveHome
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.mk
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.isOpen_prices
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.convex_prices
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.isOpen_outputs
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.convex_outputs
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.surplus
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.demand
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.cost
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.marginalCost
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.marginalCost_pos
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.supply_mem
+#print axioms Feenstra.TariffsDumping.CompetitiveHome.supply_foc
+#print axioms Feenstra.TariffsDumping.competitiveHome_example
+#print axioms Feenstra.TariffsDumping.competitiveSupply_hasDerivAt
+#print axioms Feenstra.TariffsDumping.competitiveSupply_exists
+#print axioms Feenstra.TariffsDumping.smallCountry_supply_deriv_solved
+#print axioms Feenstra.TariffsDumping.smallCountry_dm_dp_solved
+#print axioms Feenstra.TariffsDumping.largeCountry_welfare_hasDerivAt
+#print axioms Feenstra.TariffsDumping.equation_7_4_solved
+#print axioms Feenstra.TariffsDumping.equation_7_4_prime_solved
+#print axioms Feenstra.TariffsDumping.equation_7_5_solved
+#print axioms Feenstra.TariffsDumping.smallCountry_unique_critical_solved
+#print axioms Feenstra.TariffsDumping.smallCountry_globalMaxOn_of_deriv
+#print axioms Feenstra.TariffsDumping.smallCountry_globalMax_solved
+#print axioms Feenstra.TariffsDumping.smallCountry_solved_example
+#print axioms Feenstra.TariffsDumping.largeCountry_excessSupply_strictMonoOn
+#print axioms Feenstra.TariffsDumping.largeCountryPath_hasDerivAt
+#print axioms Feenstra.TariffsDumping.largeCountryPath_exists
+#print axioms Feenstra.TariffsDumping.largeCountry_foreignPrice_deriv_solved
+#print axioms Feenstra.TariffsDumping.equation_7_8_solved
+#print axioms Feenstra.TariffsDumping.largeCountry_small_tariff_gain_solved
+#print axioms Feenstra.TariffsDumping.largeCountry_small_tariff_gain_exists
+#print axioms Feenstra.TariffsDumping.largeCountry_solved_example
+#print axioms Feenstra.TariffsDumping.cournotReaction_strictAntiOn
+#print axioms Feenstra.TariffsDumping.cournotReaction_hasDerivAt
+#print axioms Feenstra.TariffsDumping.cournotReaction_exists
+#print axioms Feenstra.TariffsDumping.cournotReaction_slope_neg_iff
+#print axioms Feenstra.TariffsDumping.problem_7_3_foreign_solved
+#print axioms Feenstra.TariffsDumping.problem_7_3_home_solved
+#print axioms Feenstra.TariffsDumping.cournotTariff_reaction_shift_solved
+#print axioms Feenstra.TariffsDumping.cournotIndustry_hasDerivAt
+#print axioms Feenstra.TariffsDumping.equation_7_24a_solved
+#print axioms Feenstra.TariffsDumping.equation_7_24b_solved
+#print axioms Feenstra.TariffsDumping.cournotConstMC_hasDerivAt
+#print axioms Feenstra.TariffsDumping.cournotConstMC_exists
+#print axioms Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_solved
+#print axioms Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists
+#print axioms Feenstra.TariffsDumping.problem_7_4_b_constMC_solved
+#print axioms Feenstra.TariffsDumping.cournot_marginalProfit_hasFDerivAt
+#print axioms Feenstra.TariffsDumping.cournotPath_hasDerivAt
+#print axioms Feenstra.TariffsDumping.cournotPath_exists
+#print axioms Feenstra.TariffsDumping.cournotTariff_totalDiff_solved
+#print axioms Feenstra.TariffsDumping.cournotTariff_totalDiff_exists
+#print axioms Feenstra.TariffsDumping.equation_7_3_prime_solved
+#print axioms Feenstra.TariffsDumping.problem_7_4_b_solved
+#print axioms Feenstra.TariffsDumping.cournotTariff_small_tariff_gain_exists_example
+#print axioms Feenstra.TariffsDumping.cournotTariff_totalDiff_exists_example
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn.mk
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn.isOpen
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn.pos
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn.gt_one
+#print axioms Feenstra.TariffsDumping.ElasticDemandOn.mono
+#print axioms Feenstra.TariffsDumping.bertrand_markup_pos
+#print axioms Feenstra.TariffsDumping.bertrand_markup_mono
+#print axioms Feenstra.TariffsDumping.bertrand_marginalRevenue_strictMonoOn
+#print axioms Feenstra.TariffsDumping.bertrand_markup_hasDerivAt
+#print axioms Feenstra.TariffsDumping.bertrandReaction_hasDerivAt
+#print axioms Feenstra.TariffsDumping.problem_7_6_a_foreign_solved
+#print axioms Feenstra.TariffsDumping.problem_7_6_a_home_solved
+#print axioms Feenstra.TariffsDumping.bertrand_tariffCost_hasDerivAt
+#print axioms Feenstra.TariffsDumping.problem_7_6_b_solved
+#print axioms Feenstra.TariffsDumping.problem_7_7_b_solved
+#print axioms Feenstra.TariffsDumping.bertrand_reaction_slope_sign_solved
+#print axioms Feenstra.TariffsDumping.bertrand_ratio_strictMonoOn
+#print axioms Feenstra.TariffsDumping.bertrand_ratio_isOpen
+#print axioms Feenstra.TariffsDumping.bertrand_ratio_hasDerivAt
+#print axioms Feenstra.TariffsDumping.bertrandPath_hasDerivAt
+#print axioms Feenstra.TariffsDumping.bertrandPath_exists
+#print axioms Feenstra.TariffsDumping.problem_7_6_c_solved
+#print axioms Feenstra.TariffsDumping.bertrand_tariff_termsOfTrade_solved
+#print axioms Feenstra.TariffsDumping.bertrand_footnote_8_solved
+#print axioms Feenstra.TariffsDumping.equation_7_30_solved
+#print axioms Feenstra.TariffsDumping.bertrand_constElasticity_noTermsOfTrade_solved
+#print axioms Feenstra.TariffsDumping.equation_7_31_solved
+#print axioms Feenstra.TariffsDumping.bertrand_small_tariff_gain_solved
+#print axioms Feenstra.TariffsDumping.bertrand_small_tariff_gain_exists
+#print axioms Feenstra.TariffsDumping.problem_7_8_solved
+#print axioms Feenstra.TariffsDumping.elasticDemandOn_ces
+#print axioms Feenstra.TariffsDumping.bertrand_cesDemand_hasFDerivAt
+#print axioms Feenstra.TariffsDumping.bertrand_ces_example
