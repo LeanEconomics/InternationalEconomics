@@ -22,10 +22,9 @@ abstract set `P` of policies (price vectors). Lobbies `j ∈ J_o` offer contribu
   response to the schedules, and no lobby gains by switching to any other nonnegative schedule,
   whatever best response the government then picks;
 * `bernheimWhinstonTruthfulEquilibrium` is the Bernheim–Whinston (1986) result the book accepts
-  (p. 307): a truthful equilibrium exists, with contributions in the region `W_j ≥ B_j`. Following
-  the programme's decision 6 it is a hypothesis, not proved in general. It is proved for a single
-  lobby (`bernheimWhinston_singleLobby`) and has a concrete instance
-  (`bernheimWhinston_instance`);
+  (p. 307): a truthful equilibrium exists, with contributions in the region `W_j ≥ B_j`. It is
+  proved here for a single lobby (`bernheimWhinston_singleLobby`), with a concrete instance
+  (`bernheimWhinston_instance`), and for any finite set of lobbies in `BernheimWhinston`;
 * with truthful schedules and `W_j ≥ B_j` at the equilibrium, (9.11) equals
   `Σ_{J_o} (W_j − B_j) + α W` there (`grossmanHelpman_objective_truthful_eq`), and the equilibrium
   policy maximises that function over all policies (`grossmanHelpman_truthful_maximizes`), which
@@ -62,7 +61,7 @@ def grossmanHelpmanEquilibrium [DecidableEq ι] (Jo : Finset ι) (Wl : ι → P 
 
 /-- Feenstra, p. 307 (Bernheim and Whinston 1986, accepted by the book): there are constants
 `B_j` and a policy `p₀` forming an equilibrium with the truthful schedules (9.12), with
-contributions in the region `W_j(p₀) ≥ B_j`. A hypothesis (programme decision 6). -/
+contributions in the region `W_j(p₀) ≥ B_j`. Proved in `BernheimWhinston`. -/
 def bernheimWhinstonTruthfulEquilibrium [DecidableEq ι] (Jo : Finset ι) (Wl : ι → P → ℝ)
     (W : P → ℝ) (α : ℝ) : Prop :=
   ∃ B : ι → ℝ, ∃ p₀ : P,

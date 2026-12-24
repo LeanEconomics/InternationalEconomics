@@ -41,7 +41,7 @@ Every book item is located in the [source map](source-map.md).
    `d²Vᵐ/dt² < 0`. (9.5) assumes a differentiable solution path of the first-order condition (the
    IFT); it is a hypothesis in `equation_9_5`, with an instance. The equilibrium tariff (9.15)
    assumes contributions in the region `W_j ≥ B_j` (hypothesis `hB`, included in
-   `bernheimWhinstonTruthfulEquilibrium`). Mitra's `NB′ < 0` is a hypothesis.
+   `bernheimWhinstonTruthfulEquilibrium`, whose existence is Correction 16). Mitra's `NB′ < 0` is a hypothesis.
 * (9.3), (9.5), (9.14′), (9.15) and (9.18) are correct as printed. All are proved.
 * (9.15) is formalised in the book's `t/p` form (Grossman–Helpman write `t/(1+t)`).
 9. **p. 318, the terms-of-trade effect.** Printed: the effect is "included in (9.25) by the terms
@@ -86,16 +86,28 @@ Every book item is located in the [source map](source-map.md).
    `σ < γ` the sign of `dM/dτ` flips), `F > 0`, `p_m < p_f`, `Q > 0`, and, for `dM/dt`, `M ≤ N_f`
    (implicit: `N_f − M` is a number of varieties). These are missing hypotheses rather than an
    error.
-7. Missing hypotheses: Theorem (a) needs `G_p, G*_p ≠ 0` and `∂p^w/∂τ, ∂p^w/∂τ* ≠ 0`
+15. Missing hypotheses: Theorem (a) needs `G_p, G*_p ≠ 0` and `∂p^w/∂τ, ∂p^w/∂τ* ≠ 0`
    (`bagwellStaiger_a_book`); (9.27) needs `G_p, G*_p ≠ 0` (`equation_9_27_politicalOptimum`);
    (9.28) needs `m¹ ≠ 0` (`equation_9_28`).
+16. **p. 307, existence of a truthful equilibrium.** The book accepts the Bernheim–Whinston result
+   without conditions. It needs `α W + Σ_{J_o} W_j` to attain its maximum and `α W + Σ_S W_j` to be
+   bounded above for every `S ⊆ J_o`. These are necessary and sufficient
+   (`bernheimWhinston_equilibrium_iff`), and hold for continuous welfare on a compact set of prices
+   (`bernheimWhinston_compact`). Counterexample without boundedness:
+   `bernheimWhinston_unbounded_false` (`W_0 = q`, `W_1 = −q`, `W = 0` over `q ∈ ℝ`). Substituting
+   (9.12) into (9.11) to get (9.11′) also needs `W_j(p₀) ≥ B_j`, which the book leaves implicit.
+   Without it, schedules of the form (9.12) can support a policy that does not maximise (9.11′):
+   `bernheimWhinston_region_needed` (two lobbies gain 1 each from policy 0, policy 1 is worth 3/2 to
+   the government, `B_j = 5`: nobody contributes and policy 1 is chosen). These are missing
+   hypotheses, not a misprint.
 * Minor, not counted: p. 334, "between four and seven times": 1.30/0.34 ≈ 3.8 and 1.66/0.24 ≈ 6.9.
 
 ## Not formalised and limitations
 
-* Bernheim–Whinston for several lobbies remains a hypothesis
-  (`bernheimWhinstonTruthfulEquilibrium`), per decision 6. It is proved for one lobby, in general
-  (`bernheimWhinston_singleLobby`).
+* (9.15) needs a truthful equilibrium. Over all price vectors one exists only when the objectives are
+  bounded above and the joint one attains its maximum (`protectionForSale_equilibrium_iff`); over a
+  box of prices it always exists for continuous primitives, and (9.15) holds in every industry whose
+  price is interior.
 * (9.5) and Problem 9.2 take the differentiable solution paths as hypotheses; existence would need
   the IFT. The instances show the hypotheses can be met.
 * The Mitra lobby comparative statics are proved in global (finite-change) form, not as the book's

@@ -5,7 +5,9 @@ Authors: Robert Kirkby
 -/
 import FeenstraPoliticalEconomy.MedianVoter
 import FeenstraPoliticalEconomy.TruthfulContributions
+import FeenstraPoliticalEconomy.BernheimWhinston
 import FeenstraPoliticalEconomy.ProtectionForSale
+import FeenstraPoliticalEconomy.ProtectionForSaleEquilibrium
 import FeenstraPoliticalEconomy.EndogenousLobbies
 import FeenstraPoliticalEconomy.ProblemsP1
 import FeenstraPoliticalEconomy.TwoCountry

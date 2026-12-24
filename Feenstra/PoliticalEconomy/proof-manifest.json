@@ -3,7 +3,9 @@
   "modules": [
     "FeenstraPoliticalEconomy/MedianVoter.lean",
     "FeenstraPoliticalEconomy/TruthfulContributions.lean",
+    "FeenstraPoliticalEconomy/BernheimWhinston.lean",
     "FeenstraPoliticalEconomy/ProtectionForSale.lean",
+    "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean",
     "FeenstraPoliticalEconomy/EndogenousLobbies.lean",
     "FeenstraPoliticalEconomy/ProblemsP1.lean",
     "FeenstraPoliticalEconomy/TwoCountry.lean",
@@ -15,7 +17,9 @@
   "theorem_counts": {
     "FeenstraPoliticalEconomy/MedianVoter.lean": 23,
     "FeenstraPoliticalEconomy/TruthfulContributions.lean": 7,
+    "FeenstraPoliticalEconomy/BernheimWhinston.lean": 25,
     "FeenstraPoliticalEconomy/ProtectionForSale.lean": 31,
+    "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean": 20,
     "FeenstraPoliticalEconomy/EndogenousLobbies.lean": 11,
     "FeenstraPoliticalEconomy/ProblemsP1.lean": 5,
     "FeenstraPoliticalEconomy/TwoCountry.lean": 15,

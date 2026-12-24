@@ -27,8 +27,8 @@ population `L`, world prices `p*`, and tariff revenue returned per head. A
   `equation_9_13c`, from `protectionForSale_owners_hasDerivAt`), and (9.14) for organised and
   unorganised industries (`equation_9_14`, `equation_9_14_unorganized`) simplified to (9.14′)
   (`equation_9_14_prime`);
-* (9.15) the equilibrium tariff formula (`equation_9_15`), derived from the Bernheim–Whinston
-  hypothesis (`grossmanHelpman_equation_9_15`), with a worked one-industry instance
+* (9.15) the equilibrium tariff formula (`equation_9_15`), derived from a truthful
+  equilibrium (`grossmanHelpman_equation_9_15`), with a worked one-industry instance
   (`grossmanHelpman_instance`);
 * the sign corollaries for `0 < λ_o < 1` (`grossmanHelpman_tariff_sign`); the free-trade claim for
   `λ_o ∈ {0, 1}` holds when every industry has owners (`grossmanHelpman_freeTrade`) and fails as
@@ -513,7 +513,7 @@ theorem equation_9_8_max {f : ℝ → ℝ} {f' p ℓ₀ : ℝ} (hconc : ConcaveO
     rw [slope_def_field, div_le_iff₀ (by linarith)] at hs
     linarith
 
-/-- Feenstra, (9.15), p. 308, derived from the Bernheim–Whinston hypothesis: in a truthful
+/-- Feenstra, (9.15), p. 308, derived from the equilibrium of the lobbying game: in a truthful
 equilibrium `p₀` with `W_j(p₀) ≥ B_j` for the organised lobbies, `p₀` maximises (9.11′), so the
 first-order condition (9.14′) holds in every industry `j` and the trade policy satisfies
 `t_j/p_j = −((δ_j − λ_o)/(α + λ_o)) (y_j/m_j) (m_j′ p_j/m_j)⁻¹`. -/
@@ -570,7 +570,7 @@ theorem grossmanHelpmanExample_owners (q : Fin 1 → ℝ) :
     protectionForSaleImports, grossmanHelpmanExampleEconomy, Fin.sum_univ_one]
   ring
 
-/-- Non-vacuity of the chain from the Bernheim–Whinston hypothesis to (9.15): in the example
+/-- Non-vacuity of the chain from the truthful equilibrium to (9.15): in the example
 economy with the industry organised and `α = 1`, the truthful schedule and the price `p₀ = 6/5`
 form an equilibrium (by `bernheimWhinston_singleLobby`: `p₀` maximises `W_0 + W` and free trade
 `p = 1` maximises `W`), and `grossmanHelpman_equation_9_15` applies: with `λ_o = 1/2`, `y = 6/5`,

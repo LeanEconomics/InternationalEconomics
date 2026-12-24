@@ -1,10 +1,12 @@
 {
-  "checked_at_utc": "2026-12-24T00:50:58.416507+00:00",
-  "theorems": 154,
+  "checked_at_utc": "2026-12-24T04:49:14.542183+00:00",
+  "theorems": 199,
   "module_theorems": {
     "FeenstraPoliticalEconomy/MedianVoter.lean": 23,
     "FeenstraPoliticalEconomy/TruthfulContributions.lean": 7,
+    "FeenstraPoliticalEconomy/BernheimWhinston.lean": 25,
     "FeenstraPoliticalEconomy/ProtectionForSale.lean": 31,
+    "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean": 20,
     "FeenstraPoliticalEconomy/EndogenousLobbies.lean": 11,
     "FeenstraPoliticalEconomy/ProblemsP1.lean": 5,
     "FeenstraPoliticalEconomy/TwoCountry.lean": 15,
@@ -13,7 +15,7 @@
     "FeenstraPoliticalEconomy/ChinaInvestment.lean": 18,
     "FeenstraPoliticalEconomy/ProblemsP2.lean": 4
   },
-  "audited_declarations": 203,
+  "audited_declarations": 253,
   "declarations": [
     {
       "name": "Feenstra.PoliticalEconomy.medianVoterIndirectUtility",
@@ -219,6 +221,151 @@
       "name": "Feenstra.PoliticalEconomy.bernheimWhinston_instance",
       "kind": "theorem",
       "module": "FeenstraPoliticalEconomy/TruthfulContributions.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinstonSurplus",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinstonValue",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinstonFeasible",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinstonTight",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_sum_update",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_raise",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_exists_tight",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_objective_ge",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_objective_eq",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_le_value",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_value_eq",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_objective_le",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_region",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_govBest",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_objective_update",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_equilibrium_of_tight",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_truthful_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_tight_iff_maximal",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_exists_of_max",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_policy_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_equilibrium_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_compact",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_compactOn",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_finite",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_truthful_bestResponse",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_unbounded_false",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_region_needed",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_twoLobby_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bernheimWhinston_twoLobby_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BernheimWhinston.lean"
     },
     {
       "name": "Feenstra.PoliticalEconomy.ProtectionForSaleEconomy",
@@ -469,6 +616,111 @@
       "name": "Feenstra.PoliticalEconomy.grossmanHelpman_instance",
       "kind": "theorem",
       "module": "FeenstraPoliticalEconomy/ProtectionForSale.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.protectionForSale_surplus_eq",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.protectionForSale_equilibrium_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpman_equation_9_15_of_max",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.protectionForSale_box_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.protectionForSale_deriv_nonpos",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.protectionForSale_deriv_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpman_box_max",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpman_box_foc",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpman_box_equation_9_15",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpman_equation_9_15_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobbyEconomy",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_welfare",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_owners",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_conflict",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_bddAbove",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_surplus",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_policy_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_lambda",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_box_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean"
     },
     {
       "name": "Feenstra.PoliticalEconomy.lobby_lambda_symmetric",
@@ -1243,6 +1495,151 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Feenstra.PoliticalEconomy.bernheimWhinstonSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinstonValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinstonFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinstonTight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_sum_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_exists_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_objective_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_objective_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_govBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_objective_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_equilibrium_of_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_truthful_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_tight_iff_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_exists_of_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_policy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_compactOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_truthful_bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_unbounded_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_region_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_twoLobby_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bernheimWhinston_twoLobby_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Feenstra.PoliticalEconomy.ProtectionForSaleEconomy": [
       "propext",
       "Classical.choice",
@@ -1489,6 +1886,111 @@
       "Quot.sound"
     ],
     "Feenstra.PoliticalEconomy.grossmanHelpman_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.protectionForSale_surplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.protectionForSale_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpman_equation_9_15_of_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.protectionForSale_box_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.protectionForSale_deriv_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.protectionForSale_deriv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpman_box_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpman_box_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpman_box_equation_9_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpman_equation_9_15_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobbyEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_owners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_policy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_lambda": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.grossmanHelpmanTwoLobby_box_instance": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2056,8 +2558,10 @@
   },
   "source_sha256": {
     "FeenstraPoliticalEconomy/MedianVoter.lean": "6c2246d7f3322958517478d04ff82d01ac9907f3dd41e9ab8a48f6ce2de6505b",
-    "FeenstraPoliticalEconomy/TruthfulContributions.lean": "2e318c74870ae83c3cf0910bbcd5688a30f7ef33bbbcb299bcc92de984b23519",
-    "FeenstraPoliticalEconomy/ProtectionForSale.lean": "970c9e1a0f9efa269142c8a55440929325835cd4acb84674dc1d62fe0045b671",
+    "FeenstraPoliticalEconomy/TruthfulContributions.lean": "7dd112d727567a49b42cebdb12cd2bcfb15b7224e33a8a0e305fb0d284776463",
+    "FeenstraPoliticalEconomy/BernheimWhinston.lean": "c5d2205a5462fa9079795d429f9368ad8b9a5f0d6eb713ec199b941ea349dad2",
+    "FeenstraPoliticalEconomy/ProtectionForSale.lean": "aba08e569759d45690ed1be919fba6dc672f67a0f629a691d91ba939e2add1e2",
+    "FeenstraPoliticalEconomy/ProtectionForSaleEquilibrium.lean": "07ac54cbb3091a02e3e063089addbc7875106a268c2b8373922f97e14a02985c",
     "FeenstraPoliticalEconomy/EndogenousLobbies.lean": "ae81baa24b097356b86c20489579618599704787bbe814f10e9ee186e6e8d489",
     "FeenstraPoliticalEconomy/ProblemsP1.lean": "5ce9d08ba91878964a83b5be6bb6c1335b72436b87c051a31293a96d727ea226",
     "FeenstraPoliticalEconomy/TwoCountry.lean": "9d5a1f7a454c609b3a7337f0f9ebdb36e7b531375d195781264fdda1279b0933",
@@ -2065,15 +2569,15 @@
     "FeenstraPoliticalEconomy/RegionalAgreements.lean": "d6eab34115cfd0813fb47b4dbcfed476f351eeaa25f377dbb012b55e5f91fd13",
     "FeenstraPoliticalEconomy/ChinaInvestment.lean": "0fb864dce20ebde67e85f208bd44dc26dfae3e7ebc78e3762e6949d75a7fdaac",
     "FeenstraPoliticalEconomy/ProblemsP2.lean": "8c7499faf999b6b2a9d77dfe36b6dd94169058c00465225cde88ef0be68156cd",
-    "FeenstraPoliticalEconomy.lean": "4080ce49508667adc515d1040fa828c975e4ac7088022251fd9f2362f186b55d",
+    "FeenstraPoliticalEconomy.lean": "212801808b73b29be9c3bbe3ecfc726d7b6c60f39cf3a225ff71e0d75064f039",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e2fbafe0c09014a94807c51cd16149510aa379eed79f66e97b5fe38c9b82d04e",
     "lake-manifest.json": "0a654528f15e980bef3ce91f5de882fe53c8530be117ff72dcadeed733d2f749",
-    "proof-manifest.json": "50ff632b00df1f868f2461ca1905b206058955fb2317815d79cbef948557546a",
+    "proof-manifest.json": "443a3fd224dfe5f78d4e14059d6b4d5e7e5cbc87d70f794e44a53188018dd4c4",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "c87cc08587218e19f649d073ad1f209c59edecc24d2d11b21ca796f677260ae7",
+  "fresh_audit_sha256": "0b79326bc69f888f2542bd117e5b78b39bef2c521d6b1230bafb18b98974b11b",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 9: political economy of trade policy (the median voter tariff, Grossman-Helpman protection for sale, Bagwell-Staiger terms-of-trade theory of trade agreements, Levy)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 9, pp. 300-337"
