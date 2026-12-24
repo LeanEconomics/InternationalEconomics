@@ -134,8 +134,22 @@ README row and this proposal's status updated.
 Status: proposal written and all nine decisions settled 2026-12-24. Phase 0 done (scaffold
 commit). The whole book is done 2026-12-24: 1,916 theorems in thirteen projects, one stacked
 branch per chapter in the order 1, 2, 3, A, 4, 5, 6, B, 7, 8, 9, 10, 11 (Appendix B was finished before
-Chapter 7), each passing `verify.py`. Open items are listed in each project's
-`docs/corrections.md` under "Not formalised and limitations"; the main ones are the general GEV
-probability law (Appendix B), the Bernheim–Whinston truthful equilibrium for several lobbies
-(Chapter 9, a hypothesis with proved instances), and the direction of footnote 18 in Chapter 10,
-to be checked against Feenstra (1996).
+Chapter 7), each passing `verify.py`. Its main open items were closed afterwards, as follows.
+
+Open items closed 2026-12-24 (621 further theorems; library total 2,537):
+
+- **Appendix B:** the general GEV probability law.
+- **Ch 9:** the truthful equilibrium with several lobbies (Bernheim–Whinston).
+- **Solution paths:** the book differentiates equilibrium conditions without comment, and the first
+  versions of the theorems assumed the solution paths differentiable. Chapters 1, 3, 5, 7, 8, 9, 10
+  and 11 now have versions with the suffix `_solved` that prove it from the primitives and the
+  equilibrium conditions, and versions with the suffix `_exists` that construct the path near one
+  equilibrium. The original theorems are kept.
+- **Ch 10:** an equilibrium with `L > L*` that satisfies the hypotheses of the Feenstra (1996)
+  theorem exists for all parameter values.
+
+Still open: the direction of footnote 18 in Chapter 10, to be checked against Feenstra (1996); the
+cases where a path is still assumed differentiable, because the book gives no equation for it or the
+equations do not determine it ((3.8) with more factors than goods, the free-entry results (7.26), the
+quality path behind (8.13), Problem 11.3); Cardell's distribution result (B.17). The full lists are
+in each project's `docs/corrections.md`, under "Not formalised and limitations" or the like.
