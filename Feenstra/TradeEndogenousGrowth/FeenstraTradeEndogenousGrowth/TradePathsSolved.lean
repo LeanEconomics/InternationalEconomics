@@ -533,8 +533,9 @@ theorem problem_10_5_share_hasDerivAt_solved {σ η α ρ L Ls a : ℝ} {R w ws 
 equilibrium without spillovers with `L > L*`, with a numeraire for which `R` is differentiable. If
 `X̂ − X̂* → 0` and (a) `g → g_a`, the actual growth rates (logarithmic derivatives of `N`, `N*`,
 `w`, `w*`, `p_y`, `p_y*`) have the limits (b) and (c) of `feenstra1996`. The relations
-(10.36)–(10.38) and the differentiability of the paths are proved, not assumed. That an equilibrium
-with `L > L*` exists is not proved here. -/
+(10.36)–(10.38) and the differentiability of the paths are proved, not assumed. An equilibrium with
+`L > L*` satisfying all these hypotheses exists for all parameter values:
+`noSpilloverEquilibrium_exists`, `feenstra1996_exists` (module `TradeExistence`). -/
 theorem feenstra1996_solved {σ η α ρ L Ls a : ℝ} {R w ws N Ns X Xs E Es : ℝ → ℝ}
     (h : NoSpilloverEquilibrium σ η α ρ L Ls a R w ws N Ns X Xs E Es) (hL : Ls < L)
     (hR : ∀ s, a < s → DifferentiableAt ℝ R s)

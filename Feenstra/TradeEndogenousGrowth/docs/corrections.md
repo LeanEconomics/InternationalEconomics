@@ -84,9 +84,11 @@ Every book item is located in the [source map](source-map.md).
   `feenstra1996_solved` starts from the whole model in levels (`NoSpilloverEquilibrium`) and proves
   the paths differentiable and (10.36)–(10.39). It assumes that the cumulative interest rate `R` is
   differentiable. That is a condition on the numeraire: it holds when `E ≡ 1` or `w* ≡ 1`, and it
-  cannot be dropped (`noSpillover_numeraire_needed`). The asymptotic hypotheses stay. The only
-  equilibrium exhibited has `L = L*`; that one exists for `L > L*`, the case of the theorem, is not
-  proved.
+  cannot be dropped (`noSpillover_numeraire_needed`). The asymptotic hypotheses stay,
+  and they can be met: for all `σ, η > 1`, `α, ρ > 0` and `L > L* > 0` an equilibrium that satisfies
+  them exists (`noSpilloverEquilibrium_exists`, `feenstra1996_exists`). It starts from some large
+  initial ratio `N/N*`. That every equilibrium with `L > L*` satisfies them, existence from a given
+  initial ratio, and uniqueness are not proved.
 * Not formalised: the traded-inputs welfare claim (pp. 357–358), the cited positive-spillover
   results (p. 358), and the empirical sections. These are listed in the source map.
 * The autarky model (10.16)–(10.28) belongs to the other agent. Here only the steady-state

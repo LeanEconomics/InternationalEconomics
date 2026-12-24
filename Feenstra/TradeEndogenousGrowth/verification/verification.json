@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T06:33:19.347417+00:00",
-  "theorems": 209,
+  "checked_at_utc": "2026-12-24T06:51:59.338636+00:00",
+  "theorems": 227,
   "module_theorems": {
     "FeenstraTradeEndogenousGrowth/Productivity.lean": 16,
     "FeenstraTradeEndogenousGrowth/ImmiserizingGrowth.lean": 22,
@@ -13,9 +13,11 @@
     "FeenstraTradeEndogenousGrowth/ProblemsE2.lean": 13,
     "FeenstraTradeEndogenousGrowth/ImmiserizingSolved.lean": 16,
     "FeenstraTradeEndogenousGrowth/GrowthPathsSolved.lean": 13,
-    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean": 30
+    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean": 30,
+    "FeenstraTradeEndogenousGrowth/StablePath.lean": 6,
+    "FeenstraTradeEndogenousGrowth/TradeExistence.lean": 12
   },
-  "audited_declarations": 266,
+  "audited_declarations": 286,
   "declarations": [
     {
       "name": "Feenstra.TradeEndogenousGrowth.productivity_clm_apply",
@@ -1346,6 +1348,106 @@
       "name": "Feenstra.TradeEndogenousGrowth.noSpillover_numeraire_needed",
       "kind": "theorem",
       "module": "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_integrable",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_value_le",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_value_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_value_sub_le",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_exp_sub_le",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePathMap",
+      "kind": "def",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.stablePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/StablePath.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.varietyEconomy_of_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.spilloverDemand_share",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.spilloverDemand_share_of_log",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpillover_market_of_share",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpillover_log_finalPrice",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpilloverOddsGrowth",
+      "kind": "def",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_of_reduced",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpillover_reduced_exists",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpillover_restPoint",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_exists",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_exists_innovating",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.feenstra1996_exists",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+    },
+    {
+      "name": "Feenstra.TradeEndogenousGrowth.feenstra1996_exists_instance",
+      "kind": "theorem",
+      "module": "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
     }
   ],
   "full_build": "passed",
@@ -2684,6 +2786,106 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_value_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_value_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_value_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_exp_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePathMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.stablePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.varietyEconomy_of_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.spilloverDemand_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.spilloverDemand_share_of_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpillover_market_of_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpillover_log_finalPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpilloverOddsGrowth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_of_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpillover_reduced_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpillover_restPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.noSpilloverEquilibrium_exists_innovating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.feenstra1996_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TradeEndogenousGrowth.feenstra1996_exists_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2698,16 +2900,18 @@
     "FeenstraTradeEndogenousGrowth/ProblemsE2.lean": "223dbca93d190baef2b82dc604f3defefd7c0603c5097100b077af38112382ad",
     "FeenstraTradeEndogenousGrowth/ImmiserizingSolved.lean": "470ee9d6ea5fafb7baee292064888221efeefa317e97e7b8e3a6163a9883234d",
     "FeenstraTradeEndogenousGrowth/GrowthPathsSolved.lean": "fc91622e3c5f903a16c4a25ce2f0953eabb550a3fdfdb866db09d0ce0c3d50a8",
-    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean": "79bf6ff06c36ebf2d24017133f83f7343dc955b8302a42d58cd71828122456d2",
-    "FeenstraTradeEndogenousGrowth.lean": "6e95b9065f7e8c835ab2ade859e0887687654e304cfcba5c41fdaf7d19e13665",
+    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean": "b01321ce26340455938e4bccf7747f2ff54fd20452c381b6db72c4ef9b25084e",
+    "FeenstraTradeEndogenousGrowth/StablePath.lean": "1ca15f096268f814fe94cb6ee8655ca2db495c08938863535660593a005feaaf",
+    "FeenstraTradeEndogenousGrowth/TradeExistence.lean": "bd85acf38ab05cb98958ff09388a3f23d05c4ce33c974a0d971e2daa26de0f90",
+    "FeenstraTradeEndogenousGrowth.lean": "cd66d84a72f21bcb0a55f7a2afe8242a31a149fee6fb6c241f40bc3c81eadf93",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "1d92e625981cd0e9ecc6afd305f78da5abfd3006c454ae5e01cfd9d27cc28f4e",
     "lake-manifest.json": "6c21aba823e02632922cbe2f0902e5d1f34e34e37cff6056101fb6f05f8dffef",
-    "proof-manifest.json": "129b9aef77aa98a4c3d025c41810c6d49efe9772ccbeba31319384f011cbe10d",
+    "proof-manifest.json": "ac1ff90858523dc2f7fab9fa20d1de4b956055bc216655df05b2ca0768bd4682",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "75557adeec1aac7b46943f6fed44249cf6744934207a3ba73ea460e5c8a80979",
+  "fresh_audit_sha256": "d42eeacae5c79eedd2b32fd9a8cf3d986badcdf4eb05ae5a623bf7e8e57e5a76",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 10: trade and endogenous growth (product variety growth in open economies, scale effects, immiserising growth, Findlay-Grubert, Sato-Vartia and variety-adjusted price indexes)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 10, pp. 338-370"

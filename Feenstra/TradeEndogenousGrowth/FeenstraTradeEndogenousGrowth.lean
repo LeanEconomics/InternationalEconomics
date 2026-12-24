@@ -15,3 +15,5 @@ import FeenstraTradeEndogenousGrowth.ProblemsE2
 import FeenstraTradeEndogenousGrowth.ImmiserizingSolved
 import FeenstraTradeEndogenousGrowth.GrowthPathsSolved
 import FeenstraTradeEndogenousGrowth.TradePathsSolved
+import FeenstraTradeEndogenousGrowth.StablePath
+import FeenstraTradeEndogenousGrowth.TradeExistence
