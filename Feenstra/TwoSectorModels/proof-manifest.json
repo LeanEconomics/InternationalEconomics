@@ -15,7 +15,9 @@
     "FeenstraTwoSectorModels/FIROutputs.lean",
     "FeenstraTwoSectorModels/LernerDiagram.lean",
     "FeenstraTwoSectorModels/LernerCES.lean",
-    "FeenstraTwoSectorModels/LernerCESTwice.lean"
+    "FeenstraTwoSectorModels/LernerCESTwice.lean",
+    "FeenstraTwoSectorModels/SolutionPaths.lean",
+    "FeenstraTwoSectorModels/DifferentiablePaths.lean"
   ],
   "theorem_counts": {
     "FeenstraTwoSectorModels/Basic.lean": 2,
@@ -32,7 +34,9 @@
     "FeenstraTwoSectorModels/FIROutputs.lean": 6,
     "FeenstraTwoSectorModels/LernerDiagram.lean": 10,
     "FeenstraTwoSectorModels/LernerCES.lean": 11,
-    "FeenstraTwoSectorModels/LernerCESTwice.lean": 18
+    "FeenstraTwoSectorModels/LernerCESTwice.lean": 18,
+    "FeenstraTwoSectorModels/SolutionPaths.lean": 34,
+    "FeenstraTwoSectorModels/DifferentiablePaths.lean": 43
   },
   "scope": "Feenstra Chapter 1: two-sector models (Ricardo, the 2x2 model, GDP and cost duality, Stolper-Samuelson, Rybczynski, factor price equalisation, factor intensity reversals, the Lerner diagram)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 1, pp. 1-30"

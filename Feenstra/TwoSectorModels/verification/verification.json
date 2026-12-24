@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-23T22:25:35.978731+00:00",
-  "theorems": 198,
+  "checked_at_utc": "2026-12-24T06:06:37.870920+00:00",
+  "theorems": 275,
   "module_theorems": {
     "FeenstraTwoSectorModels/Basic.lean": 2,
     "FeenstraTwoSectorModels/Ricardo.lean": 18,
@@ -16,9 +16,11 @@
     "FeenstraTwoSectorModels/FIROutputs.lean": 6,
     "FeenstraTwoSectorModels/LernerDiagram.lean": 10,
     "FeenstraTwoSectorModels/LernerCES.lean": 11,
-    "FeenstraTwoSectorModels/LernerCESTwice.lean": 18
+    "FeenstraTwoSectorModels/LernerCESTwice.lean": 18,
+    "FeenstraTwoSectorModels/SolutionPaths.lean": 34,
+    "FeenstraTwoSectorModels/DifferentiablePaths.lean": 43
   },
-  "audited_declarations": 236,
+  "audited_declarations": 318,
   "declarations": [
     {
       "name": "Feenstra.TwoSectorModels.twoSectorPPS",
@@ -1199,6 +1201,416 @@
       "name": "Feenstra.TwoSectorModels.lerner_ces_twice_instance",
       "kind": "theorem",
       "module": "FeenstraTwoSectorModels/LernerCESTwice.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.solutionPath_eventuallyEq",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.implicitPath_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.implicitPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPathEquiv",
+      "kind": "def",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPathEquiv_symm_apply",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_partial",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_derivative_eq",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_partials_eq",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_exists_real",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_continuousAt_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_continuousAt_of_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_hasDerivAt_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.scalarPath_hasDerivAt_of_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePath_hasDerivAt_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPathEquiv",
+      "kind": "def",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPathEquiv_symm_apply",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_partial",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_partials_eq",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.pairPath_exists_real",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePair_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.separablePair_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.linearPair_iff",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.linearPair_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.linearPair_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.extremumPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.envelopePath_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.envelopePath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/SolutionPaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.unitCost_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.unitCost_input_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.unitCost_contDiffAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfitDet",
+      "kind": "def",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfitDet_pos",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfit_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfit_path_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfit_path_continuousAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.zeroProfit_path_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_9_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_9_prime_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_9_prime_prices_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.stolperSamuelson_magnification_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.stolperSamuelson_magnification_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.stolperSamuelson_differential_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.unitCost_strictMonoOn_rental",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.footnote_7_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.footnote_7_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_14_prime_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.rybczynski_differential_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.rybczynski_differential_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_17_differential_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_18_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.rybczynski_solved_needs_det",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_4_envelope_one_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_4_envelope_two_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_4_envelope_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.isoquant_minimiser_foc",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.isoquant_tangency_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_6_envelope_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_6_envelope_solved_exists",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.equation_1_6_envelope_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.problem_1_3_b_solved",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.problem_1_3_b_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdUnitCost",
+      "kind": "def",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdUnitCost_pos",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.log_cdUnitCost",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdUnitCost_le",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdTwoByTwo",
+      "kind": "def",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdTwoByTwo_c",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdTwoByTwo_isModel",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdTwoByTwo_factorIntensity",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.cdUnitCost_exp",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.stolperSamuelson_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.stolperSamuelson_solved_exists_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
+    },
+    {
+      "name": "Feenstra.TwoSectorModels.rybczynski_solved_instance",
+      "kind": "theorem",
+      "module": "FeenstraTwoSectorModels/DifferentiablePaths.lean"
     }
   ],
   "full_build": "passed",
@@ -2387,6 +2799,416 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.solutionPath_eventuallyEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.implicitPath_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.implicitPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPathEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPathEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_derivative_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_partials_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_exists_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_continuousAt_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_continuousAt_of_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_hasDerivAt_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.scalarPath_hasDerivAt_of_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePath_hasDerivAt_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPathEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPathEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_partials_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.pairPath_exists_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePair_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.separablePair_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.linearPair_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.linearPair_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.linearPair_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.extremumPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.envelopePath_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.envelopePath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.unitCost_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.unitCost_input_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.unitCost_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfitDet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfitDet_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfit_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfit_path_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfit_path_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.zeroProfit_path_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_9_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_9_prime_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_9_prime_prices_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.stolperSamuelson_magnification_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.stolperSamuelson_magnification_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.stolperSamuelson_differential_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.unitCost_strictMonoOn_rental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.footnote_7_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.footnote_7_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_14_prime_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.rybczynski_differential_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.rybczynski_differential_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_17_differential_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_18_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.rybczynski_solved_needs_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_4_envelope_one_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_4_envelope_two_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_4_envelope_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.isoquant_minimiser_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.isoquant_tangency_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_6_envelope_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_6_envelope_solved_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.equation_1_6_envelope_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.problem_1_3_b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.problem_1_3_b_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdUnitCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdUnitCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.log_cdUnitCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdUnitCost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdTwoByTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdTwoByTwo_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdTwoByTwo_isModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdTwoByTwo_factorIntensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.cdUnitCost_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.stolperSamuelson_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.stolperSamuelson_solved_exists_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.TwoSectorModels.rybczynski_solved_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2405,15 +3227,17 @@
     "FeenstraTwoSectorModels/LernerDiagram.lean": "401bceb991a57e63148641d4e9ecef1578eca9590c3ac8c5562974e73ef1db13",
     "FeenstraTwoSectorModels/LernerCES.lean": "abf376987ef90aa75c72ab3225f1735d0c45af296d09481f90bed2006832ae81",
     "FeenstraTwoSectorModels/LernerCESTwice.lean": "6f97ebe0cbaf1fc52fd02a9e0062ec0494c88be01c977f1411bd01046f8dadea",
-    "FeenstraTwoSectorModels.lean": "44036bc44d5adff447e5842829984306acb551159328d24a3e24bd1a8ad7a58d",
+    "FeenstraTwoSectorModels/SolutionPaths.lean": "b33ce91f1431c5a4b1339d45286defff2ea0586c54c7651cbfcc3ff352dcc91f",
+    "FeenstraTwoSectorModels/DifferentiablePaths.lean": "33b589962d91830c947e9f0afb688eddd051380a5100e168b4cb6b2ba23c59c4",
+    "FeenstraTwoSectorModels.lean": "1932e3dd6966847b794867d5fb6b6602db38652ccde836c62aafc422ea2aa17a",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "d943e607e2e1fd86e5170bba38be85d534fa2562ac0507037a232a0ca9762a7d",
     "lake-manifest.json": "8cbe4d21d2021202367d80fb46e77c1f724e8a6dbe93c8b53386d060af25021a",
-    "proof-manifest.json": "ae1bfd87d06d74e32c93d44a66247b864fc4f8620d6fa1073173d75ce36c0952",
+    "proof-manifest.json": "4e6fc42234aa9cde14245e10b312009fdb38489f3e50dda2e8a7f4a6587ea54e",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "7a3191b1cba204828d0993268fa63c1d60c5709c258c6bbae7946e8a9c98500c",
+  "fresh_audit_sha256": "f7c7c23e0c01a98b7afbe85178d124264c3044f340421c432c774cabd311a90b",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 1: two-sector models (Ricardo, the 2x2 model, GDP and cost duality, Stolper-Samuelson, Rybczynski, factor price equalisation, factor intensity reversals, the Lerner diagram)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 1, pp. 1-30"

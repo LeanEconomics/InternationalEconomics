@@ -49,9 +49,17 @@ qualified. Every book item is located in the [source map](source-map.md).
 * `equation_1_4` and `problem_1_4_a/b` assume, as the book does, that the GDP function is
   differentiable; they identify the derivative. `twoSectorPPF_concaveOn` gives concavity of `h`,
   not `∂²h/∂y₁² ≤ 0`.
-* The differential (hat) theorems take the factor-price or endowment path as given and
-  differentiable; existence of a differentiable response to a smooth price path (implicit function
-  theorem) is not proved. The global theorems (`stolperSamuelson`, `rybczynski`) need no path.
+* The differential (hat) theorems of `StolperSamuelson` and `Rybczynski` take the factor-price or
+  output path as differentiable. The versions with suffix `_solved` (module `DifferentiablePaths`)
+  prove it from the zero-profit and full-employment conditions: product prices or endowments are
+  differentiable at the point, and the response is shown to exist, to be locally unique and to be
+  differentiable (`zeroProfit_exists`, `zeroProfit_path_hasDerivAt`, `equation_1_14`). Factor
+  intensity gives `|A| ≠ 0`; where it is not assumed, `|A| ≠ 0` is a hypothesis, and for (1.14′) it
+  is needed (`rybczynski_solved_needs_det`).
+* The optimiser versions `equation_1_4_envelope_one_solved`, `equation_1_4_envelope_two_solved`,
+  `equation_1_6_envelope_solved` and `problem_1_3_b_solved` need twice-differentiable technology
+  at the point and a second-order condition (`h'' ≠ 0`, or a nonzero bordered Hessian), which the
+  book leaves implicit. The last two also assume that the chosen inputs are continuous.
 * The corrected two-intersection statement is proved for CES iso-cost curves only, not for CES
   isoquants; the mirror case `σ2 < 1 < σ1` follows by swapping the industries and is not stated
   separately.

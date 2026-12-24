@@ -6,7 +6,7 @@ Run the commands below from this directory. [Return to the library index](../../
 
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 1, "Preliminaries: Two-Sector Models" (pp. 1–30), with the appendix on the
-Lerner diagram and the end-of-chapter problems. The library contains **198 theorems**.
+Lerner diagram and the end-of-chapter problems. The library contains **275 theorems**.
 
 Headline results, in the namespace `Feenstra.TwoSectorModels`:
 * **The Ricardian model.** Specialisation by comparative advantage, the stair-step world relative
@@ -20,7 +20,8 @@ Headline results, in the namespace `Feenstra.TwoSectorModels`:
 * **Stolper–Samuelson and Rybczynski**, both in Jones's hat algebra as exact derivatives along
   price and endowment paths and as global comparisons, with the magnification effects, the cone of
   diversification, the Rybczynski lines and the factor-price-equalisation set of the integrated
-  world equilibrium.
+  world equilibrium. Factor prices and outputs are proved to respond differentiably to prices and
+  endowments (`SolutionPaths`, `DifferentiablePaths`; theorems with the suffix `_solved`).
 * **Factor-intensity reversals and the Lerner diagram**: opposite factor-price movements across
   cones, non-monotone outputs (Problem 1.5), and the CES iso-cost curves, where the book's claim on
   p. 28 is false as printed and the corrected statement (elasticities on both sides of one) is

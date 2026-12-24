@@ -18,3 +18,5 @@ import FeenstraTwoSectorModels.FIROutputs
 import FeenstraTwoSectorModels.LernerDiagram
 import FeenstraTwoSectorModels.LernerCES
 import FeenstraTwoSectorModels.LernerCESTwice
+import FeenstraTwoSectorModels.SolutionPaths
+import FeenstraTwoSectorModels.DifferentiablePaths
