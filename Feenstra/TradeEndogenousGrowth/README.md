@@ -7,7 +7,7 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 10, "Trade and Endogenous Growth" (pp. 338–370), with Problems 10.1–10.5. The
 empirical evidence is listed in the source map but not formalised. The library contains
-**150 theorems**.
+**209 theorems**.
 
 Headline results, in the namespace `Feenstra.TradeEndogenousGrowth`:
 * **Productivity measurement** with markups and returns to scale (Hall, Roeger).
@@ -17,6 +17,9 @@ Headline results, in the namespace `Feenstra.TradeEndogenousGrowth`:
   markup pricing and no-arbitrage; trade with knowledge spillovers as a larger economy; and the
   Feenstra (1996) theorem without spillovers, with the asymptotic hypotheses it needs made explicit
   (`feenstra1996`, `feenstra1996_without_hypothesis_false`).
+* **Solution paths**: outputs, the export price, wages, varieties and growth rates are proved
+  differentiable from the equilibrium conditions rather than assumed so (`bhagwati_solved`,
+  `equation_10_25_solved`, `feenstra1996_solved`).
 * **Measuring product variety**: the Sato–Vartia exact CES price index with logarithmic-mean weights,
   and Feenstra's (1994) adjustment of the price index for new goods.
 

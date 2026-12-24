@@ -58,7 +58,15 @@ Every book item is located in the [source map](source-map.md).
 * Bhagwati (10.8)–(10.10) are proved with real functions (`HasFDerivAt` outputs, welfare and price
   path; c₁ depends on p only, by quasi-linearity), and (10.11)–(10.12) and the theorem as algebra on
   the resulting derivatives; the concrete economy instantiates `equation_10_8` with genuine
-  functions (`immiserizing_example`).
+  functions (`immiserizing_example`). These versions take outputs and the price path as
+  differentiable. The versions with suffix `_solved` (module `ImmiserizingSolved`) prove it from a
+  production frontier, quasi-linear utility, foreign import demand and market clearing; the result
+  is `bhagwati_solved`. They need a frontier with strictly decreasing slope and `∂²h/∂y₁² < 0`,
+  `u″ < 0` and `dm₁*/dp ≤ 0` near the equilibrium, which the book leaves implicit; without the first
+  the output need not be differentiable (`immiserizingSolved_output_needs_secondOrder`).
+* (10.24)–(10.25) take `w` and `N` as differentiable. `equation_10_25_solved` derives this from zero
+  profits at every date, cumulated R&D and the normalisation `E ≡ 1`. Zero profits alone determine
+  only `w/N`.
 * (10.20) is proved from the pointwise FOC `e^{−ρτ}/E = λe^{−R}`; deriving that FOC from the
   intertemporal problem (10.18)–(10.19) is Problem 10.3 (other agent).
 * In (10.1)–(10.6) the growth-rate hypothesis `ŷ = Â + …` (10.1) is proved by `equation_10_1` from
@@ -72,8 +80,13 @@ Every book item is located in the [source map](source-map.md).
   (`feenstra1996_priceIndex_tendsto`), with a constant-path instance. Deriving it from lim(p̂_y −
   p̂_y*) < 0 would mean integrating a derivative bound, and was not done.
 * The time paths in `feenstra1996` are paths of growth rates linked by (10.36)–(10.38) at each date.
-  The level-to-rate steps ((10.37), (10.38)) are proved separately as `HasDerivAt` lemmas; no single
-  theorem builds the whole level model.
+  The level-to-rate steps ((10.37), (10.38)) are proved separately as `HasDerivAt` lemmas.
+  `feenstra1996_solved` starts from the whole model in levels (`NoSpilloverEquilibrium`) and proves
+  the paths differentiable and (10.36)–(10.39). It assumes that the cumulative interest rate `R` is
+  differentiable. That is a condition on the numeraire: it holds when `E ≡ 1` or `w* ≡ 1`, and it
+  cannot be dropped (`noSpillover_numeraire_needed`). The asymptotic hypotheses stay. The only
+  equilibrium exhibited has `L = L*`; that one exists for `L > L*`, the case of the theorem, is not
+  proved.
 * Not formalised: the traded-inputs welfare claim (pp. 357–358), the cited positive-spillover
   results (p. 358), and the empirical sections. These are listed in the source map.
 * The autarky model (10.16)–(10.28) belongs to the other agent. Here only the steady-state

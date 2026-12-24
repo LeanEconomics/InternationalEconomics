@@ -12,3 +12,6 @@ import FeenstraTradeEndogenousGrowth.Feenstra1996
 import FeenstraTradeEndogenousGrowth.SatoVartia
 import FeenstraTradeEndogenousGrowth.NewGoods
 import FeenstraTradeEndogenousGrowth.ProblemsE2
+import FeenstraTradeEndogenousGrowth.ImmiserizingSolved
+import FeenstraTradeEndogenousGrowth.GrowthPathsSolved
+import FeenstraTradeEndogenousGrowth.TradePathsSolved
