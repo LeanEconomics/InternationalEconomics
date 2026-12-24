@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T04:49:14.542183+00:00",
-  "theorems": 199,
+  "checked_at_utc": "2026-12-24T06:41:18.374487+00:00",
+  "theorems": 275,
   "module_theorems": {
     "FeenstraPoliticalEconomy/MedianVoter.lean": 23,
     "FeenstraPoliticalEconomy/TruthfulContributions.lean": 7,
@@ -13,9 +13,14 @@
     "FeenstraPoliticalEconomy/BagwellStaiger.lean": 20,
     "FeenstraPoliticalEconomy/RegionalAgreements.lean": 20,
     "FeenstraPoliticalEconomy/ChinaInvestment.lean": 18,
-    "FeenstraPoliticalEconomy/ProblemsP2.lean": 4
+    "FeenstraPoliticalEconomy/ProblemsP2.lean": 4,
+    "FeenstraPoliticalEconomy/MedianVoterPaths.lean": 23,
+    "FeenstraPoliticalEconomy/TwoCountryPaths.lean": 22,
+    "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean": 9,
+    "FeenstraPoliticalEconomy/LobbyPaths.lean": 13,
+    "FeenstraPoliticalEconomy/ChinaPaths.lean": 9
   },
-  "audited_declarations": 253,
+  "audited_declarations": 360,
   "declarations": [
     {
       "name": "Feenstra.PoliticalEconomy.medianVoterIndirectUtility",
@@ -1281,6 +1286,541 @@
       "name": "Feenstra.PoliticalEconomy.empiricalExercise_9_2_alpha_gradient",
       "kind": "theorem",
       "module": "FeenstraPoliticalEconomy/ProblemsP2.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_rental_falls_of_laborIntensive_import_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_rental_rises_of_capitalIntensive_import_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_tariff_pos_of_laborIntensive_import_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_tariff_neg_of_capitalIntensive_import_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction",
+      "kind": "structure",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.mk",
+      "kind": "constructor",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.wage_pos",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.rental_pos",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.output_zero",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.output_one",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.profit_zero",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.profit_one",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.labour",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterProduction.capital",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_unitCost_pos",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterProduction_gdp",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterProduction_revenue_le",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterProduction_supply_mono",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_deriv_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_input_differentiableAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterProduction_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterProduction_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand",
+      "kind": "structure",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.mk",
+      "kind": "constructor",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.isOpen",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.convex",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.utility",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.marginal",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.MedianVoterDemand.concave",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoterDemand_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_3_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_3_solved_capital",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_pos_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_neg_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_cdUnitCost_diag",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_cd_input_differentiableAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_example",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_5_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_5_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_5_exists_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/MedianVoterPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket",
+      "kind": "structure",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.mk",
+      "kind": "constructor",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_home",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.convex_home",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.home_pos",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_foreign",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.convex_foreign",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.imports",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.imports_neg",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.exports",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.TwoCountryMarket.exports_pos",
+      "kind": "projection",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryClears",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryClears_pos",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryMarket_excess_lt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryClears_unique",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPriceDeriv",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPriceDeriv_partials",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPriceDeriv_signs",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPrice_near",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPrice_continuousAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPrice_hasFDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPrice_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryPrice_hasDerivAt_curve",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_22_tau_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_22_tauStar_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_4_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_4_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_25a_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_25b_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_26_cross_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_29_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_29_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryMarket_linear",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.twoCountryClears_linear",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.equation_9_29_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/TwoCountryPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_foreign_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaigerNash",
+      "kind": "def",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaigerNash_foc",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_a_book_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_a_belowLeft_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_a_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_left_gain",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_reciprocity_gains_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.bagwellStaiger_tariffWar_example",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_1_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_1_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_1_exists_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariff_iff",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariff_partial",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariff_differentiableAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariffOrganised_differentiableAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariffUnorganised_strictAnti",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.lobbyTariffUnorganised_differentiableAt",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_2_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problem_9_3_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problems_9_2_9_3_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.problems_9_2_9_3_exists_instance",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/LobbyPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.chinaEntry_solve",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dtau_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dtau_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dt_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dt_prices_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dt_exists",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_foc_solved",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dtau_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
+    },
+    {
+      "name": "Feenstra.PoliticalEconomy.china_dM_dt_exists_example",
+      "kind": "theorem",
+      "module": "FeenstraPoliticalEconomy/ChinaPaths.lean"
     }
   ],
   "full_build": "passed",
@@ -2554,6 +3094,541 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_rental_falls_of_laborIntensive_import_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_rental_rises_of_capitalIntensive_import_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_tariff_pos_of_laborIntensive_import_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_tariff_neg_of_capitalIntensive_import_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.wage_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.rental_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.output_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.output_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.profit_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.labour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterProduction.capital": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_unitCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterProduction_gdp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterProduction_revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterProduction_supply_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_deriv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_input_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterProduction_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterProduction_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.MedianVoterDemand.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoterDemand_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_3_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_3_solved_capital": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_pos_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_neg_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_cdUnitCost_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_cd_input_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.medianVoter_optimalTariff_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_5_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_5_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_5_exists_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_home": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.convex_home": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.home_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_foreign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.convex_foreign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.imports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.imports_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.TwoCountryMarket.exports_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryClears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryClears_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryMarket_excess_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryClears_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPriceDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPriceDeriv_partials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPriceDeriv_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPrice_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPrice_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPrice_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPrice_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryPrice_hasDerivAt_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_22_tau_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_22_tauStar_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_4_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_4_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_25a_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_25b_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_26_cross_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_29_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_29_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryMarket_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.twoCountryClears_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.equation_9_29_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_foreign_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaigerNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaigerNash_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_a_book_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_a_belowLeft_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_a_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_left_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_reciprocity_gains_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.bagwellStaiger_tariffWar_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_1_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_1_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_1_exists_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariff_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariff_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariffOrganised_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariffUnorganised_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.lobbyTariffUnorganised_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_2_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problem_9_3_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problems_9_2_9_3_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.problems_9_2_9_3_exists_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.chinaEntry_solve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dtau_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dtau_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dt_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dt_prices_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dt_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_foc_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dtau_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.PoliticalEconomy.china_dM_dt_exists_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2569,15 +3644,20 @@
     "FeenstraPoliticalEconomy/RegionalAgreements.lean": "d6eab34115cfd0813fb47b4dbcfed476f351eeaa25f377dbb012b55e5f91fd13",
     "FeenstraPoliticalEconomy/ChinaInvestment.lean": "0fb864dce20ebde67e85f208bd44dc26dfae3e7ebc78e3762e6949d75a7fdaac",
     "FeenstraPoliticalEconomy/ProblemsP2.lean": "8c7499faf999b6b2a9d77dfe36b6dd94169058c00465225cde88ef0be68156cd",
-    "FeenstraPoliticalEconomy.lean": "212801808b73b29be9c3bbe3ecfc726d7b6c60f39cf3a225ff71e0d75064f039",
+    "FeenstraPoliticalEconomy/MedianVoterPaths.lean": "ef48a57606e8f3b1aca354a15607c6bfbafdcaeb351309bb45292ee1db93fba6",
+    "FeenstraPoliticalEconomy/TwoCountryPaths.lean": "88d86099468beda4350e62269298e7630cafe642e0afcafe2e738952d50e9a4d",
+    "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean": "6a5fdeb29514c5f87c227a0a16422ad49588d8c9fff5d78af25a2354b5cdaaf9",
+    "FeenstraPoliticalEconomy/LobbyPaths.lean": "61f2d94cf1e104963e914319df209e5bf34ae3786c41829a13d6a4f7d4cad94e",
+    "FeenstraPoliticalEconomy/ChinaPaths.lean": "4b612af557aa003dcec0b779fb39f7e4ade76a8f0ef79e2280b025beb143c7bc",
+    "FeenstraPoliticalEconomy.lean": "95726c04495fe4ea7f9b9f761654385c394486a75f6d247e3649b14f56e6ff32",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e2fbafe0c09014a94807c51cd16149510aa379eed79f66e97b5fe38c9b82d04e",
     "lake-manifest.json": "0a654528f15e980bef3ce91f5de882fe53c8530be117ff72dcadeed733d2f749",
-    "proof-manifest.json": "443a3fd224dfe5f78d4e14059d6b4d5e7e5cbc87d70f794e44a53188018dd4c4",
+    "proof-manifest.json": "fc88120948a8f1788e2584b03d510fd6afadaa1e6ba5fa002bf9d83914379b36",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "0b79326bc69f888f2542bd117e5b78b39bef2c521d6b1230bafb18b98974b11b",
+  "fresh_audit_sha256": "3c04c849257ada60ec6a50dce4a8088bd0bf5e73c22421e081a29a134d9f5052",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 9: political economy of trade policy (the median voter tariff, Grossman-Helpman protection for sale, Bagwell-Staiger terms-of-trade theory of trade agreements, Levy)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 9, pp. 300-337"

@@ -15,3 +15,8 @@ import FeenstraPoliticalEconomy.BagwellStaiger
 import FeenstraPoliticalEconomy.RegionalAgreements
 import FeenstraPoliticalEconomy.ChinaInvestment
 import FeenstraPoliticalEconomy.ProblemsP2
+import FeenstraPoliticalEconomy.MedianVoterPaths
+import FeenstraPoliticalEconomy.TwoCountryPaths
+import FeenstraPoliticalEconomy.BagwellStaigerPaths
+import FeenstraPoliticalEconomy.LobbyPaths
+import FeenstraPoliticalEconomy.ChinaPaths

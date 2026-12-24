@@ -38,8 +38,9 @@ Every book item is located in the [source map](source-map.md).
    organised `i ≠ j` too. The sum in (9.14), with Σ_{i∈J_o} H_i, uses it for those industries. The
    label is incomplete rather than wrong. Lean: `equation_9_13b` (any `i ≠ j`).
 8. **Implicit hypotheses made explicit (not errors)**: (9.4) and (9.5) assume single-peakedness and
-   `d²Vᵐ/dt² < 0`. (9.5) assumes a differentiable solution path of the first-order condition (the
-   IFT); it is a hypothesis in `equation_9_5`, with an instance. The equilibrium tariff (9.15)
+   `d²Vᵐ/dt² < 0`. (9.5) treats the tariff as a differentiable function of `1 − ρᵐ`; that is a hypothesis in
+   `equation_9_5` and is proved in `equation_9_5_solved` and `equation_9_5_exists` from the
+   second-order condition on an open interval of tariffs. The equilibrium tariff (9.15)
    assumes contributions in the region `W_j ≥ B_j` (hypothesis `hB`, included in
    `bernheimWhinstonTruthfulEquilibrium`, whose existence is Correction 16). Mitra's `NB′ < 0` is a hypothesis.
 * (9.3), (9.5), (9.14′), (9.15) and (9.18) are correct as printed. All are proved.
@@ -108,15 +109,25 @@ Every book item is located in the [source map](source-map.md).
   bounded above and the joint one attains its maximum (`protectionForSale_equilibrium_iff`); over a
   box of prices it always exists for continuous primitives, and (9.15) holds in every industry whose
   price is interior.
-* (9.5) and Problem 9.2 take the differentiable solution paths as hypotheses; existence would need
-  the IFT. The instances show the hypotheses can be met.
+* The original theorems for (9.5) and Problems 9.1–9.3 take differentiable solution paths as
+  hypotheses. The `_solved` versions prove differentiability from the first-order conditions, with
+  the second-order condition on an open interval of tariffs (needed for (9.5) and for the organised
+  industries only), and the `_exists` versions construct the paths from one solution. In (9.5) the
+  functions `r′` and `m′` of the tariff remain primitives with derivatives.
+* `equation_9_3_solved` and `medianVoter_optimalTariff_pos_solved` (and `_neg_`) assume that the
+  cost-minimising unit inputs are differentiable in the relative factor price, so that outputs are
+  differentiable; the book uses `m′(p)` without comment. The two-by-two model itself gives only
+  continuous inputs.
 * The Mitra lobby comparative statics are proved in global (finite-change) form, not as the book's
   differential `dn_o/n_o < −dλ_k/λ_k`.
 * Name clash risk at merge: `medianVoter…` and `grossmanHelpman…` prefixes, and the structure
   `ProtectionForSaleEconomy`, might also be used by the pp. 315–337 agent (for example in Levy's
   median voter or in the two-country G).
-* Existence and differentiability of `p^w(τ, τ*)` by the implicit function theorem. Uniqueness and
-  existence are proved by IVT; differentiability enters as a hypothesis with a proved instance.
+* In the original theorems of the two-country model the differentiability of `p^w(τ, τ*)` is a
+  hypothesis. In the `_solved` versions it is proved from market clearing with `m′ < 0 < x*′` on
+  open intervals of prices; existence is local, near one equilibrium (`twoCountryPrice_exists`).
+* In `china_foc_solved` the province's profit base `R(M) = M π_m` and the rest of its objective are
+  given differentiable functions of `M`; only the path `M(τ)` is solved for.
 * `p(k_w)` decreasing in the integrated equilibrium (needs a 2×2 HO demand side), and the envelope
   sign of `U_m` near autarky. Both enter as hypotheses or are not formalised.
 * Levy (b) as a full monopolistic-competition HO model. The book's argument is verbal; it is

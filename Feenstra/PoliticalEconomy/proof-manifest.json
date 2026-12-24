@@ -12,7 +12,12 @@
     "FeenstraPoliticalEconomy/BagwellStaiger.lean",
     "FeenstraPoliticalEconomy/RegionalAgreements.lean",
     "FeenstraPoliticalEconomy/ChinaInvestment.lean",
-    "FeenstraPoliticalEconomy/ProblemsP2.lean"
+    "FeenstraPoliticalEconomy/ProblemsP2.lean",
+    "FeenstraPoliticalEconomy/MedianVoterPaths.lean",
+    "FeenstraPoliticalEconomy/TwoCountryPaths.lean",
+    "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean",
+    "FeenstraPoliticalEconomy/LobbyPaths.lean",
+    "FeenstraPoliticalEconomy/ChinaPaths.lean"
   ],
   "theorem_counts": {
     "FeenstraPoliticalEconomy/MedianVoter.lean": 23,
@@ -26,7 +31,12 @@
     "FeenstraPoliticalEconomy/BagwellStaiger.lean": 20,
     "FeenstraPoliticalEconomy/RegionalAgreements.lean": 20,
     "FeenstraPoliticalEconomy/ChinaInvestment.lean": 18,
-    "FeenstraPoliticalEconomy/ProblemsP2.lean": 4
+    "FeenstraPoliticalEconomy/ProblemsP2.lean": 4,
+    "FeenstraPoliticalEconomy/MedianVoterPaths.lean": 23,
+    "FeenstraPoliticalEconomy/TwoCountryPaths.lean": 22,
+    "FeenstraPoliticalEconomy/BagwellStaigerPaths.lean": 9,
+    "FeenstraPoliticalEconomy/LobbyPaths.lean": 13,
+    "FeenstraPoliticalEconomy/ChinaPaths.lean": 9
   },
   "scope": "Feenstra Chapter 9: political economy of trade policy (the median voter tariff, Grossman-Helpman protection for sale, Bagwell-Staiger terms-of-trade theory of trade agreements, Levy)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 9, pp. 300-337"

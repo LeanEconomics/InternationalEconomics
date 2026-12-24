@@ -21,6 +21,8 @@ import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Probability.Moments.Variance
+import FeenstraTwoSectorModels.DifferentiablePaths
+import FeenstraTariffsDumping.MonotonePaths
 set_option autoImplicit false
 
 /-
@@ -4298,6 +4300,1852 @@ theorem empiricalExercise_9_2_alpha_gradient {a σ va vs c : ℝ} (hσ : σ ≠ 
 
 end Feenstra.PoliticalEconomy
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The median voter's tariff from primitives (Feenstra, Chapter 9, pp. 301–303)
+
+The module `MedianVoter` takes factor prices, import supply, demand and GDP as differentiable
+functions of the import price, with the envelope property `G′(p) = y(p)`, and the tariff `τ(s)` of
+(9.5) as differentiable. Here these are derived from the equilibrium conditions.
+
+* Factor prices from zero profits: `medianVoter_rental_falls_of_laborIntensive_import_solved`,
+  `medianVoter_rental_rises_of_capitalIntensive_import_solved`,
+  `medianVoter_tariff_pos_of_laborIntensive_import_solved`,
+  `medianVoter_tariff_neg_of_capitalIntensive_import_solved`.
+* Production side: `MedianVoterProduction` (zero profits and full employment at given product
+  prices). `medianVoterProduction_gdp` (`p·y = wL + rK`), `medianVoterProduction_supply_mono` (the
+  law of supply), `medianVoterProduction_hasDerivAt` (factor prices and outputs are differentiable,
+  and GDP satisfies the envelope property), `medianVoterProduction_exists`.
+* Demand side: `MedianVoterDemand` (`U″ < 0`), `medianVoterDemand_hasDerivAt` (`d′ = 1/U″ < 0`).
+* (9.3): `equation_9_3_solved`, `equation_9_3_solved_capital`, with `m′(p) < 0` derived.
+* (9.4): `medianVoter_optimalTariff_pos_solved` (labour-intensive import: the median voter's tariff
+  is positive), `medianVoter_optimalTariff_neg_solved` (capital-intensive import: negative);
+  instance `medianVoter_optimalTariff_example` (Cobb–Douglas technologies, quadratic utility).
+* (9.5): `equation_9_5_solved`, `equation_9_5_exists`, instance `equation_9_5_exists_instance`.
+-/
+
+namespace Feenstra.PoliticalEconomy
+
+open MWG.GeneralEquilibriumExamples MWG.ConsumerChoice Feenstra.TwoSectorModels
+open Filter Topology Set
+
+variable {M : TwoByTwo}
+
+/-- Feenstra, p. 303, factor prices solved from zero profits: if the import is the labour-intensive
+good `0` (price `s`) and good `1` is the numeraire, then along any positive factor prices that break
+even near `p` the rental is differentiable and `dr/dp < 0`. Neither differentiability nor continuity
+of `w`, `r` is assumed. -/
+theorem medianVoter_rental_falls_of_laborIntensive_import_solved (hM : M.IsModel)
+    (hFI : M.FactorIntensity) {w r : ℝ → ℝ} {p : ℝ} (hp : 0 < p)
+    (hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s) (hzp0 : ∀ᶠ s in 𝓝 p, M.c 0 ![w s, r s] = s)
+    (hzp1 : ∀ᶠ s in 𝓝 p, M.c 1 ![w s, r s] = 1) :
+    ∃ w' r' : ℝ, HasDerivAt w w' p ∧ HasDerivAt r r' p ∧ r' < 0 := by
+  obtain ⟨hw, hr⟩ := hpos.self_of_nhds
+  obtain ⟨cw, cr⟩ := zeroProfit_path_continuousAt hM hFI hpos hzp0 hzp1 continuousAt_id
+    continuousAt_const
+  obtain ⟨h1, h2⟩ := zeroProfit_path_hasDerivAt hM hw hr (zeroProfitDet_pos hM hFI hw hr).ne'
+    cw cr hzp0 hzp1 (hasDerivAt_id' p) (hasDerivAt_const p 1)
+  exact ⟨_, _, h1, h2, medianVoter_rental_falls_of_laborIntensive_import hM hFI hp hw hr h1 h2
+    hzp0 hzp1⟩
+
+/-- Feenstra, p. 303, factor prices solved from zero profits: if the import is the
+capital-intensive good `1` (price `s`) and good `0` is the numeraire, the rental is differentiable
+and `dr/dp > 0`. -/
+theorem medianVoter_rental_rises_of_capitalIntensive_import_solved (hM : M.IsModel)
+    (hFI : M.FactorIntensity) {w r : ℝ → ℝ} {p : ℝ} (hp : 0 < p)
+    (hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s) (hzp0 : ∀ᶠ s in 𝓝 p, M.c 0 ![w s, r s] = 1)
+    (hzp1 : ∀ᶠ s in 𝓝 p, M.c 1 ![w s, r s] = s) :
+    ∃ w' r' : ℝ, HasDerivAt w w' p ∧ HasDerivAt r r' p ∧ 0 < r' := by
+  obtain ⟨hw, hr⟩ := hpos.self_of_nhds
+  obtain ⟨cw, cr⟩ := zeroProfit_path_continuousAt hM hFI hpos hzp0 hzp1 continuousAt_const
+    continuousAt_id
+  obtain ⟨h1, h2⟩ := zeroProfit_path_hasDerivAt hM hw hr (zeroProfitDet_pos hM hFI hw hr).ne'
+    cw cr hzp0 hzp1 (hasDerivAt_const p 1) (hasDerivAt_id' p)
+  exact ⟨_, _, h1, h2, medianVoter_rental_rises_of_capitalIntensive_import hM hFI hp hw hr h1 h2
+    hzp0 hzp1⟩
+
+/-- Feenstra, p. 303, factor prices solved: with a labour-intensive import, `ρᵐ < 1` and `m′ < 0`,
+the derivative `r′` exists and the tariff (9.4) is positive. The version that also derives `m′ < 0`
+is `medianVoter_optimalTariff_pos_solved`. -/
+theorem medianVoter_tariff_pos_of_laborIntensive_import_solved (hM : M.IsModel)
+    (hFI : M.FactorIntensity) {w r : ℝ → ℝ} {p ρ K m' : ℝ} (hp : 0 < p)
+    (hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s) (hzp0 : ∀ᶠ s in 𝓝 p, M.c 0 ![w s, r s] = s)
+    (hzp1 : ∀ᶠ s in 𝓝 p, M.c 1 ![w s, r s] = 1) (hρ : ρ < 1) (hK : 0 < K) (hm : m' < 0) :
+    ∃ r' : ℝ, HasDerivAt r r' p ∧ 0 < (1 - ρ) * r' * K / m' := by
+  obtain ⟨-, r', -, h1, h2⟩ :=
+    medianVoter_rental_falls_of_laborIntensive_import_solved hM hFI hp hpos hzp0 hzp1
+  exact ⟨r', h1, ((equation_9_4_sign hρ hK hm).1).2 h2⟩
+
+/-- Feenstra, p. 303, factor prices solved: with a capital-intensive import, `ρᵐ < 1` and
+`m′ < 0`, the derivative `r′` exists and the tariff (9.4) is negative. -/
+theorem medianVoter_tariff_neg_of_capitalIntensive_import_solved (hM : M.IsModel)
+    (hFI : M.FactorIntensity) {w r : ℝ → ℝ} {p ρ K m' : ℝ} (hp : 0 < p)
+    (hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s) (hzp0 : ∀ᶠ s in 𝓝 p, M.c 0 ![w s, r s] = 1)
+    (hzp1 : ∀ᶠ s in 𝓝 p, M.c 1 ![w s, r s] = s) (hρ : ρ < 1) (hK : 0 < K) (hm : m' < 0) :
+    ∃ r' : ℝ, HasDerivAt r r' p ∧ (1 - ρ) * r' * K / m' < 0 := by
+  obtain ⟨-, r', -, h1, h2⟩ :=
+    medianVoter_rental_rises_of_capitalIntensive_import_solved hM hFI hp hpos hzp0 hzp1
+  exact ⟨r', h1, ((equation_9_4_sign hρ hK hm).2).2 h2⟩
+
+/-- Competitive production at product prices `(p₀, p₁)` in the 2 × 2 model with endowments `L`, `K`
+(Feenstra, p. 302 and Chapter 1): positive factor prices `(w, r)`, nonnegative outputs `(y₀, y₁)`,
+zero profits in both goods and full employment of both factors. -/
+structure MedianVoterProduction (M : TwoByTwo) (K L p₀ p₁ w r y₀ y₁ : ℝ) : Prop where
+  wage_pos : 0 < w
+  rental_pos : 0 < r
+  output_zero : 0 ≤ y₀
+  output_one : 0 ≤ y₁
+  profit_zero : M.c 0 ![w, r] = p₀
+  profit_one : M.c 1 ![w, r] = p₁
+  labour : M.a 0 ![w, r] 0 * y₀ + M.a 1 ![w, r] 0 * y₁ = L
+  capital : M.a 0 ![w, r] 1 * y₀ + M.a 1 ![w, r] 1 * y₁ = K
+
+/-- The unit cost is positive. -/
+theorem medianVoter_unitCost_pos (hM : M.IsModel) (j : Fin 2) {w r : ℝ} (hw : 0 < w)
+    (hr : 0 < r) : 0 < M.c j ![w, r] := by
+  have h0 := hM.a_pos j ![w, r] 0 (jonesFactorPrices_pos hw hr)
+  have h1 := hM.a_pos j ![w, r] 1 (jonesFactorPrices_pos hw hr)
+  rw [TwoByTwo.c, TwoByTwo.dot_two]
+  exact add_pos (mul_pos hw h0) (mul_pos hr h1)
+
+/-- Feenstra, p. 302: GDP equals factor income, `p₀ y₀ + p₁ y₁ = w L + r K`. -/
+theorem medianVoterProduction_gdp {K L p₀ p₁ w r y₀ y₁ : ℝ}
+    (h : MedianVoterProduction M K L p₀ p₁ w r y₀ y₁) :
+    p₀ * y₀ + p₁ * y₁ = w * L + r * K := by
+  have e0 := h.profit_zero
+  have e1 := h.profit_one
+  rw [TwoByTwo.c, TwoByTwo.dot_two] at e0 e1
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at e0 e1
+  rw [← e0, ← e1, ← h.labour, ← h.capital]
+  ring
+
+/-- Competitive outputs maximise the value of production: outputs produced from the same endowments
+at other prices are worth at most `w L + r K` at the current prices. -/
+theorem medianVoterProduction_revenue_le (hM : M.IsModel)
+    {K L p₀ p₁ w r y₀ y₁ q₀ q₁ w' r' z₀ z₁ : ℝ}
+    (h : MedianVoterProduction M K L p₀ p₁ w r y₀ y₁)
+    (h' : MedianVoterProduction M K L q₀ q₁ w' r' z₀ z₁) :
+    p₀ * z₀ + p₁ * z₁ ≤ p₀ * y₀ + p₁ * y₁ := by
+  have hs := jonesFactorPrices_pos h.wage_pos h.rental_pos
+  have hs' := jonesFactorPrices_pos h'.wage_pos h'.rental_pos
+  have hc : ∀ j, M.c j ![w, r] ≤ w * M.a j ![w', r'] 0 + r * M.a j ![w', r'] 1 := fun j => by
+    have := hM.a_min j ![w, r] hs _ (hM.a_mem j ![w', r'] hs').1 (hM.a_mem j ![w', r'] hs').2.ge
+    rwa [TwoByTwo.dot_two ![w, r] (M.a j ![w', r'])] at this
+  have e0 := mul_le_mul_of_nonneg_right (h.profit_zero ▸ hc 0) h'.output_zero
+  have e1 := mul_le_mul_of_nonneg_right (h.profit_one ▸ hc 1) h'.output_one
+  rw [medianVoterProduction_gdp h, ← h'.labour, ← h'.capital]
+  linarith
+
+/-- The law of supply: outputs move with product prices,
+`(q₀ - p₀)(z₀ - y₀) + (q₁ - p₁)(z₁ - y₁) ≥ 0`. -/
+theorem medianVoterProduction_supply_mono (hM : M.IsModel)
+    {K L p₀ p₁ w r y₀ y₁ q₀ q₁ w' r' z₀ z₁ : ℝ}
+    (h : MedianVoterProduction M K L p₀ p₁ w r y₀ y₁)
+    (h' : MedianVoterProduction M K L q₀ q₁ w' r' z₀ z₁) :
+    0 ≤ (q₀ - p₀) * (z₀ - y₀) + (q₁ - p₁) * (z₁ - y₁) := by
+  have h1 := medianVoterProduction_revenue_le hM h h'
+  have h2 := medianVoterProduction_revenue_le hM h' h
+  linarith
+
+/-- If `(y s - y p)(s - p) ≥ 0` near `p`, the derivative of `y` at `p` is nonnegative. -/
+theorem medianVoter_deriv_nonneg {y : ℝ → ℝ} {y' p : ℝ} (hy : HasDerivAt y y' p)
+    (h : ∀ᶠ s in 𝓝 p, 0 ≤ (s - p) * (y s - y p)) : 0 ≤ y' := by
+  refine ge_of_tendsto hy.tendsto_slope ?_
+  filter_upwards [h.filter_mono nhdsWithin_le_nhds] with s hs
+  rw [slope_def_field]
+  have e : (y s - y p) / (s - p) = (s - p) * (y s - y p) / (s - p) ^ 2 := by
+    rcases eq_or_ne (s - p) 0 with h0 | h0
+    · simp [h0]
+    · field_simp
+  rw [e]
+  positivity
+
+/-- Unit input requirements along a differentiable path of factor prices, when they are
+differentiable in the relative factor price `ω = w/r`. -/
+theorem medianVoter_input_differentiableAt (hM : M.IsModel) {w r : ℝ → ℝ} {w' r' p : ℝ}
+    (hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s) (hw : HasDerivAt w w' p) (hr : HasDerivAt r r' p)
+    {j l : Fin 2} (ha : DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w p / r p)) :
+    DifferentiableAt ℝ (fun s => M.a j ![w s, r s] l) p := by
+  have h : DifferentiableAt ℝ (fun s => M.a j ![w s / r s, 1] l) p :=
+    DifferentiableAt.comp (g := fun ω => M.a j ![ω, 1] l) (f := fun s => w s / r s) p ha
+      (hw.differentiableAt.fun_div hr.differentiableAt hpos.self_of_nhds.2.ne')
+  refine h.congr_of_eventuallyEq (hpos.mono fun s hs => ?_)
+  simp only [twoSector_a_eq_rel hM j hs.1 hs.2]
+
+/-- Feenstra, p. 302 (the envelope theorem used in (9.3)) and Chapter 1: along competitive
+production at differentiable product prices, with good `0` labour intensive and unit inputs
+differentiable in `w/r`, factor prices and outputs are differentiable, and GDP
+`G = w L + r K` satisfies `G′ = y₀ p₀′ + y₁ p₁′`. The paths are not assumed continuous. -/
+theorem medianVoterProduction_hasDerivAt (hM : M.IsModel) (hFI : M.FactorIntensity)
+    {w r y₀ y₁ p₀ p₁ : ℝ → ℝ} {K L p p₀' p₁' : ℝ}
+    (hprod : ∀ᶠ s in 𝓝 p, MedianVoterProduction M K L (p₀ s) (p₁ s) (w s) (r s) (y₀ s) (y₁ s))
+    (hp₀ : HasDerivAt p₀ p₀' p) (hp₁ : HasDerivAt p₁ p₁' p)
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w p / r p)) :
+    DifferentiableAt ℝ w p ∧ DifferentiableAt ℝ r p ∧ DifferentiableAt ℝ y₀ p ∧
+      DifferentiableAt ℝ y₁ p ∧
+      HasDerivAt (fun s => w s * L + r s * K) (y₀ p * p₀' + y₁ p * p₁') p := by
+  have h0 := hprod.self_of_nhds
+  have hw := h0.wage_pos
+  have hr := h0.rental_pos
+  have hpos : ∀ᶠ s in 𝓝 p, 0 < w s ∧ 0 < r s :=
+    hprod.mono fun s h => ⟨h.wage_pos, h.rental_pos⟩
+  have hz0 : ∀ᶠ s in 𝓝 p, M.c 0 ![w s, r s] = p₀ s := hprod.mono fun s h => h.profit_zero
+  have hz1 : ∀ᶠ s in 𝓝 p, M.c 1 ![w s, r s] = p₁ s := hprod.mono fun s h => h.profit_one
+  have hD := (zeroProfitDet_pos hM hFI hw hr).ne'
+  obtain ⟨cw, cr⟩ := zeroProfit_path_continuousAt hM hFI hpos hz0 hz1 hp₀.continuousAt
+    hp₁.continuousAt
+  obtain ⟨dw, dr⟩ := zeroProfit_path_hasDerivAt hM hw hr hD cw cr hz0 hz1 hp₀ hp₁
+  have da := fun j l => (medianVoter_input_differentiableAt hM hpos dw dr (ha j l)).hasDerivAt
+  have hD' : M.a 0 ![w p, r p] 0 * M.a 1 ![w p, r p] 1 -
+      M.a 1 ![w p, r p] 0 * M.a 0 ![w p, r p] 1 ≠ 0 := hD
+  obtain ⟨d0, d1⟩ := linearPair_hasDerivAt (da 0 0) (da 1 0) (da 0 1) (da 1 1)
+    (hasDerivAt_const p L) (hasDerivAt_const p K) hD'
+    (hprod.mono fun s h => ⟨h.labour, h.capital⟩)
+  refine ⟨dw.differentiableAt, dr.differentiableAt, d0.differentiableAt, d1.differentiableAt,
+    ((dw.mul_const L).fun_add (dr.mul_const K)).congr_deriv ?_⟩
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hD, ← h0.labour,
+    ← h0.capital, zeroProfitDet]
+  ring
+
+/-- Existence of the production side near an equilibrium with both goods produced: if
+`(w₀, r₀, z₀, z₁)` is a competitive equilibrium of production at the prices `(p₀(p), p₁(p))` with
+`z₀, z₁ > 0`, then such an equilibrium exists at all nearby prices `(p₀(s), p₁(s))`. -/
+theorem medianVoterProduction_exists (hM : M.IsModel) (hFI : M.FactorIntensity)
+    {p₀ p₁ : ℝ → ℝ} {K L p p₀' p₁' w₀ r₀ z₀ z₁ : ℝ}
+    (h : MedianVoterProduction M K L (p₀ p) (p₁ p) w₀ r₀ z₀ z₁) (hz₀ : 0 < z₀) (hz₁ : 0 < z₁)
+    (hp₀ : HasDerivAt p₀ p₀' p) (hp₁ : HasDerivAt p₁ p₁' p)
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w₀ / r₀)) :
+    ∃ w r y₀ y₁ : ℝ → ℝ, w p = w₀ ∧ r p = r₀ ∧ y₀ p = z₀ ∧ y₁ p = z₁ ∧
+      ∀ᶠ s in 𝓝 p, MedianVoterProduction M K L (p₀ s) (p₁ s) (w s) (r s) (y₀ s) (y₁ s) := by
+  have hD := (zeroProfitDet_pos hM hFI h.wage_pos h.rental_pos).ne'
+  obtain ⟨w, r, hw0, hr0, hpos, hc0, hc1, dw, dr⟩ := zeroProfit_path_exists hM h.wage_pos
+    h.rental_pos hD h.profit_zero h.profit_one hp₀ hp₁
+  subst hw0 hr0
+  have da := fun j l => (medianVoter_input_differentiableAt hM hpos dw dr (ha j l)).hasDerivAt
+  have hD' : M.a 0 ![w p, r p] 0 * M.a 1 ![w p, r p] 1 -
+      M.a 1 ![w p, r p] 0 * M.a 0 ![w p, r p] 1 ≠ 0 := hD
+  obtain ⟨y₀, y₁, hy⟩ := linearPair_exists (u := fun _ => L) (v := fun _ => K)
+    (da 0 0).continuousAt (da 1 0).continuousAt (da 0 1).continuousAt (da 1 1).continuousAt hD'
+  obtain ⟨d0, d1⟩ := linearPair_hasDerivAt (da 0 0) (da 1 0) (da 0 1) (da 1 1)
+    (hasDerivAt_const p L) (hasDerivAt_const p K) hD' hy
+  have e1 := (linearPair_iff hD').1 hy.self_of_nhds
+  have e2 := (linearPair_iff hD').1 ⟨h.labour, h.capital⟩
+  have hy0 : y₀ p = z₀ := e1.1.trans e2.1.symm
+  have hy1 : y₁ p = z₁ := e1.2.trans e2.2.symm
+  refine ⟨w, r, y₀, y₁, rfl, rfl, hy0, hy1, ?_⟩
+  filter_upwards [hpos, hc0, hc1, hy, d0.continuousAt.eventually (Ioi_mem_nhds (hy0 ▸ hz₀)),
+    d1.continuousAt.eventually (Ioi_mem_nhds (hy1 ▸ hz₁))] with s k1 k2 k3 k4 k5 k6
+  exact ⟨k1.1, k1.2, le_of_lt k5, le_of_lt k6, k2, k3, k4.1, k4.2⟩
+
+/-- Preferences over the import good (Feenstra, (9.1), pp. 301–302): on an open interval `C` of
+consumption levels `U` has derivative `dU`, which has derivative `d2U < 0`. -/
+structure MedianVoterDemand (U dU d2U : ℝ → ℝ) (C : Set ℝ) : Prop where
+  isOpen : IsOpen C
+  convex : Convex ℝ C
+  utility : ∀ c ∈ C, HasDerivAt U (dU c) c
+  marginal : ∀ c ∈ C, HasDerivAt dU (d2U c) c
+  concave : ∀ c ∈ C, d2U c < 0
+
+/-- Feenstra, p. 302: the demand `d(p)` defined by `U′(d(p)) = p` is differentiable with
+`d′ = 1/U″ < 0`. No regularity of `d` is assumed. -/
+theorem medianVoterDemand_hasDerivAt {U dU d2U d : ℝ → ℝ} {C : Set ℝ}
+    (hU : MedianVoterDemand U dU d2U C) {p : ℝ} (hd : ∀ᶠ q in 𝓝 p, d q ∈ C ∧ dU (d q) = q) :
+    HasDerivAt d (1 / d2U (d p)) p ∧ 1 / d2U (d p) < 0 := by
+  have h0 := hd.self_of_nhds.1
+  exact ⟨separablePath_hasDerivAt_of_strictAntiOn (s := fun q => q) (hU.isOpen.mem_nhds h0)
+    (TariffsDumping.strictAntiOn_of_hasDerivAt_neg hU.convex hU.marginal hU.concave)
+    (hd.mono fun _ h => h.1) (hd.mono fun _ h => h.2) (hU.marginal _ h0) (hasDerivAt_id' p)
+    (hU.concave _ h0).ne, one_div_neg.2 (hU.concave _ h0)⟩
+
+/-- Feenstra, (9.3), p. 302, from primitives, labour-intensive import: demand solves `U′(d) = p`,
+factor prices and outputs are the competitive ones at the domestic price `p = p* + t` of good `0`
+(the import, labour intensive) with good `1` the numeraire, GDP is `G = wL + rK`, and tariff revenue
+is redistributed. Then `r′ < 0`, `y′ ≥ 0` and `m′ = d′L − y′ < 0` exist, and
+`dVʰ/dt = (ρʰ − 1) r′ K/L + t m′/L`. -/
+theorem equation_9_3_solved (hM : M.IsModel) (hFI : M.FactorIntensity) {U dU d2U d : ℝ → ℝ}
+    {C : Set ℝ} (hU : MedianVoterDemand U dU d2U C) {w r y yn : ℝ → ℝ} {pstar K L ρ t : ℝ}
+    (hL : 0 < L) (hd : ∀ᶠ q in 𝓝 (pstar + t), d q ∈ C ∧ dU (d q) = q)
+    (hprod : ∀ᶠ q in 𝓝 (pstar + t), MedianVoterProduction M K L q 1 (w q) (r q) (y q) (yn q))
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w (pstar + t) / r (pstar + t))) :
+    ∃ r' m' : ℝ, HasDerivAt r r' (pstar + t) ∧ r' < 0 ∧
+      HasDerivAt (medianVoterImports d y L) m' (pstar + t) ∧ m' < 0 ∧
+      HasDerivAt (medianVoterUtilityOfTariff d U y (fun q => w q * L + r q * K) r pstar K L ρ)
+        ((ρ - 1) * r' * K / L + t * m' / L) t := by
+  have h0 := hprod.self_of_nhds
+  have hp : 0 < pstar + t :=
+    h0.profit_zero ▸ medianVoter_unitCost_pos hM 0 h0.wage_pos h0.rental_pos
+  obtain ⟨-, dr, dy, -, dG⟩ := medianVoterProduction_hasDerivAt hM hFI hprod
+    (hasDerivAt_id' (pstar + t)) (hasDerivAt_const (pstar + t) 1) ha
+  obtain ⟨-, r', -, hr1, hr2⟩ := medianVoter_rental_falls_of_laborIntensive_import_solved hM hFI hp
+    (hprod.mono fun s h => ⟨h.wage_pos, h.rental_pos⟩) (hprod.mono fun s h => h.profit_zero)
+    (hprod.mono fun s h => h.profit_one)
+  obtain ⟨hd1, hd2⟩ := medianVoterDemand_hasDerivAt hU hd
+  have hy' : 0 ≤ deriv y (pstar + t) := medianVoter_deriv_nonneg dy.hasDerivAt
+    (hprod.mono fun s h => by simpa using medianVoterProduction_supply_mono hM h0 h)
+  have hU0 : HasDerivAt U (pstar + t) (d (pstar + t)) := by
+    have h := hU.utility _ hd.self_of_nhds.1
+    rwa [hd.self_of_nhds.2] at h
+  refine ⟨r', _, hr1, hr2, (hd1.mul_const L).sub dy.hasDerivAt, ?_,
+    equation_9_3 hL.ne' hd1 hU0 dy.hasDerivAt (dG.congr_deriv (by ring)) hr1⟩
+  linarith [mul_neg_of_neg_of_pos hd2 hL]
+
+/-- Feenstra, (9.3), p. 302, from primitives, capital-intensive import: as `equation_9_3_solved`,
+with the import the capital-intensive good `1` and good `0` the numeraire; now `r′ > 0`. -/
+theorem equation_9_3_solved_capital (hM : M.IsModel) (hFI : M.FactorIntensity)
+    {U dU d2U d : ℝ → ℝ} {C : Set ℝ} (hU : MedianVoterDemand U dU d2U C) {w r y yn : ℝ → ℝ}
+    {pstar K L ρ t : ℝ} (hL : 0 < L) (hd : ∀ᶠ q in 𝓝 (pstar + t), d q ∈ C ∧ dU (d q) = q)
+    (hprod : ∀ᶠ q in 𝓝 (pstar + t), MedianVoterProduction M K L 1 q (w q) (r q) (yn q) (y q))
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w (pstar + t) / r (pstar + t))) :
+    ∃ r' m' : ℝ, HasDerivAt r r' (pstar + t) ∧ 0 < r' ∧
+      HasDerivAt (medianVoterImports d y L) m' (pstar + t) ∧ m' < 0 ∧
+      HasDerivAt (medianVoterUtilityOfTariff d U y (fun q => w q * L + r q * K) r pstar K L ρ)
+        ((ρ - 1) * r' * K / L + t * m' / L) t := by
+  have h0 := hprod.self_of_nhds
+  have hp : 0 < pstar + t :=
+    h0.profit_one ▸ medianVoter_unitCost_pos hM 1 h0.wage_pos h0.rental_pos
+  obtain ⟨-, dr, -, dy, dG⟩ := medianVoterProduction_hasDerivAt hM hFI hprod
+    (hasDerivAt_const (pstar + t) 1) (hasDerivAt_id' (pstar + t)) ha
+  obtain ⟨-, r', -, hr1, hr2⟩ := medianVoter_rental_rises_of_capitalIntensive_import_solved hM hFI
+    hp (hprod.mono fun s h => ⟨h.wage_pos, h.rental_pos⟩) (hprod.mono fun s h => h.profit_zero)
+    (hprod.mono fun s h => h.profit_one)
+  obtain ⟨hd1, hd2⟩ := medianVoterDemand_hasDerivAt hU hd
+  have hy' : 0 ≤ deriv y (pstar + t) := medianVoter_deriv_nonneg dy.hasDerivAt
+    (hprod.mono fun s h => by simpa using medianVoterProduction_supply_mono hM h0 h)
+  have hU0 : HasDerivAt U (pstar + t) (d (pstar + t)) := by
+    have h := hU.utility _ hd.self_of_nhds.1
+    rwa [hd.self_of_nhds.2] at h
+  refine ⟨r', _, hr1, hr2, (hd1.mul_const L).sub dy.hasDerivAt, ?_,
+    equation_9_3 hL.ne' hd1 hU0 dy.hasDerivAt (dG.congr_deriv (by ring)) hr1⟩
+  linarith [mul_neg_of_neg_of_pos hd2 hL]
+
+/-- Feenstra, (9.4), p. 303, from primitives: let the tariff `t` satisfy the median voter's
+first-order condition `dVᵐ/dt = 0` (true at any interior optimum, `IsLocalMax.deriv_eq_zero`), let
+the median voter own less capital than average, `ρᵐ < 1`, and let the import be labour intensive.
+Then `t = (1 − ρᵐ) r′ K/m′ > 0`: an import tariff. Hypotheses: technology (`IsModel`,
+`FactorIntensity`, unit inputs differentiable), preferences (`U″ < 0`), and the equilibrium
+conditions near the domestic price. -/
+theorem medianVoter_optimalTariff_pos_solved (hM : M.IsModel) (hFI : M.FactorIntensity)
+    {U dU d2U d : ℝ → ℝ} {C : Set ℝ} (hU : MedianVoterDemand U dU d2U C) {w r y yn : ℝ → ℝ}
+    {pstar K L ρ t : ℝ} (hL : 0 < L) (hK : 0 < K) (hρ : ρ < 1)
+    (hd : ∀ᶠ q in 𝓝 (pstar + t), d q ∈ C ∧ dU (d q) = q)
+    (hprod : ∀ᶠ q in 𝓝 (pstar + t), MedianVoterProduction M K L q 1 (w q) (r q) (y q) (yn q))
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w (pstar + t) / r (pstar + t)))
+    (hfoc : deriv (medianVoterUtilityOfTariff d U y (fun q => w q * L + r q * K) r pstar K L ρ) t
+      = 0) :
+    ∃ r' m' : ℝ, HasDerivAt r r' (pstar + t) ∧
+      HasDerivAt (medianVoterImports d y L) m' (pstar + t) ∧ t = (1 - ρ) * r' * K / m' ∧ 0 < t := by
+  obtain ⟨r', m', h1, h2, h3, h4, h5⟩ :=
+    equation_9_3_solved (ρ := ρ) hM hFI hU hL hd hprod ha
+  have h := (equation_9_4 hL.ne' h4.ne).1 (h5.deriv.symm.trans hfoc)
+  exact ⟨r', m', h1, h3, h, h ▸ ((equation_9_4_sign hρ hK h4).1).2 h2⟩
+
+/-- Feenstra, (9.4), p. 303, from primitives: as `medianVoter_optimalTariff_pos_solved`, but with a
+capital-intensive import. Then the median voter's tariff is negative: an import subsidy. -/
+theorem medianVoter_optimalTariff_neg_solved (hM : M.IsModel) (hFI : M.FactorIntensity)
+    {U dU d2U d : ℝ → ℝ} {C : Set ℝ} (hU : MedianVoterDemand U dU d2U C) {w r y yn : ℝ → ℝ}
+    {pstar K L ρ t : ℝ} (hL : 0 < L) (hK : 0 < K) (hρ : ρ < 1)
+    (hd : ∀ᶠ q in 𝓝 (pstar + t), d q ∈ C ∧ dU (d q) = q)
+    (hprod : ∀ᶠ q in 𝓝 (pstar + t), MedianVoterProduction M K L 1 q (w q) (r q) (yn q) (y q))
+    (ha : ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) (w (pstar + t) / r (pstar + t)))
+    (hfoc : deriv (medianVoterUtilityOfTariff d U y (fun q => w q * L + r q * K) r pstar K L ρ) t
+      = 0) :
+    ∃ r' m' : ℝ, HasDerivAt r r' (pstar + t) ∧
+      HasDerivAt (medianVoterImports d y L) m' (pstar + t) ∧ t = (1 - ρ) * r' * K / m' ∧ t < 0 := by
+  obtain ⟨r', m', h1, h2, h3, h4, h5⟩ :=
+    equation_9_3_solved_capital (ρ := ρ) hM hFI hU hL hd hprod ha
+  have h := (equation_9_4 hL.ne' h4.ne).1 (h5.deriv.symm.trans hfoc)
+  exact ⟨r', m', h1, h3, h, h ▸ ((equation_9_4_sign hρ hK h4).2).2 h2⟩
+
+/-- Unit costs of the Cobb–Douglas model at equal factor prices: `c(v, v) = v c(1, 1)`. -/
+theorem medianVoter_cdUnitCost_diag {α v : ℝ} (h0 : 0 < α) (h1 : α < 1) (hv : 0 < v) :
+    cdUnitCost α v v = v * cdUnitCost α 1 1 := by
+  have hp := cdUnitCost_pos h0 h1 one_pos one_pos
+  refine Real.log_injOn_pos (cdUnitCost_pos h0 h1 hv hv) (mul_pos hv hp) ?_
+  rw [Real.log_mul hv.ne' hp.ne', log_cdUnitCost h0 h1 hv hv, log_cdUnitCost h0 h1 one_pos one_pos,
+    Real.log_one]
+  ring
+
+/-- The unit inputs of the Cobb–Douglas model are differentiable in the relative factor price. -/
+theorem medianVoter_cd_input_differentiableAt {α : Fin 2 → ℝ} (h0 : ∀ j, 0 < α j) {ω : ℝ}
+    (hω : 0 < ω) (j l : Fin 2) :
+    DifferentiableAt ℝ (fun v => (cdTwoByTwo α).a j ![v, 1] l) ω := by
+  have hc : DifferentiableAt ℝ (fun v => cdUnitCost (α j) v 1) ω :=
+    ((differentiableAt_id.div_const (α j)).rpow_const
+      (Or.inl (div_pos hω (h0 j)).ne')).mul_const _
+  fin_cases l
+  · exact (hc.const_mul (α j)).fun_div differentiableAt_id hω.ne'
+  · exact (hc.const_mul (1 - α j)).div_const 1
+
+/-- Non-vacuity of `medianVoter_optimalTariff_pos_solved`: Cobb–Douglas technologies with labour
+shares `2/3` (import) and `1/3` (numeraire), `K = L = 1`, `U(c) = 2c − c²/2` (demand
+`d(p) = 2 − p`), world price `9/10` and tariff `1/10`. There are competitive factor prices and
+outputs near the domestic price 1, and a capital ratio `ρ < 1` of the median voter, for which every
+hypothesis holds, including the first-order condition. -/
+theorem medianVoter_optimalTariff_example :
+    ∃ (w r y yn : ℝ → ℝ) (ρ : ℝ), ρ < 1 ∧
+      MedianVoterDemand (fun c => 2 * c - c ^ 2 / 2) (fun c => 2 - c) (fun _ => -1) univ ∧
+      (∀ᶠ q in 𝓝 (9 / 10 + 1 / 10 : ℝ),
+        MedianVoterProduction (cdTwoByTwo ![2 / 3, 1 / 3]) 1 1 q 1 (w q) (r q) (y q) (yn q)) ∧
+      (∀ j l, DifferentiableAt ℝ (fun ω => (cdTwoByTwo ![2 / 3, 1 / 3]).a j ![ω, 1] l)
+        (w (9 / 10 + 1 / 10) / r (9 / 10 + 1 / 10))) ∧
+      deriv (medianVoterUtilityOfTariff (fun p => 2 - p) (fun c => 2 * c - c ^ 2 / 2) y
+        (fun q => w q * 1 + r q * 1) r (9 / 10) 1 1 ρ) (1 / 10) = 0 := by
+  have h0 : ∀ j, 0 < (![2 / 3, 1 / 3] : Fin 2 → ℝ) j := fun j => by fin_cases j <;> norm_num
+  have h1 : ∀ j, (![2 / 3, 1 / 3] : Fin 2 → ℝ) j < 1 := fun j => by fin_cases j <;> norm_num
+  have hM := cdTwoByTwo_isModel h0 h1
+  have hFI := cdTwoByTwo_factorIntensity h0 h1 (by norm_num)
+  set M := cdTwoByTwo ![2 / 3, 1 / 3] with hMdef
+  set c := cdUnitCost (2 / 3) 1 1 with hc
+  have hc0 : 0 < c := cdUnitCost_pos (by norm_num) (by norm_num) one_pos one_pos
+  have hc' : cdUnitCost (1 / 3) 1 1 = c := by
+    rw [hc, cdUnitCost, cdUnitCost, mul_comm]
+    norm_num
+  have hv : 0 < c⁻¹ := inv_pos.2 hc0
+  have hs := jonesFactorPrices_pos hv hv
+  have k0 : cdUnitCost (2 / 3) c⁻¹ c⁻¹ = 1 := by
+    rw [medianVoter_cdUnitCost_diag (by norm_num) (by norm_num) hv, ← hc, inv_mul_cancel₀ hc0.ne']
+  have k1 : cdUnitCost (1 / 3) c⁻¹ c⁻¹ = 1 := by
+    rw [medianVoter_cdUnitCost_diag (by norm_num) (by norm_num) hv, hc', inv_mul_cancel₀ hc0.ne']
+  have a00 : M.a 0 ![c⁻¹, c⁻¹] 0 = 2 / 3 * c := by
+    change 2 / 3 * cdUnitCost (2 / 3) c⁻¹ c⁻¹ / c⁻¹ = _
+    rw [k0]; field_simp
+  have a01 : M.a 0 ![c⁻¹, c⁻¹] 1 = 1 / 3 * c := by
+    change (1 - 2 / 3) * cdUnitCost (2 / 3) c⁻¹ c⁻¹ / c⁻¹ = _
+    rw [k0]; field_simp; norm_num
+  have a10 : M.a 1 ![c⁻¹, c⁻¹] 0 = 1 / 3 * c := by
+    change 1 / 3 * cdUnitCost (1 / 3) c⁻¹ c⁻¹ / c⁻¹ = _
+    rw [k1]; field_simp
+  have a11 : M.a 1 ![c⁻¹, c⁻¹] 1 = 2 / 3 * c := by
+    change (1 - 1 / 3) * cdUnitCost (1 / 3) c⁻¹ c⁻¹ / c⁻¹ = _
+    rw [k1]; field_simp; norm_num
+  have hpt : MedianVoterProduction M 1 1 (9 / 10 + 1 / 10) 1 c⁻¹ c⁻¹ c⁻¹ c⁻¹ :=
+    { wage_pos := hv
+      rental_pos := hv
+      output_zero := hv.le
+      output_one := hv.le
+      profit_zero := by
+        rw [hMdef, cdTwoByTwo_c _ _ hs]
+        exact k0.trans (by norm_num)
+      profit_one := by
+        rw [hMdef, cdTwoByTwo_c _ _ hs]
+        exact k1
+      labour := by rw [a00, a10]; field_simp; norm_num
+      capital := by rw [a01, a11]; field_simp; norm_num }
+  have hin : ∀ {ω : ℝ}, 0 < ω → ∀ j l, DifferentiableAt ℝ (fun ω => M.a j ![ω, 1] l) ω :=
+    fun hω j l => medianVoter_cd_input_differentiableAt h0 hω j l
+  obtain ⟨w, r, y, yn, hw0, hr0, -, -, hprod⟩ := medianVoterProduction_exists hM hFI
+    (p₀ := fun q => q) (p₁ := fun _ => 1) hpt hv hv (hasDerivAt_id' _) (hasDerivAt_const _ _)
+    (hin (div_pos hv hv))
+  have ha := hin (ω := w (9 / 10 + 1 / 10) / r (9 / 10 + 1 / 10))
+    (by rw [hw0, hr0]; exact div_pos hv hv)
+  have hU : MedianVoterDemand (fun c => 2 * c - c ^ 2 / 2) (fun c => 2 - c) (fun _ => -1) univ :=
+    { isOpen := isOpen_univ
+      convex := convex_univ
+      utility := fun x _ => (((hasDerivAt_id' x).const_mul 2).fun_sub
+        ((hasDerivAt_pow 2 x).div_const 2)).congr_deriv (by norm_num)
+      marginal := fun x _ => (hasDerivAt_id' x).const_sub 2
+      concave := fun _ _ => by norm_num }
+  have hd : ∀ᶠ q in 𝓝 (9 / 10 + 1 / 10 : ℝ), (2 - q) ∈ (univ : Set ℝ) ∧ 2 - (2 - q) = q :=
+    Eventually.of_forall fun q => ⟨mem_univ _, by ring⟩
+  obtain ⟨r', m', e1, e2, e3, e4, -⟩ := equation_9_3_solved (ρ := 0) (d := fun q => 2 - q) hM hFI hU
+    one_pos hd hprod ha
+  refine ⟨w, r, y, yn, 1 - 1 / 10 * m' / r', ?_, hU, hprod, ha, ?_⟩
+  · have : 0 < 1 / 10 * m' / r' := div_pos_of_neg_of_neg (by linarith) e2
+    linarith
+  · obtain ⟨r₁, m₁, f1, -, f3, -, f5⟩ := equation_9_3_solved (ρ := 1 - 1 / 10 * m' / r')
+      (d := fun q => 2 - q) hM hFI hU one_pos hd hprod ha
+    rw [f5.deriv, f1.unique e1, f3.unique e3]
+    have := e2.ne
+    field_simp
+    ring
+
+/-- Feenstra, (9.5), p. 303, tariff solved: let `R = r′(p* + ·)` and `M = m′(p* + ·)` be
+differentiable on an open interval `T` of tariffs, and let the median voter's second-order condition
+`d²Vᵐ/dt² = −s R′ K/L + (M + t M′)/L < 0` hold on `T` for `s` near `s₀`. Then any tariffs `τ(s)` in
+`T` that satisfy the first-order condition near `s₀` are differentiable, with
+`dτ/ds = (R K/L)/(d²Vᵐ/dt²)`, `s = 1 − ρᵐ`; the tariff rises with inequality if `r′ < 0` and falls
+if `r′ > 0`. -/
+theorem equation_9_5_solved {R Rd N Nd τ : ℝ → ℝ} {T : Set ℝ} {s₀ K L : ℝ} (hTo : IsOpen T)
+    (hTc : Convex ℝ T) (hR : ∀ t ∈ T, HasDerivAt R (Rd t) t) (hN : ∀ t ∈ T, HasDerivAt N (Nd t) t)
+    (hsoc : ∀ᶠ s in 𝓝 s₀, ∀ t ∈ T, -s * Rd t * K / L + (N t + t * Nd t) / L < 0)
+    (hfoc : ∀ᶠ s in 𝓝 s₀, τ s ∈ T ∧ -s * R (τ s) * K / L + τ s * N (τ s) / L = 0) :
+    HasDerivAt τ ((R (τ s₀) * K / L) /
+        (-s₀ * Rd (τ s₀) * K / L + (N (τ s₀) + τ s₀ * Nd (τ s₀)) / L)) s₀ ∧
+      (0 < K → 0 < L → (R (τ s₀) < 0 → 0 < (R (τ s₀) * K / L) /
+          (-s₀ * Rd (τ s₀) * K / L + (N (τ s₀) + τ s₀ * Nd (τ s₀)) / L)) ∧
+        (0 < R (τ s₀) → (R (τ s₀) * K / L) /
+          (-s₀ * Rd (τ s₀) * K / L + (N (τ s₀) + τ s₀ * Nd (τ s₀)) / L) < 0)) := by
+  have hT0 := hfoc.self_of_nhds.1
+  have hV2 := hsoc.self_of_nhds _ hT0
+  refine ⟨?_, fun hK hL => equation_9_5_sign hK hL hV2⟩
+  have hR2 : DifferentiableAt ℝ (fun v : ℝ × ℝ => R v.2) (s₀, τ s₀) :=
+    DifferentiableAt.comp (g := R) (f := Prod.snd) (s₀, τ s₀) (hR _ hT0).differentiableAt
+      differentiableAt_snd
+  have hN2 : DifferentiableAt ℝ (fun v : ℝ × ℝ => N v.2) (s₀, τ s₀) :=
+    DifferentiableAt.comp (g := N) (f := Prod.snd) (s₀, τ s₀) (hN _ hT0).differentiableAt
+      differentiableAt_snd
+  have hN3 : DifferentiableAt ℝ (fun v : ℝ × ℝ => v.2 * N v.2) (s₀, τ s₀) :=
+    differentiableAt_snd.fun_mul hN2
+  have hR3 : DifferentiableAt ℝ (fun v : ℝ × ℝ => -v.1 * R v.2) (s₀, τ s₀) :=
+    differentiableAt_fst.fun_neg.fun_mul hR2
+  have hF : DifferentiableAt ℝ
+      (fun v : ℝ × ℝ => -v.1 * R v.2 * K / L + v.2 * N v.2 / L) (s₀, τ s₀) := by
+    simp only [div_eq_mul_inv]
+    exact ((hR3.mul_const K).mul_const L⁻¹).fun_add (hN3.mul_const L⁻¹)
+  have h := scalarPath_hasDerivAt_of_strictAntiOn (p := τ)
+    (F := fun v : ℝ × ℝ => -v.1 * R v.2 * K / L + v.2 * N v.2 / L) (hTo.mem_nhds hT0)
+    (hsoc.mono fun s hs => TariffsDumping.strictAntiOn_of_hasDerivAt_neg hTc
+      (fun t ht => medianVoter_secondDerivative (hR t ht) (hN t ht)) hs)
+    (fun q _ => (((continuousAt_id.neg.mul continuousAt_const).mul continuousAt_const).div_const
+      L).add continuousAt_const) (hfoc.mono fun _ h => h.1) (hfoc.mono fun _ h => h.2) hF
+    ((((hasDerivAt_id' s₀).fun_neg.mul_const (R (τ s₀))).mul_const K).div_const L |>.add_const
+      (τ s₀ * N (τ s₀) / L)) (medianVoter_secondDerivative (hR _ hT0) (hN _ hT0)) hV2.ne
+  exact h.congr_deriv (by ring)
+
+/-- Feenstra, (9.5), p. 303, existence form: if `τ₀ ∈ T` satisfies the median voter's first-order
+condition at `s₀` and the second-order condition holds on `T` for `s` near `s₀`, a tariff function
+`τ(s)` through `τ₀` satisfying the first-order condition exists near `s₀`, is the only one with
+values in `T`, and has the derivative (9.5). -/
+theorem equation_9_5_exists {R Rd N Nd : ℝ → ℝ} {T : Set ℝ} {s₀ τ₀ K L : ℝ} (hTo : IsOpen T)
+    (hTc : Convex ℝ T) (hR : ∀ t ∈ T, HasDerivAt R (Rd t) t) (hN : ∀ t ∈ T, HasDerivAt N (Nd t) t)
+    (hsoc : ∀ᶠ s in 𝓝 s₀, ∀ t ∈ T, -s * Rd t * K / L + (N t + t * Nd t) / L < 0) (hT0 : τ₀ ∈ T)
+    (h0 : -s₀ * R τ₀ * K / L + τ₀ * N τ₀ / L = 0) :
+    ∃ τ : ℝ → ℝ, τ s₀ = τ₀ ∧
+      (∀ᶠ s in 𝓝 s₀, τ s ∈ T ∧ -s * R (τ s) * K / L + τ s * N (τ s) / L = 0) ∧
+      (∀ᶠ s in 𝓝 s₀, ∀ q ∈ T, -s * R q * K / L + q * N q / L = 0 → q = τ s) ∧
+      HasDerivAt τ ((R τ₀ * K / L) / (-s₀ * Rd τ₀ * K / L + (N τ₀ + τ₀ * Nd τ₀) / L)) s₀ := by
+  obtain ⟨τ, h1, h2, -, h4⟩ := TariffsDumping.antitonePath_exists
+    (F := fun s q => -s * R q * K / L + q * N q / L) (D := fun _ => T) (t₀ := s₀) (p₀ := τ₀)
+    (hsoc.mono fun s hs => TariffsDumping.strictAntiOn_of_hasDerivAt_neg hTc
+      (fun t ht => medianVoter_secondDerivative (hR t ht) (hN t ht)) hs)
+    (continuousAt_snd.eventually (hTo.mem_nhds hT0))
+    (Eventually.of_forall fun s t ht =>
+      (medianVoter_secondDerivative (hR t ht) (hN t ht)).continuousAt.continuousWithinAt)
+    (Eventually.of_forall fun q => (((continuousAt_id.neg.mul continuousAt_const).mul
+      continuousAt_const).div_const L).add continuousAt_const) h0
+  have h := (equation_9_5_solved hTo hTc hR hN hsoc h2).1
+  rw [h1] at h
+  exact ⟨τ, h1, h2, h4, h⟩
+
+/-- Non-vacuity of `equation_9_5_exists`: `r′ = −1`, `m′ = −1`, `K = L = 1` and inequality
+`s₀ = 1/2`: the tariff is `1/2` and rises one for one with inequality. -/
+theorem equation_9_5_exists_instance :
+    ∃ τ : ℝ → ℝ, τ (1 / 2) = 1 / 2 ∧ HasDerivAt τ 1 (1 / 2) := by
+  obtain ⟨τ, h1, -, -, h⟩ := equation_9_5_exists (R := fun _ => -1) (Rd := fun _ => 0)
+    (N := fun _ => -1) (Nd := fun _ => 0) (T := univ) (s₀ := 1 / 2) (τ₀ := 1 / 2) (K := 1)
+    (L := 1) isOpen_univ convex_univ (fun t _ => hasDerivAt_const t _)
+    (fun t _ => hasDerivAt_const t _) (Eventually.of_forall fun s t _ => by norm_num) (mem_univ _)
+    (by norm_num)
+  exact ⟨τ, h1, h.congr_deriv (by norm_num)⟩
+
+end Feenstra.PoliticalEconomy
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The world price as a differentiable function of the two tariffs (Feenstra, Ch. 9, pp. 315–319)
+
+The modules `TwoCountry` and `ProblemsP2` take the world price `p^w(τ, τ*)` as differentiable. Here
+that is proved from market clearing (9.21), `m(p^w τ) = x*(p^w/τ*)`, with `m' < 0 < x*'` on open
+intervals of prices. Neither continuity nor differentiability of the price is assumed, and `m`, `x*`
+need only be differentiable, not `C¹`.
+
+* `TwoCountryMarket` (the primitives), `twoCountryClears` (equilibrium at given tariffs), instance
+  `twoCountryMarket_linear` (`m(p) = 2 - p`, `x*(p*) = p*`), `twoCountryClears_linear`.
+* `twoCountryClears_unique`; `twoCountryPrice_exists`: near one equilibrium the price
+  `p^w(τ, τ*)` exists, is the only one, and has the total derivative `twoCountryPriceDeriv`, with
+  the signs (9.22) (`twoCountryPriceDeriv_signs`).
+* `twoCountryPrice_hasFDerivAt`: every market-clearing `p^w(τ, τ*)` is differentiable;
+  `twoCountryPrice_hasDerivAt_curve`: also along any differentiable curve of tariffs.
+* (9.22): `equation_9_22_tau_solved`, `equation_9_22_tauStar_solved`, `problem_9_4_solved`,
+  `problem_9_4_exists`.
+* (9.25), (9.26): `equation_9_25a_solved`, `equation_9_25b_solved`, `equation_9_26_cross_solved`.
+* (9.29): `equation_9_29_solved` (the locus of constant `p^w` is a differentiable curve with
+  positive slope), `equation_9_29_exists`, instance `equation_9_29_exists_example`.
+-/
+
+namespace Feenstra.PoliticalEconomy
+
+open Filter Topology Set
+
+/-- Primitives of the two-country model (Feenstra, p. 315): on an open interval `Q` of positive
+home prices import demand `m` has derivative `m' < 0`; on an open interval `E` of positive foreign
+prices export supply `x*` has derivative `x*' > 0`. -/
+structure TwoCountryMarket (m m' xs xs' : ℝ → ℝ) (Q E : Set ℝ) : Prop where
+  isOpen_home : IsOpen Q
+  convex_home : Convex ℝ Q
+  home_pos : ∀ q ∈ Q, 0 < q
+  isOpen_foreign : IsOpen E
+  convex_foreign : Convex ℝ E
+  imports : ∀ q ∈ Q, HasDerivAt m (m' q) q
+  imports_neg : ∀ q ∈ Q, m' q < 0
+  exports : ∀ q ∈ E, HasDerivAt xs (xs' q) q
+  exports_pos : ∀ q ∈ E, 0 < xs' q
+
+/-- Feenstra, (9.21), p. 315: the world price `q` clears the market at the tariff pair
+`x = (τ, τ*)`: `m(q τ) = x*(q/τ*)`, with the home price `q τ` in `Q` and the foreign price `q/τ*`
+in `E`. -/
+def twoCountryClears (m xs : ℝ → ℝ) (Q E : Set ℝ) (x : ℝ × ℝ) (q : ℝ) : Prop :=
+  q * x.1 ∈ Q ∧ q / x.2 ∈ E ∧ m (q * x.1) = xs (q / x.2)
+
+variable {m m' xs xs' : ℝ → ℝ} {Q E : Set ℝ}
+
+/-- A market-clearing world price is positive (home tariff factor `τ > 0`). -/
+theorem twoCountryClears_pos (H : TwoCountryMarket m m' xs xs' Q E) {x : ℝ × ℝ} {q : ℝ}
+    (h1 : 0 < x.1) (h : twoCountryClears m xs Q E x q) : 0 < q :=
+  (pos_iff_pos_of_mul_pos (H.home_pos _ h.1)).2 h1
+
+/-- Excess demand is strictly decreasing in the world price, on prices in the domain. -/
+theorem twoCountryMarket_excess_lt (H : TwoCountryMarket m m' xs xs' Q E) {x : ℝ × ℝ} {p q : ℝ}
+    (h1 : 0 < x.1) (h2 : 0 < x.2) (hpQ : p * x.1 ∈ Q) (hpE : p / x.2 ∈ E) (hqQ : q * x.1 ∈ Q)
+    (hqE : q / x.2 ∈ E) (hpq : p < q) :
+    m (q * x.1) - xs (q / x.2) < m (p * x.1) - xs (p / x.2) := by
+  have hm := TariffsDumping.strictAntiOn_of_hasDerivAt_neg H.convex_home H.imports H.imports_neg
+    hpQ hqQ (mul_lt_mul_of_pos_right hpq h1)
+  have hx := TariffsDumping.strictMonoOn_of_hasDerivAt_pos H.convex_foreign H.exports H.exports_pos
+    hpE hqE (div_lt_div_of_pos_right hpq h2)
+  linarith
+
+/-- Feenstra, (9.21), p. 315: at given tariffs at most one world price clears the market. -/
+theorem twoCountryClears_unique (H : TwoCountryMarket m m' xs xs' Q E) {x : ℝ × ℝ} {p q : ℝ}
+    (h1 : 0 < x.1) (h2 : 0 < x.2) (hp : twoCountryClears m xs Q E x p)
+    (hq : twoCountryClears m xs Q E x q) : p = q := by
+  rcases lt_trichotomy p q with h | h | h
+  · have := twoCountryMarket_excess_lt H h1 h2 hp.1 hp.2.1 hq.1 hq.2.1 h
+    linarith [hp.2.2, hq.2.2]
+  · exact h
+  · have := twoCountryMarket_excess_lt H h1 h2 hq.1 hq.2.1 hp.1 hp.2.1 h
+    linarith [hp.2.2, hq.2.2]
+
+/-- The total derivative of the world price in `(τ, τ*)` given by implicit differentiation of
+(9.21) at the price `q`, with `m' = μ` and `x*' = ξ`:
+`dp^w = -μ q/(μ τ - ξ/τ*) dτ - ξ q/(τ* (μ τ τ* - ξ)) dτ*`. -/
+noncomputable def twoCountryPriceDeriv (μ ξ : ℝ) (x : ℝ × ℝ) (q : ℝ) : ℝ × ℝ →L[ℝ] ℝ :=
+  (-μ * q / (μ * x.1 - ξ / x.2)) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+    (-ξ * q / (x.2 * (μ * x.1 * x.2 - ξ))) • ContinuousLinearMap.snd ℝ ℝ ℝ
+
+/-- The partial derivatives in `twoCountryPriceDeriv`. -/
+theorem twoCountryPriceDeriv_partials (μ ξ : ℝ) (x : ℝ × ℝ) (q : ℝ) :
+    twoCountryPriceDeriv μ ξ x q (1, 0) = -μ * q / (μ * x.1 - ξ / x.2) ∧
+      twoCountryPriceDeriv μ ξ x q (0, 1) = -ξ * q / (x.2 * (μ * x.1 * x.2 - ξ)) := by
+  constructor <;> simp [twoCountryPriceDeriv]
+
+/-- Feenstra, (9.22), p. 315: the signs `∂p^w/∂τ < 0 < ∂p^w/∂τ*`. -/
+theorem twoCountryPriceDeriv_signs {μ ξ : ℝ} {x : ℝ × ℝ} {q : ℝ} (hμ : μ < 0) (hξ : 0 < ξ)
+    (h1 : 0 < x.1) (h2 : 0 < x.2) (hq : 0 < q) :
+    twoCountryPriceDeriv μ ξ x q (1, 0) < 0 ∧ 0 < twoCountryPriceDeriv μ ξ x q (0, 1) := by
+  rw [(twoCountryPriceDeriv_partials μ ξ x q).1, (twoCountryPriceDeriv_partials μ ξ x q).2]
+  have h3 : μ * x.1 < 0 := mul_neg_of_neg_of_pos hμ h1
+  refine ⟨div_neg_of_pos_of_neg (by nlinarith) (by linarith [div_pos hξ h2]), ?_⟩
+  exact div_pos_of_neg_of_neg (by nlinarith)
+    (mul_neg_of_pos_of_neg h2 (by linarith [mul_neg_of_neg_of_pos h3 h2]))
+
+/-- Near an equilibrium `(N, p₀)` there is, for tariffs close to `N`, a clearing price within any
+given distance of `p₀` (intermediate value theorem). -/
+theorem twoCountryPrice_near (H : TwoCountryMarket m m' xs xs' Q E) {N : ℝ × ℝ} {p₀ ε : ℝ}
+    (h1 : 0 < N.1) (h2 : 0 < N.2) (h0 : twoCountryClears m xs Q E N p₀) (hε : 0 < ε) :
+    ∀ᶠ x in 𝓝 N, ∃ q ∈ Ioo (p₀ - ε) (p₀ + ε), twoCountryClears m xs Q E x q := by
+  have hdom : ∀ᶠ q in 𝓝 p₀, (q * N.1 ∈ Q ∧ q / N.2 ∈ E) ∧ q ∈ Ioo (p₀ - ε) (p₀ + ε) :=
+    (((continuousAt_id.mul continuousAt_const).eventually (H.isOpen_home.mem_nhds h0.1)).and
+      ((continuousAt_id.div_const N.2).eventually (H.isOpen_foreign.mem_nhds h0.2.1))).and
+      (Ioo_mem_nhds (by linarith) (by linarith))
+  obtain ⟨l, ⟨⟨hlQ, hlE⟩, hlε⟩, hl⟩ :=
+    ((hdom.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Iio p₀))).exists
+  obtain ⟨u, ⟨⟨huQ, huE⟩, huε⟩, hu⟩ :=
+    ((hdom.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Ioi p₀))).exists
+  have hl : l < p₀ := hl
+  have hu : p₀ < u := hu
+  have hcQ : ∀ q : ℝ, ContinuousAt (fun x : ℝ × ℝ => q * x.1) N := fun q =>
+    continuousAt_const.mul continuousAt_fst
+  have hcE : ∀ q : ℝ, ContinuousAt (fun x : ℝ × ℝ => q / x.2) N := fun q =>
+    continuousAt_const.div continuousAt_snd h2.ne'
+  have hcF : ∀ q : ℝ, q * N.1 ∈ Q → q / N.2 ∈ E →
+      ContinuousAt (fun x : ℝ × ℝ => m (q * x.1) - xs (q / x.2)) N := fun q ha hb =>
+    (ContinuousAt.comp (f := fun x : ℝ × ℝ => q * x.1) (H.imports _ ha).continuousAt (hcQ q)).sub
+      (ContinuousAt.comp (f := fun x : ℝ × ℝ => q / x.2) (H.exports _ hb).continuousAt (hcE q))
+  have hFl : 0 < m (l * N.1) - xs (l / N.2) := by
+    have := twoCountryMarket_excess_lt H h1 h2 hlQ hlE h0.1 h0.2.1 hl
+    linarith [h0.2.2]
+  have hFu : m (u * N.1) - xs (u / N.2) < 0 := by
+    have := twoCountryMarket_excess_lt H h1 h2 h0.1 h0.2.1 huQ huE hu
+    linarith [h0.2.2]
+  filter_upwards [(hcQ l).eventually (H.isOpen_home.mem_nhds hlQ),
+    (hcQ u).eventually (H.isOpen_home.mem_nhds huQ),
+    (hcE l).eventually (H.isOpen_foreign.mem_nhds hlE),
+    (hcE u).eventually (H.isOpen_foreign.mem_nhds huE),
+    (hcF l hlQ hlE).eventually (Ioi_mem_nhds hFl), (hcF u huQ huE).eventually (Iio_mem_nhds hFu),
+    continuousAt_fst.eventually (Ioi_mem_nhds h1), continuousAt_snd.eventually (Ioi_mem_nhds h2)]
+    with x k1 k2 k3 k4 k5 k6 k7 k8
+  have hx1 : (0 : ℝ) < x.1 := k7
+  have hx2 : (0 : ℝ) < x.2 := k8
+  have hQ : ∀ q ∈ Icc l u, q * x.1 ∈ Q := fun q hq => H.convex_home.ordConnected.out k1 k2
+    ⟨mul_le_mul_of_nonneg_right hq.1 hx1.le, mul_le_mul_of_nonneg_right hq.2 hx1.le⟩
+  have hE : ∀ q ∈ Icc l u, q / x.2 ∈ E := fun q hq => H.convex_foreign.ordConnected.out k3 k4
+    ⟨div_le_div_of_nonneg_right hq.1 hx2.le, div_le_div_of_nonneg_right hq.2 hx2.le⟩
+  have hc : ContinuousOn (fun q => m (q * x.1) - xs (q / x.2)) (Icc l u) := fun q hq =>
+    ((ContinuousAt.comp (f := fun q => q * x.1) (H.imports _ (hQ q hq)).continuousAt
+      (continuousAt_id.mul continuousAt_const)).sub
+      (ContinuousAt.comp (f := fun q => q / x.2) (H.exports _ (hE q hq)).continuousAt
+        (continuousAt_id.div_const x.2))).continuousWithinAt
+  obtain ⟨q, hq, hq0⟩ := intermediate_value_Icc' (hl.trans hu).le hc
+    ⟨le_of_lt k6, le_of_lt k5⟩
+  exact ⟨q, ⟨hlε.1.trans_le hq.1, hq.2.trans_lt huε.2⟩, hQ q hq, hE q hq, sub_eq_zero.1 hq0⟩
+
+/-- Every market-clearing price function is continuous. -/
+theorem twoCountryPrice_continuousAt (H : TwoCountryMarket m m' xs xs' Q E) {P : ℝ × ℝ → ℝ}
+    {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x)) : ContinuousAt P N := by
+  refine Metric.tendsto_nhds.2 fun ε hε => ?_
+  filter_upwards [twoCountryPrice_near H h1 h2 hclear.self_of_nhds hε, hclear,
+    continuousAt_fst.eventually (Ioi_mem_nhds h1), continuousAt_snd.eventually (Ioi_mem_nhds h2)]
+    with x ⟨q, hq, hqc⟩ hx k1 k2
+  rw [twoCountryClears_unique H k1 k2 hx hqc, Real.dist_eq, abs_lt]
+  exact ⟨by linarith [hq.1], by linarith [hq.2]⟩
+
+/-- Feenstra, (9.21)–(9.22), p. 315: every market-clearing world price `p^w(τ, τ*)` is
+differentiable in the two tariffs jointly, with the derivative `twoCountryPriceDeriv`. Hypotheses:
+the primitives, positive tariff factors, and market clearing near `N`. -/
+theorem twoCountryPrice_hasFDerivAt (H : TwoCountryMarket m m' xs xs' Q E) {P : ℝ × ℝ → ℝ}
+    {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x)) :
+    HasFDerivAt P (twoCountryPriceDeriv (m' (P N * N.1)) (xs' (P N / N.2)) N (P N)) N := by
+  obtain ⟨hQ0, hE0, -⟩ := hclear.self_of_nhds
+  set μ := m' (P N * N.1) with hμ
+  set ξ := xs' (P N / N.2) with hξ
+  have hμ0 : μ < 0 := H.imports_neg _ hQ0
+  have hξ0 : 0 < ξ := H.exports_pos _ hE0
+  have hq : HasFDerivAt (fun v : (ℝ × ℝ) × ℝ => v.2) (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)
+    (N, P N) := hasFDerivAt_snd
+  have hτ : HasFDerivAt (fun v : (ℝ × ℝ) × ℝ => v.1.1)
+      (ContinuousLinearMap.fst ℝ ℝ ℝ ∘L ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ) (N, P N) :=
+    (ContinuousLinearMap.fst ℝ ℝ ℝ ∘L ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ).hasFDerivAt
+  have hτs : HasFDerivAt (fun v : (ℝ × ℝ) × ℝ => v.1.2)
+      (ContinuousLinearMap.snd ℝ ℝ ℝ ∘L ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ) (N, P N) :=
+    (ContinuousLinearMap.snd ℝ ℝ ℝ ∘L ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ).hasFDerivAt
+  have hinv := (hasDerivAt_inv h2.ne').comp_hasFDerivAt (N, P N) hτs
+  have hA := (H.imports _ hQ0).comp_hasFDerivAt (N, P N) (hq.mul hτ)
+  have hB := (show HasDerivAt xs ξ (P N * (N.2)⁻¹) from H.exports _ hE0).comp_hasFDerivAt (N, P N)
+    (hq.mul hinv)
+  have hF := hA.sub hB
+  have hD : μ * N.1 - ξ / N.2 < 0 := by
+    linarith [mul_neg_of_neg_of_pos hμ0 h1, div_pos hξ0 h2]
+  have hD' : μ * N.1 * N.2 - ξ ≠ 0 := by
+    have := mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hμ0 h1) h2
+    exact (by linarith : μ * N.1 * N.2 - ξ < 0).ne
+  have h := TwoSectorModels.scalarPath_hasFDerivAt (p := P) (t₀ := N) hF ?_
+    (twoCountryPrice_continuousAt H h1 h2 hclear) (hclear.mono fun x hx => ?_)
+  · refine h.congr_fderiv ?_
+    ext
+    · simp [twoCountryPriceDeriv, ← hμ]
+      field_simp
+    · simp [twoCountryPriceDeriv, ← hμ]
+      field_simp
+  · simp only [smul_add, neg_smul, smul_neg, Function.comp_apply, sub_apply, add_apply, smul_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', Prod.fst_zero, smul_eq_mul,
+      mul_zero, ContinuousLinearMap.coe_snd', mul_one, zero_add, neg_apply, Prod.snd_zero, neg_zero,
+      ne_eq, ← hμ]
+    rw [← div_eq_mul_inv]
+    linarith
+  · simp only [Pi.sub_apply, Function.comp_apply, Pi.mul_apply]
+    rw [sub_eq_zero, ← div_eq_mul_inv]
+    exact hx.2.2
+
+/-- Feenstra, (9.21)–(9.22), p. 315, existence form: from one equilibrium `p₀` at the tariffs `N`,
+the world price is, near `N`, a function `p^w(τ, τ*)` of the tariffs. It clears the market, is the
+only clearing price, and is differentiable at `N` with `∂p^w/∂τ < 0 < ∂p^w/∂τ*`. -/
+theorem twoCountryPrice_exists (H : TwoCountryMarket m m' xs xs' Q E) {N : ℝ × ℝ} {p₀ : ℝ}
+    (h1 : 0 < N.1) (h2 : 0 < N.2) (h0 : twoCountryClears m xs Q E N p₀) :
+    ∃ P : ℝ × ℝ → ℝ, P N = p₀ ∧ (∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x)) ∧
+      (∀ᶠ x in 𝓝 N, ∀ q, twoCountryClears m xs Q E x q → q = P x) ∧
+      HasFDerivAt P (twoCountryPriceDeriv (m' (p₀ * N.1)) (xs' (p₀ / N.2)) N p₀) N ∧
+      twoCountryPriceDeriv (m' (p₀ * N.1)) (xs' (p₀ / N.2)) N p₀ (1, 0) < 0 ∧
+      0 < twoCountryPriceDeriv (m' (p₀ * N.1)) (xs' (p₀ / N.2)) N p₀ (0, 1) := by
+  have hex : ∀ᶠ x in 𝓝 N, ∃ q, twoCountryClears m xs Q E x q :=
+    (twoCountryPrice_near H h1 h2 h0 one_pos).mono fun x ⟨q, _, hq⟩ => ⟨q, hq⟩
+  obtain ⟨P, hP⟩ := hex.choice
+  have hPN : P N = p₀ := twoCountryClears_unique H h1 h2 hP.self_of_nhds h0
+  have hd := twoCountryPrice_hasFDerivAt H h1 h2 hP
+  rw [hPN] at hd
+  refine ⟨P, hPN, hP, ?_, hd, twoCountryPriceDeriv_signs (H.imports_neg _ h0.1)
+    (H.exports_pos _ h0.2.1) h1 h2 (twoCountryClears_pos H h1 h0)⟩
+  filter_upwards [hP, continuousAt_fst.eventually (Ioi_mem_nhds h1),
+    continuousAt_snd.eventually (Ioi_mem_nhds h2)] with x hx k1 k2 q hq
+  exact twoCountryClears_unique H k1 k2 hq hx
+
+/-- The world price along a differentiable curve `c(s)` of tariff pairs: any market-clearing price
+path is differentiable, with the derivative given by the chain rule. -/
+theorem twoCountryPrice_hasDerivAt_curve (H : TwoCountryMarket m m' xs xs' Q E) {P : ℝ → ℝ}
+    {c : ℝ → ℝ × ℝ} {s₀ : ℝ} {c' : ℝ × ℝ} (h1 : 0 < (c s₀).1) (h2 : 0 < (c s₀).2)
+    (hc : HasDerivAt c c' s₀) (hclear : ∀ᶠ s in 𝓝 s₀, twoCountryClears m xs Q E (c s) (P s)) :
+    HasDerivAt P (twoCountryPriceDeriv (m' (P s₀ * (c s₀).1)) (xs' (P s₀ / (c s₀).2)) (c s₀)
+      (P s₀) c') s₀ := by
+  obtain ⟨R, -, -, huniq, hd, -, -⟩ := twoCountryPrice_exists H h1 h2 hclear.self_of_nhds
+  refine (hd.comp_hasDerivAt (x := s₀) hc).congr_of_eventuallyEq ?_
+  filter_upwards [hclear, hc.continuousAt.eventually huniq] with s hs hu using hu _ hs
+
+/-- Feenstra, (9.22), p. 315 (Problem 9.4), world price solved from (9.21): let `P(s) = p^w(s, τ*)`
+clear the market near `τ`. Then `P` is differentiable, `∂p^w/∂τ = -m' p^w/(m' τ - x*'/τ*) < 0`,
+and the domestic price rises, `∂p/∂τ = p^w + τ ∂p^w/∂τ > 0`. -/
+theorem equation_9_22_tau_solved (H : TwoCountryMarket m m' xs xs' Q E) {P : ℝ → ℝ} {τ τs : ℝ}
+    (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τ, twoCountryClears m xs Q E (s, τs) (P s)) :
+    ∃ a : ℝ, HasDerivAt P a τ ∧ HasDerivAt (fun s => P s * s) (P τ + τ * a) τ ∧
+      a = -m' (P τ * τ) * P τ / (m' (P τ * τ) * τ - xs' (P τ / τs) / τs) ∧ a < 0 ∧
+      0 < P τ + τ * a := by
+  have h := twoCountryPrice_hasDerivAt_curve H (c := fun s => (s, τs)) (c' := (1, 0)) hτ hτs
+    ((hasDerivAt_id' τ).prodMk (hasDerivAt_const τ τs)) hclear
+  obtain ⟨hQ0, hE0, -⟩ := hclear.self_of_nhds
+  refine ⟨_, h, ((h.fun_mul (hasDerivAt_id' τ)).congr_deriv (by ring)), ?_⟩
+  exact equation_9_22_tau (hclear.mono fun s hs => hs.2.2) h (H.imports _ hQ0) (H.exports _ hE0)
+    (H.imports_neg _ hQ0) (H.exports_pos _ hE0)
+    (twoCountryClears_pos H hτ hclear.self_of_nhds) hτ hτs
+
+/-- Feenstra, (9.22), p. 315 (Problem 9.4), world price solved from (9.21): let `P(s) = p^w(τ, s)`
+clear the market near `τ*`. Then `P` is differentiable,
+`∂p^w/∂τ* = -x*' p^w/(τ* (m' τ τ* - x*')) > 0`, and the foreign price `p* = p^w/τ*` falls. -/
+theorem equation_9_22_tauStar_solved (H : TwoCountryMarket m m' xs xs' Q E) {P : ℝ → ℝ}
+    {τ τs : ℝ} (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (τ, s) (P s)) :
+    ∃ b : ℝ, HasDerivAt P b τs ∧
+      HasDerivAt (fun s => P s / s) ((b * τs - P τs * 1) / τs ^ 2) τs ∧
+      b = -xs' (P τs / τs) * P τs / (τs * (m' (P τs * τ) * τ * τs - xs' (P τs / τs))) ∧ 0 < b ∧
+      (b * τs - P τs * 1) / τs ^ 2 < 0 := by
+  have h := twoCountryPrice_hasDerivAt_curve H (c := fun s => (τ, s)) (c' := (0, 1)) hτ hτs
+    ((hasDerivAt_const τs τ).prodMk (hasDerivAt_id' τs)) hclear
+  obtain ⟨hQ0, hE0, -⟩ := hclear.self_of_nhds
+  refine ⟨_, h, h.fun_div (hasDerivAt_id' τs) hτs.ne', ?_⟩
+  exact equation_9_22_tauStar (hclear.mono fun s hs => hs.2.2) h (H.imports _ hQ0)
+    (H.exports _ hE0) (H.imports_neg _ hQ0) (H.exports_pos _ hE0)
+    (twoCountryClears_pos H hτ hclear.self_of_nhds) hτ hτs
+
+/-- Feenstra, Problem 9.4, p. 336, world price solved from (9.21): if `p^w(τ, τ*)` clears the market
+near the tariff pair `(τ, τ*)`, its partial derivatives exist and satisfy the four inequalities
+(9.22), as do those of `p = p^w τ` and `p* = p^w/τ*`. -/
+theorem problem_9_4_solved (H : TwoCountryMarket m m' xs xs' Q E) {pw : ℝ → ℝ → ℝ} {τ τs : ℝ}
+    (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ x : ℝ × ℝ in 𝓝 (τ, τs), twoCountryClears m xs Q E x (pw x.1 x.2)) :
+    ∃ a b : ℝ, HasDerivAt (fun s => pw s τs) a τ ∧ HasDerivAt (fun s => pw τ s) b τs ∧
+      HasDerivAt (fun s => pw s τs * s) (pw τ τs + τ * a) τ ∧
+      HasDerivAt (fun s => pw τ s / s) ((b * τs - pw τ τs * 1) / τs ^ 2) τs ∧
+      a < 0 ∧ 0 < pw τ τs + τ * a ∧ 0 < b ∧ (b * τs - pw τ τs * 1) / τs ^ 2 < 0 := by
+  have c1 : ContinuousAt (fun s : ℝ => (s, τs)) τ := continuousAt_id.prodMk continuousAt_const
+  have c2 : ContinuousAt (fun s : ℝ => (τ, s)) τs := continuousAt_const.prodMk continuousAt_id
+  obtain ⟨a, ha, ha', -, ha1, ha2⟩ :=
+    equation_9_22_tau_solved H (P := fun s => pw s τs) hτ hτs (c1.eventually hclear)
+  obtain ⟨b, hb, hb', -, hb1, hb2⟩ :=
+    equation_9_22_tauStar_solved H (P := fun s => pw τ s) hτ hτs (c2.eventually hclear)
+  exact ⟨a, b, ha, hb, ha', hb', ha1, ha2, hb1, hb2⟩
+
+/-- Feenstra, Problem 9.4, p. 336, existence form: from one equilibrium `p₀` at `(τ, τ*)`, a
+market-clearing `p^w(τ, τ*)` exists nearby and satisfies the inequalities (9.22). -/
+theorem problem_9_4_exists (H : TwoCountryMarket m m' xs xs' Q E) {τ τs p₀ : ℝ}
+    (hτ : 0 < τ) (hτs : 0 < τs) (h0 : twoCountryClears m xs Q E (τ, τs) p₀) :
+    ∃ (pw : ℝ → ℝ → ℝ) (a b : ℝ), pw τ τs = p₀ ∧
+      (∀ᶠ x : ℝ × ℝ in 𝓝 (τ, τs), twoCountryClears m xs Q E x (pw x.1 x.2)) ∧
+      HasDerivAt (fun s => pw s τs) a τ ∧ HasDerivAt (fun s => pw τ s) b τs ∧
+      a < 0 ∧ 0 < p₀ + τ * a ∧ 0 < b ∧ (b * τs - p₀ * 1) / τs ^ 2 < 0 := by
+  obtain ⟨P, hP0, hP, -⟩ := twoCountryPrice_exists H (N := (τ, τs)) hτ hτs h0
+  obtain ⟨a, b, ha, hb, -, -, h⟩ :=
+    problem_9_4_solved H (pw := fun x y => P (x, y)) hτ hτs hP
+  simp only [hP0] at h
+  exact ⟨fun x y => P (x, y), a, b, hP0, hP, ha, hb, h⟩
+
+/-- Feenstra, (9.25a) and (9.26a), pp. 316–317, world price solved from (9.21): along the
+market-clearing `P(s) = p^w(s, τ*)`, the reduced form `G[p^w(τ, τ*), τ]` has derivative
+`G_p ∂p^w/∂τ + G_τ`, where `∂p^w/∂τ < 0` exists. -/
+theorem equation_9_25a_solved (H : TwoCountryMarket m m' xs xs' Q E) {G : ℝ × ℝ → ℝ}
+    {L : ℝ × ℝ →L[ℝ] ℝ} {P : ℝ → ℝ} {τ τs : ℝ} (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τ, twoCountryClears m xs Q E (s, τs) (P s))
+    (hG : HasFDerivAt G L (P τ, τ)) :
+    ∃ a : ℝ, HasDerivAt P a τ ∧ a < 0 ∧
+      HasDerivAt (fun s => G (P s, s)) (L (1, 0) * a + L (0, 1)) τ := by
+  obtain ⟨a, ha, -, -, ha0, -⟩ := equation_9_22_tau_solved H hτ hτs hclear
+  exact ⟨a, ha, ha0, equation_9_25a hG ha⟩
+
+/-- Feenstra, (9.25b) and (9.26b), p. 317, world price solved from (9.21): along the
+market-clearing `P(s) = p^w(τ, s)`, the foreign reduced form has derivative
+`G*_p ∂p^w/∂τ* + G*_τ*`, where `∂p^w/∂τ* > 0` exists. -/
+theorem equation_9_25b_solved (H : TwoCountryMarket m m' xs xs' Q E) {Gs : ℝ × ℝ → ℝ}
+    {L : ℝ × ℝ →L[ℝ] ℝ} {P : ℝ → ℝ} {τ τs : ℝ} (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (τ, s) (P s))
+    (hG : HasFDerivAt Gs L (P τs, τs)) :
+    ∃ b : ℝ, HasDerivAt P b τs ∧ 0 < b ∧
+      HasDerivAt (fun s => Gs (P s, s)) (L (1, 0) * b + L (0, 1)) τs := by
+  obtain ⟨b, hb, -, -, hb0, -⟩ := equation_9_22_tauStar_solved H hτ hτs hclear
+  exact ⟨b, hb, hb0, equation_9_25b hG hb⟩
+
+/-- Feenstra, (9.26) and (9.27), pp. 317–318, world price solved from (9.21): the foreign tariff
+moves the home objective only through the world price, `G̃_τ* = G_p ∂p^w/∂τ*` with
+`∂p^w/∂τ* > 0`, so a foreign tariff hurts home when `G_p < 0`. -/
+theorem equation_9_26_cross_solved (H : TwoCountryMarket m m' xs xs' Q E) {G : ℝ × ℝ → ℝ}
+    {L : ℝ × ℝ →L[ℝ] ℝ} {P : ℝ → ℝ} {τ τs : ℝ} (hτ : 0 < τ) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (τ, s) (P s))
+    (hG : HasFDerivAt G L (P τs, τ)) :
+    ∃ b : ℝ, HasDerivAt P b τs ∧ 0 < b ∧ HasDerivAt (fun s => G (P s, τ)) (L (1, 0) * b) τs ∧
+      (L (1, 0) < 0 → L (1, 0) * b < 0) := by
+  obtain ⟨b, hb, -, -, hb0, -⟩ := equation_9_22_tauStar_solved H hτ hτs hclear
+  exact ⟨b, hb, hb0, equation_9_26_cross hG hb, fun h => mul_neg_of_neg_of_pos h hb0⟩
+
+/-- Feenstra, (9.29), p. 319, solved: let the world price stay at `π` along the tariff pairs
+`(T(s), s)`, that is, `π` clears the market at each of them for `s` near `τ*`. Then the locus `T` is
+differentiable with slope `dτ/dτ* = -(∂p^w/∂τ*)/(∂p^w/∂τ) > 0`. The locus is not assumed
+differentiable or continuous. -/
+theorem equation_9_29_solved (H : TwoCountryMarket m m' xs xs' Q E) {T : ℝ → ℝ} {π τs : ℝ}
+    (hT : 0 < T τs) (hτs : 0 < τs)
+    (hclear : ∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (T s, s) π) :
+    HasDerivAt T (-(twoCountryPriceDeriv (m' (π * T τs)) (xs' (π / τs)) (T τs, τs) π (0, 1) /
+        twoCountryPriceDeriv (m' (π * T τs)) (xs' (π / τs)) (T τs, τs) π (1, 0))) τs ∧
+      0 < -(twoCountryPriceDeriv (m' (π * T τs)) (xs' (π / τs)) (T τs, τs) π (0, 1) /
+        twoCountryPriceDeriv (m' (π * T τs)) (xs' (π / τs)) (T τs, τs) π (1, 0)) := by
+  have h0 := hclear.self_of_nhds
+  have hπ : 0 < π := twoCountryClears_pos H hT h0
+  have hμ := H.imports_neg _ h0.1
+  have hξ := H.exports_pos _ h0.2.1
+  obtain ⟨hs1, hs2⟩ := twoCountryPriceDeriv_signs (x := (T τs, τs)) hμ hξ hT hτs hπ
+  refine ⟨?_, neg_pos.2 (div_neg_of_pos_of_neg hs2 hs1)⟩
+  have hdiv : HasDerivAt (fun s : ℝ => π / s) (-π / τs ^ 2) τs :=
+    ((hasDerivAt_const τs π).fun_div (hasDerivAt_id' τs) hτs.ne').congr_deriv (by ring)
+  have hz : HasDerivAt (fun s => π * T s) (xs' (π / τs) * (-π / τs ^ 2) / m' (π * T τs)) τs :=
+    TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn (x := fun s => π * T s)
+      (s := fun s => xs (π / s)) (H.isOpen_home.mem_nhds h0.1)
+      (TariffsDumping.strictAntiOn_of_hasDerivAt_neg H.convex_home H.imports H.imports_neg)
+      (hclear.mono fun s hs => hs.1) (hclear.mono fun s hs => hs.2.2) (H.imports _ h0.1)
+      ((H.exports _ h0.2.1).comp τs hdiv) hμ.ne
+  have hT' := hz.const_mul π⁻¹
+  simp only [inv_mul_cancel_left₀ hπ.ne'] at hT'
+  refine hT'.congr_deriv ?_
+  rw [(twoCountryPriceDeriv_partials _ _ _ _).1, (twoCountryPriceDeriv_partials _ _ _ _).2]
+  set μ := m' (π * T τs)
+  set ξ := xs' (π / τs)
+  have hD : μ * T τs * τs - ξ ≠ 0 := by
+    have := mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hμ hT) hτs
+    exact (by linarith : μ * T τs * τs - ξ < 0).ne
+  have hμ' := hμ.ne
+  have e : μ * T τs - ξ / τs = (μ * T τs * τs - ξ) / τs := by field_simp
+  have hD' : τs * μ * T τs - ξ ≠ 0 := by
+    have e' : τs * μ * T τs - ξ = μ * T τs * τs - ξ := by ring
+    rwa [e']
+  simp only [e]
+  field_simp
+
+/-- Feenstra, (9.29), p. 319, existence form: through every equilibrium `(τ₀, τ*₀, π)` there passes
+a locus `τ = T(τ*)` of tariffs that keep the world price at `π`, with a positive slope. -/
+theorem equation_9_29_exists (H : TwoCountryMarket m m' xs xs' Q E) {τ₀ τs π : ℝ}
+    (hτ : 0 < τ₀) (hτs : 0 < τs) (h0 : twoCountryClears m xs Q E (τ₀, τs) π) :
+    ∃ (T : ℝ → ℝ) (T' : ℝ), T τs = τ₀ ∧
+      (∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (T s, s) π) ∧ HasDerivAt T T' τs ∧ 0 < T' := by
+  have hπ : 0 < π := twoCountryClears_pos H hτ h0
+  have hdiv : HasDerivAt (fun s : ℝ => π / s) (-π / τs ^ 2) τs :=
+    ((hasDerivAt_const τs π).fun_div (hasDerivAt_id' τs) hτs.ne').congr_deriv (by ring)
+  obtain ⟨z, hz0, hz, -, -⟩ := TariffsDumping.separableAntitonePath_exists
+    (s := fun s => xs (π / s)) H.isOpen_home
+    (TariffsDumping.strictAntiOn_of_hasDerivAt_neg H.convex_home H.imports H.imports_neg)
+    (fun q hq => (H.imports q hq).continuousAt.continuousWithinAt) h0.1 h0.2.2
+    (H.imports _ h0.1) (H.imports_neg _ h0.1).ne ((H.exports _ h0.2.1).comp τs hdiv)
+  have hT0 : z τs / π = τ₀ := by rw [hz0]; field_simp
+  have hc : ∀ᶠ s in 𝓝 τs, twoCountryClears m xs Q E (z s / π, s) π := by
+    filter_upwards [hz, hdiv.continuousAt.eventually (H.isOpen_foreign.mem_nhds h0.2.1)]
+      with s hs hE
+    have e : π * (z s / π) = z s := by field_simp
+    exact ⟨by simpa only [e] using hs.1, hE, by simpa only [e] using hs.2⟩
+  obtain ⟨h1, h2⟩ := equation_9_29_solved H (T := fun s => z s / π) (by simpa only [hT0]) hτs hc
+  exact ⟨fun s => z s / π, _, hT0, hc, h1, h2⟩
+
+/-- An instance of `TwoCountryMarket`: `m(p) = 2 - p` and `x*(p*) = p*` on all positive prices. -/
+theorem twoCountryMarket_linear :
+    TwoCountryMarket (fun p => 2 - p) (fun _ => -1) (fun p => p) (fun _ => 1) (Ioi 0) (Ioi 0) where
+  isOpen_home := isOpen_Ioi
+  convex_home := convex_Ioi 0
+  home_pos := fun _ hq => hq
+  isOpen_foreign := isOpen_Ioi
+  convex_foreign := convex_Ioi 0
+  imports := fun q _ => (hasDerivAt_id' q).const_sub 2
+  imports_neg := fun _ _ => by norm_num
+  exports := fun q _ => hasDerivAt_id' q
+  exports_pos := fun _ _ => one_pos
+
+/-- In the linear economy `p^w(τ, τ*) = 2τ*/(τ τ* + 1)` clears the market at all positive
+tariffs. -/
+theorem twoCountryClears_linear {x : ℝ × ℝ} (h1 : 0 < x.1) (h2 : 0 < x.2) :
+    twoCountryClears (fun p => 2 - p) (fun p => p) (Ioi 0) (Ioi 0) x
+      (2 * x.2 / (x.1 * x.2 + 1)) := by
+  have hD : 0 < x.1 * x.2 + 1 := by positivity
+  have hP : 0 < 2 * x.2 / (x.1 * x.2 + 1) := by positivity
+  refine ⟨mul_pos hP h1, div_pos hP h2, ?_⟩
+  simp only
+  field_simp
+  ring
+
+/-- Non-vacuity of the solved theorems: in the linear economy at free trade (`τ = τ* = 1`,
+`p^w = 1`) there are a differentiable world price near `(1, 1)` with the signs (9.22), and a
+differentiable locus of tariffs with the world price fixed at 1, with positive slope. -/
+theorem equation_9_29_exists_example :
+    (∃ (pw : ℝ → ℝ → ℝ) (a b : ℝ), pw 1 1 = 1 ∧ HasDerivAt (fun s => pw s 1) a 1 ∧
+      HasDerivAt (fun s => pw 1 s) b 1 ∧ a < 0 ∧ 0 < b) ∧
+    ∃ (T : ℝ → ℝ) (T' : ℝ), T 1 = 1 ∧ (∀ᶠ s in 𝓝 (1 : ℝ),
+      twoCountryClears (fun p => 2 - p) (fun p => p) (Ioi 0) (Ioi 0) (T s, s) 1) ∧
+      HasDerivAt T T' 1 ∧ 0 < T' := by
+  have h0 := twoCountryClears_linear (x := (1, 1)) one_pos one_pos
+  norm_num at h0
+  obtain ⟨pw, a, b, h1, -, h2, h3, h4, -, h5, -⟩ :=
+    problem_9_4_exists twoCountryMarket_linear one_pos one_pos h0
+  exact ⟨⟨pw, a, b, h1, h2, h3, h4, h5⟩,
+    equation_9_29_exists twoCountryMarket_linear one_pos one_pos h0⟩
+
+end Feenstra.PoliticalEconomy
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Bagwell–Staiger with the world price solved from market clearing (Feenstra, Ch. 9, pp. 316–321)
+
+The theorems of `BagwellStaiger` on Nash tariffs and reciprocity take the world price `p^w(τ, τ*)`
+as differentiable with nonzero partial derivatives. Here `p^w` is any function that clears the
+market (9.21) near the Nash equilibrium, with primitives `TwoCountryMarket` (`m' < 0 < x*'`); its
+derivative and the signs (9.22) come from `twoCountryPrice_hasFDerivAt`.
+
+* (9.26): `bagwellStaiger_reducedForm_fderiv_solved`,
+  `bagwellStaiger_reducedForm_fderiv_foreign_solved`.
+* `bagwellStaigerNash`: each tariff is a (local) best response; `bagwellStaigerNash_foc`: this
+  implies the first-order conditions (9.25).
+* Theorem (a), p. 317: `bagwellStaiger_a_book_solved` (the Nash equilibrium is not efficient),
+  `bagwellStaiger_a_belowLeft_solved` (with `G_p < 0 < G*_p` lowering both tariffs a little benefits
+  both countries, Figure 9.3), `bagwellStaiger_a_exists` (from a single equilibrium price).
+* Reciprocity, p. 320: `bagwellStaiger_reciprocity_gains_solved`: along the locus of tariffs that
+  keep the world price at its Nash level, small tariff cuts benefit both countries (Figure 9.4).
+* `bagwellStaiger_tariffWar_example`: a tariff war between two welfare-maximising governments with
+  linear demand and supply, Nash tariffs `(2, 3/2)`, meets every hypothesis.
+-/
+
+namespace Feenstra.PoliticalEconomy
+
+open Filter Topology Set
+
+variable {m m' xs xs' : ℝ → ℝ} {Q E : Set ℝ}
+
+/-- Feenstra, (9.26a), p. 317, world price solved from (9.21): the home reduced form
+`G̃(x) = G[p^w(x), τ]` is differentiable with partials `G̃_τ = G_p ∂p^w/∂τ + G_τ` and
+`G̃_τ* = G_p ∂p^w/∂τ*`, where `∂p^w/∂τ`, `∂p^w/∂τ*` are those of `twoCountryPriceDeriv`. -/
+theorem bagwellStaiger_reducedForm_fderiv_solved (H : TwoCountryMarket m m' xs xs' Q E)
+    {G P : ℝ × ℝ → ℝ} {LG : ℝ × ℝ →L[ℝ] ℝ} {x : ℝ × ℝ} (h1 : 0 < x.1) (h2 : 0 < x.2)
+    (hclear : ∀ᶠ y in 𝓝 x, twoCountryClears m xs Q E y (P y))
+    (hG : HasFDerivAt G LG (P x, x.1)) :
+    ∃ L : ℝ × ℝ →L[ℝ] ℝ, HasFDerivAt (fun y => G (P y, y.1)) L x ∧
+      L (1, 0) = LG (1, 0) *
+        twoCountryPriceDeriv (m' (P x * x.1)) (xs' (P x / x.2)) x (P x) (1, 0) + LG (0, 1) ∧
+      L (0, 1) = LG (1, 0) *
+        twoCountryPriceDeriv (m' (P x * x.1)) (xs' (P x / x.2)) x (P x) (0, 1) :=
+  bagwellStaiger_reducedForm_fderiv hG (twoCountryPrice_hasFDerivAt H h1 h2 hclear)
+
+/-- Feenstra, (9.26b), p. 317, world price solved from (9.21): the foreign reduced form
+`G̃*(x) = G*[p^w(x), τ*]` is differentiable with partials `G̃*_τ = G*_p ∂p^w/∂τ` and
+`G̃*_τ* = G*_p ∂p^w/∂τ* + G*_τ*`. -/
+theorem bagwellStaiger_reducedForm_fderiv_foreign_solved (H : TwoCountryMarket m m' xs xs' Q E)
+    {Gs P : ℝ × ℝ → ℝ} {LG : ℝ × ℝ →L[ℝ] ℝ} {x : ℝ × ℝ} (h1 : 0 < x.1) (h2 : 0 < x.2)
+    (hclear : ∀ᶠ y in 𝓝 x, twoCountryClears m xs Q E y (P y))
+    (hG : HasFDerivAt Gs LG (P x, x.2)) :
+    ∃ L : ℝ × ℝ →L[ℝ] ℝ, HasFDerivAt (fun y => Gs (P y, y.2)) L x ∧
+      L (1, 0) = LG (1, 0) *
+        twoCountryPriceDeriv (m' (P x * x.1)) (xs' (P x / x.2)) x (P x) (1, 0) ∧
+      L (0, 1) = LG (1, 0) *
+        twoCountryPriceDeriv (m' (P x * x.1)) (xs' (P x / x.2)) x (P x) (0, 1) + LG (0, 1) :=
+  bagwellStaiger_reducedForm_fderiv_foreign hG (twoCountryPrice_hasFDerivAt H h1 h2 hclear)
+
+/-- Nash equilibrium in tariffs, p. 317: each country's tariff maximises its own reduced form
+(9.26), given the tariff of the other. Only a local maximum is required, which every (interior) Nash
+equilibrium satisfies. -/
+def bagwellStaigerNash (G Gs P : ℝ × ℝ → ℝ) (N : ℝ × ℝ) : Prop :=
+  IsLocalMax (fun s => G (P (s, N.2), s)) N.1 ∧ IsLocalMax (fun s => Gs (P (N.1, s), s)) N.2
+
+/-- Feenstra, (9.25a) and (9.25b), pp. 316–317: a Nash equilibrium in tariffs satisfies the
+first-order conditions `G_p ∂p^w/∂τ + G_τ = 0` and `G*_p ∂p^w/∂τ* + G*_τ* = 0`, with the world
+price solved from (9.21). -/
+theorem bagwellStaigerNash_foc (H : TwoCountryMarket m m' xs xs' Q E) {G Gs P : ℝ × ℝ → ℝ}
+    {LG LGs : ℝ × ℝ →L[ℝ] ℝ} {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x))
+    (hG : HasFDerivAt G LG (P N, N.1)) (hGs : HasFDerivAt Gs LGs (P N, N.2))
+    (hN : bagwellStaigerNash G Gs P N) :
+    LG (1, 0) * twoCountryPriceDeriv (m' (P N * N.1)) (xs' (P N / N.2)) N (P N) (1, 0) +
+        LG (0, 1) = 0 ∧
+      LGs (1, 0) * twoCountryPriceDeriv (m' (P N * N.1)) (xs' (P N / N.2)) N (P N) (0, 1) +
+        LGs (0, 1) = 0 := by
+  obtain ⟨L, hL, hL1, -⟩ := bagwellStaiger_reducedForm_fderiv_solved H h1 h2 hclear hG
+  obtain ⟨Ls, hLs, -, hLs2⟩ :=
+    bagwellStaiger_reducedForm_fderiv_foreign_solved H h1 h2 hclear hGs
+  rw [← hL1, ← hLs2]
+  exact ⟨hN.1.hasDerivAt_eq_zero (twoCountry_partial_fst hL),
+    hN.2.hasDerivAt_eq_zero (twoCountry_partial_snd hLs)⟩
+
+/-- Feenstra, Theorem (a) (Bagwell and Staiger 1999; Grossman and Helpman 1995a), p. 317, from
+primitives: let `p^w(τ, τ*)` clear the market (9.21) near the Nash equilibrium `N` in tariffs, with
+`m' < 0 < x*'`. If both governments care about the terms of trade at `N` (`G_p ≠ 0`, `G*_p ≠ 0`),
+then `N` is not efficient. The differentiability of `p^w`, its nonzero partial derivatives and the
+conditions (9.25) are all derived. -/
+theorem bagwellStaiger_a_book_solved (H : TwoCountryMarket m m' xs xs' Q E)
+    {G Gs P : ℝ × ℝ → ℝ} {LG LGs : ℝ × ℝ →L[ℝ] ℝ} {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x))
+    (hG : HasFDerivAt G LG (P N, N.1)) (hGs : HasFDerivAt Gs LGs (P N, N.2))
+    (hN : bagwellStaigerNash G Gs P N) (hGp : LG (1, 0) ≠ 0) (hGsp : LGs (1, 0) ≠ 0) :
+    ¬ bagwellStaigerEfficient (fun x => G (P x, x.1)) (fun x => Gs (P x, x.2)) N := by
+  have h0 := hclear.self_of_nhds
+  obtain ⟨hs1, hs2⟩ := twoCountryPriceDeriv_signs (H.imports_neg _ h0.1) (H.exports_pos _ h0.2.1)
+    h1 h2 (twoCountryClears_pos H h1 h0)
+  obtain ⟨f1, f2⟩ := bagwellStaigerNash_foc H h1 h2 hclear hG hGs hN
+  exact bagwellStaiger_a_book hG hGs (twoCountryPrice_hasFDerivAt H h1 h2 hclear) f1 f2 hGp hGsp
+    hs1.ne hs2.ne'
+
+/-- Feenstra, Theorem (a), p. 317 and Figure 9.3, from primitives: with the hypotheses of
+`bagwellStaiger_a_book_solved` and the book's signs (a higher world price hurts home, `G_p < 0`, and
+benefits the foreign country, `G*_p > 0`), there is a direction `v` that lowers both tariffs such
+that every small move from the Nash equilibrium along `v` leads to a market equilibrium with both
+objectives strictly higher. -/
+theorem bagwellStaiger_a_belowLeft_solved (H : TwoCountryMarket m m' xs xs' Q E)
+    {G Gs P : ℝ × ℝ → ℝ} {LG LGs : ℝ × ℝ →L[ℝ] ℝ} {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x))
+    (hG : HasFDerivAt G LG (P N, N.1)) (hGs : HasFDerivAt Gs LGs (P N, N.2))
+    (hN : bagwellStaigerNash G Gs P N) (hGp : LG (1, 0) < 0) (hGsp : 0 < LGs (1, 0)) :
+    ∃ v : ℝ × ℝ, v.1 < 0 ∧ v.2 < 0 ∧ ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      twoCountryClears m xs Q E (N + s • v) (P (N + s • v)) ∧
+      G (P N, N.1) < G (P (N + s • v), (N + s • v).1) ∧
+      Gs (P N, N.2) < Gs (P (N + s • v), (N + s • v).2) := by
+  have h0 := hclear.self_of_nhds
+  obtain ⟨hs1, hs2⟩ := twoCountryPriceDeriv_signs (H.imports_neg _ h0.1) (H.exports_pos _ h0.2.1)
+    h1 h2 (twoCountryClears_pos H h1 h0)
+  obtain ⟨f1, f2⟩ := bagwellStaigerNash_foc H h1 h2 hclear hG hGs hN
+  obtain ⟨L, hL, hL1, hL2⟩ := bagwellStaiger_reducedForm_fderiv_solved H h1 h2 hclear hG
+  obtain ⟨Ls, hLs, hLs1, hLs2⟩ :=
+    bagwellStaiger_reducedForm_fderiv_foreign_solved H h1 h2 hclear hGs
+  have k1 : L (0, 1) < 0 := by rw [hL2]; exact mul_neg_of_neg_of_pos hGp hs2
+  have k2 : Ls (1, 0) < 0 := by rw [hLs1]; exact mul_neg_of_pos_of_neg hGsp hs1
+  obtain ⟨δ, hδ, h⟩ := bagwellStaiger_a hL hLs (hL1.trans f1) (hLs2.trans f2) k1.ne k2.ne
+  refine ⟨(Ls (1, 0), L (0, 1)), k2, k1, ?_⟩
+  have hc : ContinuousAt (fun s : ℝ => N + s • (Ls (1, 0), L (0, 1))) 0 := by fun_prop
+  have hc' : ∀ᶠ s in 𝓝[>] (0 : ℝ), twoCountryClears m xs Q E (N + s • (Ls (1, 0), L (0, 1)))
+      (P (N + s • (Ls (1, 0), L (0, 1)))) :=
+    (hc.eventually (by simpa using hclear)).filter_mono nhdsWithin_le_nhds
+  filter_upwards [hc', Ioo_mem_nhdsGT hδ] with s hs hsδ using ⟨hs, h s hsδ⟩
+
+/-- Feenstra, Theorem (a), p. 317, existence form: let `p₀` clear the market at the tariffs `N`
+and let the Nash first-order conditions (9.25) hold there, with the partial derivatives of `p^w`
+written in terms of the primitives (`twoCountryPriceDeriv`). Then near `N` there is a unique
+market-clearing world price `p^w(τ, τ*)`, and with `G_p, G*_p ≠ 0` the tariffs `N` are not
+efficient. -/
+theorem bagwellStaiger_a_exists (H : TwoCountryMarket m m' xs xs' Q E) {G Gs : ℝ × ℝ → ℝ}
+    {LG LGs : ℝ × ℝ →L[ℝ] ℝ} {N : ℝ × ℝ} {p₀ : ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (h0 : twoCountryClears m xs Q E N p₀) (hG : HasFDerivAt G LG (p₀, N.1))
+    (hGs : HasFDerivAt Gs LGs (p₀, N.2))
+    (hnash : LG (1, 0) * twoCountryPriceDeriv (m' (p₀ * N.1)) (xs' (p₀ / N.2)) N p₀ (1, 0) +
+      LG (0, 1) = 0)
+    (hnashs : LGs (1, 0) * twoCountryPriceDeriv (m' (p₀ * N.1)) (xs' (p₀ / N.2)) N p₀ (0, 1) +
+      LGs (0, 1) = 0) (hGp : LG (1, 0) ≠ 0) (hGsp : LGs (1, 0) ≠ 0) :
+    ∃ P : ℝ × ℝ → ℝ, P N = p₀ ∧ (∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x)) ∧
+      (∀ᶠ x in 𝓝 N, ∀ q, twoCountryClears m xs Q E x q → q = P x) ∧
+      ¬ bagwellStaigerEfficient (fun x => G (P x, x.1)) (fun x => Gs (P x, x.2)) N := by
+  obtain ⟨P, hPN, hP, hu, hd, hs1, hs2⟩ := twoCountryPrice_exists H h1 h2 h0
+  exact ⟨P, hPN, hP, hu, bagwellStaiger_a_book (by rwa [hPN]) (by rwa [hPN]) hd hnash hnashs hGp
+    hGsp hs1.ne hs2.ne'⟩
+
+/-- A function with a negative derivative at `a` is higher just to the left of `a`. -/
+theorem bagwellStaiger_left_gain {f : ℝ → ℝ} {f' a : ℝ} (hf : HasDerivAt f f' a) (hneg : f' < 0) :
+    ∀ᶠ s in 𝓝[<] a, f a < f s := by
+  have h : ∀ᶠ s in 𝓝[≠] a, slope f a s < 0 := hf.tendsto_slope.eventually (Iio_mem_nhds hneg)
+  filter_upwards [h.filter_mono (nhdsWithin_mono a fun s (hs : s < a) => hs.ne),
+    self_mem_nhdsWithin] with s hs hsa
+  have hsa : s < a := hsa
+  rw [slope_def_field, div_neg_iff] at hs
+  rcases hs with h | h
+  · linarith [h.1]
+  · linarith [h.2]
+
+/-- Feenstra, p. 320 and Figure 9.4 (reciprocity), from primitives: at a Nash equilibrium `N` with
+`G_p < 0 < G*_p`, there is a differentiable, increasing locus `τ = T(τ*)` of tariffs through `N`
+at which the market still clears at the Nash world price, and small reciprocal tariff cuts along it
+raise both objectives. -/
+theorem bagwellStaiger_reciprocity_gains_solved (H : TwoCountryMarket m m' xs xs' Q E)
+    {G Gs P : ℝ × ℝ → ℝ} {LG LGs : ℝ × ℝ →L[ℝ] ℝ} {N : ℝ × ℝ} (h1 : 0 < N.1) (h2 : 0 < N.2)
+    (hclear : ∀ᶠ x in 𝓝 N, twoCountryClears m xs Q E x (P x))
+    (hG : HasFDerivAt G LG (P N, N.1)) (hGs : HasFDerivAt Gs LGs (P N, N.2))
+    (hN : bagwellStaigerNash G Gs P N) (hGp : LG (1, 0) < 0) (hGsp : 0 < LGs (1, 0)) :
+    ∃ (T : ℝ → ℝ) (T' : ℝ), T N.2 = N.1 ∧ HasDerivAt T T' N.2 ∧ 0 < T' ∧
+      (∀ᶠ s in 𝓝 N.2, twoCountryClears m xs Q E (T s, s) (P N)) ∧
+      ∀ᶠ s in 𝓝[<] N.2, T s < N.1 ∧ s < N.2 ∧ G (P N, N.1) < G (P N, T s) ∧
+        Gs (P N, N.2) < Gs (P N, s) := by
+  have h0 := hclear.self_of_nhds
+  obtain ⟨hs1, hs2⟩ := twoCountryPriceDeriv_signs (H.imports_neg _ h0.1) (H.exports_pos _ h0.2.1)
+    h1 h2 (twoCountryClears_pos H h1 h0)
+  obtain ⟨f1, f2⟩ := bagwellStaigerNash_foc H h1 h2 hclear hG hGs hN
+  have hGτ : LG (0, 1) < 0 := by linarith [mul_pos_of_neg_of_neg hGp hs1]
+  have hGsτ : LGs (0, 1) < 0 := by linarith [mul_pos hGsp hs2]
+  obtain ⟨T, T', hT0, hTc, hTd, hT'⟩ := equation_9_29_exists H h1 h2 h0
+  refine ⟨T, T', hT0, hTd, hT', hTc, ?_⟩
+  have d1 : HasDerivAt (fun s => G (P N, T s)) (LG (0, 1) * T') N.2 := by
+    have h := twoCountry_partial_snd hG
+    simp only at h
+    rw [← hT0] at h
+    exact h.comp N.2 hTd
+  have d2 : HasDerivAt (fun s => Gs (P N, s)) (LGs (0, 1)) N.2 := twoCountry_partial_snd hGs
+  have d3 : HasDerivAt (fun s => -T s) (-T') N.2 := hTd.fun_neg
+  filter_upwards [bagwellStaiger_left_gain d1 (mul_neg_of_neg_of_pos hGτ hT'),
+    bagwellStaiger_left_gain d2 hGsτ, bagwellStaiger_left_gain d3 (neg_lt_zero.2 hT'),
+    self_mem_nhdsWithin] with s e1 e2 e3 e4
+  simp only [hT0] at e1 e3
+  exact ⟨by linarith, e4, e1, e2⟩
+
+/-- Non-vacuity of the solved Bagwell–Staiger theorems: a tariff war with linear demand and supply,
+`m(p) = 2 - p` and `x*(p*) = p*`, so `p^w = 2τ*/(τ τ* + 1)`. The home objective is consumer surplus
+`(2 - p)²/2` plus tariff revenue, the foreign objective is export revenue at world prices
+`p^w x*` less the cost `x*²/2`. The Nash equilibrium is `(τ, τ*) = (2, 3/2)`, with `G_p = -2` and
+`G*_p = 2/3`; it is not efficient, and small reciprocal tariff cuts benefit both countries. -/
+theorem bagwellStaiger_tariffWar_example :
+    ∃ G Gs P : ℝ × ℝ → ℝ,
+      (G = fun v => (2 - v.1 * v.2) ^ 2 / 2 + (v.2 - 1) * v.1 * (2 - v.1 * v.2)) ∧
+      (Gs = fun v => v.1 * (v.1 / v.2) - (v.1 / v.2) ^ 2 / 2) ∧
+      (P = fun x => 2 * x.2 / (x.1 * x.2 + 1)) ∧ bagwellStaigerNash G Gs P (2, 3 / 2) ∧
+      ¬ bagwellStaigerEfficient (fun x => G (P x, x.1)) (fun x => Gs (P x, x.2)) (2, 3 / 2) ∧
+      ∃ (T : ℝ → ℝ) (T' : ℝ), T (3 / 2) = 2 ∧ HasDerivAt T T' (3 / 2) ∧ 0 < T' ∧
+        ∀ᶠ s in 𝓝[<] (3 / 2 : ℝ), T s < 2 ∧ G (3 / 4, 2) < G (3 / 4, T s) ∧
+          Gs (3 / 4, 3 / 2) < Gs (3 / 4, s) := by
+  set G : ℝ × ℝ → ℝ := fun v => (2 - v.1 * v.2) ^ 2 / 2 + (v.2 - 1) * v.1 * (2 - v.1 * v.2)
+    with hGdef
+  set Gs : ℝ × ℝ → ℝ := fun v => v.1 * (v.1 / v.2) - (v.1 / v.2) ^ 2 / 2 with hGsdef
+  set P : ℝ × ℝ → ℝ := fun x => 2 * x.2 / (x.1 * x.2 + 1) with hPdef
+  have hPN : P (2, 3 / 2) = 3 / 4 := by simp only [hPdef]; norm_num
+  have hclear : ∀ᶠ x in 𝓝 ((2, 3 / 2) : ℝ × ℝ),
+      twoCountryClears (fun p => 2 - p) (fun p => p) (Ioi 0) (Ioi 0) x (P x) := by
+    filter_upwards [continuousAt_fst.eventually (Ioi_mem_nhds (by norm_num : (0 : ℝ) < 2)),
+      continuousAt_snd.eventually (Ioi_mem_nhds (by norm_num : (0 : ℝ) < 3 / 2))] with x k1 k2
+    exact twoCountryClears_linear k1 k2
+  have dG : DifferentiableAt ℝ G (P (2, 3 / 2), 2) := by simp only [hGdef]; fun_prop
+  have dGs : DifferentiableAt ℝ Gs (P (2, 3 / 2), 3 / 2) := by
+    have h2 : ((P (2, 3 / 2), 3 / 2) : ℝ × ℝ).2 ≠ 0 := by norm_num
+    have h : DifferentiableAt ℝ (fun v : ℝ × ℝ => v.1 / v.2) (P (2, 3 / 2), 3 / 2) := by
+      simp only [div_eq_mul_inv]
+      exact differentiableAt_fst.mul (differentiableAt_snd.fun_inv h2)
+    have h' : DifferentiableAt ℝ (fun v : ℝ × ℝ => (v.1 / v.2) ^ 2) (P (2, 3 / 2), 3 / 2) := h.pow 2
+    simp only [hGsdef, div_eq_mul_inv _ (2 : ℝ)]
+    exact (differentiableAt_fst.fun_mul h).fun_sub (h'.mul_const _)
+  have g1 : fderiv ℝ G (P (2, 3 / 2), 2) (1, 0) = -2 := by
+    refine (twoCountry_partial_fst dG.hasFDerivAt).unique ?_
+    rw [hPN]
+    have a1 := ((hasDerivAt_id' (3 / 4 : ℝ)).mul_const 2).const_sub 2
+    have a2 := (hasDerivAt_id' (3 / 4 : ℝ)).const_mul (2 - 1)
+    exact (((a1.fun_pow 2).div_const 2).fun_add (a2.fun_mul a1)).congr_deriv (by norm_num)
+  have g2 : fderiv ℝ Gs (P (2, 3 / 2), 3 / 2) (1, 0) = 2 / 3 := by
+    refine (twoCountry_partial_fst dGs.hasFDerivAt).unique ?_
+    rw [hPN]
+    have a1 := (hasDerivAt_id' (3 / 4 : ℝ)).div_const (3 / 2)
+    exact (((hasDerivAt_id' (3 / 4 : ℝ)).fun_mul a1).fun_sub
+      ((a1.fun_pow 2).div_const 2)).congr_deriv (by norm_num)
+  have hN : bagwellStaigerNash G Gs P (2, 3 / 2) := by
+    constructor
+    · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 2)] with s hs
+      have hs : (0 : ℝ) < s := hs
+      have hD : 0 < s * (3 / 2) + 1 := by positivity
+      have e : G (P (s, 3 / 2), s) = (2 + 6 * (s - 1)) / (s * (3 / 2) + 1) ^ 2 := by
+        simp only [hGdef, hPdef]
+        field_simp
+        ring
+      have e0 : G (P (2, 3 / 2), 2) = 1 / 2 := by rw [hPN]; simp only [hGdef]; norm_num
+      simp only [e, e0]
+      rw [div_le_iff₀ (by positivity)]
+      nlinarith [sq_nonneg (s - 2)]
+    · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 3 / 2)] with s hs
+      have hs : (0 : ℝ) < s := hs
+      have hD : 0 < 2 * s + 1 := by positivity
+      have e : Gs (P (2, s), s) = (4 * s - 2) / (2 * s + 1) ^ 2 := by
+        simp only [hGsdef, hPdef]
+        field_simp
+        ring
+      have e0 : Gs (P (2, 3 / 2), 3 / 2) = 1 / 4 := by rw [hPN]; simp only [hGsdef]; norm_num
+      simp only [e, e0]
+      rw [div_le_iff₀ (by positivity)]
+      nlinarith [sq_nonneg (s - 3 / 2)]
+  refine ⟨G, Gs, P, rfl, rfl, rfl, hN, ?_, ?_⟩
+  · exact bagwellStaiger_a_book_solved twoCountryMarket_linear (N := (2, 3 / 2)) (by norm_num)
+      (by norm_num) hclear dG.hasFDerivAt dGs.hasFDerivAt hN (by rw [g1]; norm_num)
+      (by rw [g2]; norm_num)
+  · obtain ⟨T, T', k1, k2, k3, -, k4⟩ := bagwellStaiger_reciprocity_gains_solved
+      twoCountryMarket_linear (N := (2, 3 / 2)) (by norm_num) (by norm_num) hclear
+      dG.hasFDerivAt dGs.hasFDerivAt hN (by rw [g1]; norm_num) (by rw [g2]; norm_num)
+    simp only [hPN] at k4
+    exact ⟨T, T', k1, k2, k3, k4.mono fun s hs => ⟨hs.1, hs.2.2.1, hs.2.2.2⟩⟩
+
+end Feenstra.PoliticalEconomy
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Problems 9.1–9.3 with the solution paths solved (Feenstra, Chapter 9, pp. 335–336)
+
+`problem_9_1` takes labour demand as differentiable, and `problem_9_2`, `problem_9_3` take the
+tariffs `t_o(λ)`, `t_u(λ)` of organised and unorganised industries as differentiable. Here this is
+proved from the equations that define them.
+
+* Problem 9.1: `problem_9_1_solved` (no hypothesis on `L(p)` beyond `p f′(L(p)) = 1`),
+  `problem_9_1_exists` (labour demand constructed), instance `problem_9_1_exists_instance`.
+* `lobbyTariffOrganised_differentiableAt`: `t_o(λ)` is differentiable under the government's
+  second-order condition `(1 − λ) y′ + (α + λ) m′ < 0` on an open interval of tariffs;
+  `lobbyTariffUnorganised_differentiableAt`: `t_u(λ)` is differentiable with no such condition.
+* Problems 9.2 and 9.3: `problem_9_2_solved`, `problem_9_3_solved`, `problems_9_2_9_3_exists` (from
+  one pair of tariffs), instance `problems_9_2_9_3_exists_instance`.
+-/
+
+namespace Feenstra.PoliticalEconomy
+
+open Filter Topology Set
+
+/-- Feenstra, Problem 9.1, p. 336, labour demand solved: if `p f′(L(p)) = 1` on an open convex set
+of positive prices and `f″ < 0`, then labour demand is differentiable, `L′(p) = −f′(L)/(p f″(L)) >
+0`, output has `y′(p) = −f′(L)²/(p f″(L)) > 0`, and the return `π(p)` is convex. No regularity of
+`L` is assumed. -/
+theorem problem_9_1_solved {f f' f'' Lsel : ℝ → ℝ} {D : Set ℝ} (hD : Convex ℝ D) (hDo : IsOpen D)
+    (hDpos : ∀ p ∈ D, 0 < p) (hf : ∀ x, HasDerivAt f (f' x) x)
+    (hf' : ∀ x, HasDerivAt f' (f'' x) x) (hneg : ∀ x, f'' x < 0)
+    (hfoc : ∀ p ∈ D, p * f' (Lsel p) = 1) :
+    (∀ p ∈ D, HasDerivAt Lsel (-f' (Lsel p) / (p * f'' (Lsel p))) p ∧
+      0 < -f' (Lsel p) / (p * f'' (Lsel p))) ∧
+    (∀ p ∈ D, HasDerivAt (fun q => f (Lsel q)) (-f' (Lsel p) ^ 2 / (p * f'' (Lsel p))) p ∧
+      0 < -f' (Lsel p) ^ 2 / (p * f'' (Lsel p))) ∧
+      ConvexOn ℝ D (fun q => q * f (Lsel q) - Lsel q) := by
+  have hanti : StrictAntiOn f' univ :=
+    TariffsDumping.strictAntiOn_of_hasDerivAt_neg convex_univ (fun x _ => hf' x) fun x _ => hneg x
+  have hval : ∀ p ∈ D, f' (Lsel p) = p⁻¹ := fun p hp =>
+    eq_inv_of_mul_eq_one_right (hfoc p hp)
+  have hL : ∀ p ∈ D, HasDerivAt Lsel (-f' (Lsel p) / (p * f'' (Lsel p))) p := by
+    intro p hp
+    have hp0 := (hDpos p hp).ne'
+    have hn := (hneg (Lsel p)).ne
+    have h := TwoSectorModels.separablePath_hasDerivAt_of_strictAntiOn (x := Lsel)
+      (s := fun q => q⁻¹) univ_mem hanti (Eventually.of_forall fun _ => mem_univ _)
+      ((hDo.eventually_mem hp).mono hval) (hf' (Lsel p)) (hasDerivAt_inv hp0) hn
+    refine h.congr_deriv ?_
+    rw [hval p hp]
+    field_simp
+  refine ⟨fun p hp => ⟨hL p hp, ?_⟩, problem_9_1 hD hDo hDpos hf hf' hneg
+    (fun p hp => (hL p hp).differentiableAt) hfoc⟩
+  rw [hval p hp]
+  exact div_pos_of_neg_of_neg (neg_neg_of_pos (inv_pos.2 (hDpos p hp)))
+    (mul_neg_of_pos_of_neg (hDpos p hp) (hneg _))
+
+/-- Feenstra, Problem 9.1, p. 336, existence form: if at each price in `D` some labour input
+satisfies `p f′(L) = 1`, there is exactly one labour demand function on `D`, and it has all the
+properties of `problem_9_1_solved`. -/
+theorem problem_9_1_exists {f f' f'' : ℝ → ℝ} {D : Set ℝ} (hD : Convex ℝ D) (hDo : IsOpen D)
+    (hDpos : ∀ p ∈ D, 0 < p) (hf : ∀ x, HasDerivAt f (f' x) x)
+    (hf' : ∀ x, HasDerivAt f' (f'' x) x) (hneg : ∀ x, f'' x < 0)
+    (hex : ∀ p ∈ D, ∃ x, p * f' x = 1) :
+    ∃ Lsel : ℝ → ℝ, (∀ p ∈ D, ∀ x, p * f' x = 1 ↔ x = Lsel p) ∧
+      (∀ p ∈ D, DifferentiableAt ℝ Lsel p) ∧
+      (∀ p ∈ D, HasDerivAt (fun q => f (Lsel q)) (-f' (Lsel p) ^ 2 / (p * f'' (Lsel p))) p ∧
+        0 < -f' (Lsel p) ^ 2 / (p * f'' (Lsel p))) ∧
+      ConvexOn ℝ D (fun q => q * f (Lsel q) - Lsel q) := by
+  choose! Lsel hLsel using hex
+  have hanti : StrictAntiOn f' univ :=
+    TariffsDumping.strictAntiOn_of_hasDerivAt_neg convex_univ (fun x _ => hf' x) fun x _ => hneg x
+  obtain ⟨h1, h2, h3⟩ := problem_9_1_solved hD hDo hDpos hf hf' hneg hLsel
+  refine ⟨Lsel, fun p hp x => ⟨fun hx => ?_, fun hx => hx ▸ hLsel p hp⟩,
+    fun p hp => (h1 p hp).1.differentiableAt, h2, h3⟩
+  exact hanti.injOn (mem_univ _) (mem_univ _)
+    (mul_left_cancel₀ (hDpos p hp).ne' (hx.trans (hLsel p hp).symm))
+
+/-- Non-vacuity of `problem_9_1_exists`: `f(L) = L − L²/2` on prices `p > 1`. -/
+theorem problem_9_1_exists_instance :
+    ∃ Lsel : ℝ → ℝ, (∀ p ∈ Ioi (1 : ℝ), ∀ x, p * (1 - x) = 1 ↔ x = Lsel p) ∧
+      (∀ p ∈ Ioi (1 : ℝ), DifferentiableAt ℝ Lsel p) ∧
+      ConvexOn ℝ (Ioi 1) (fun q => q * (Lsel q - Lsel q ^ 2 / 2) - Lsel q) := by
+  obtain ⟨Lsel, h1, h2, -, h3⟩ := problem_9_1_exists (f := fun x => x - x ^ 2 / 2)
+    (f' := fun x => 1 - x) (f'' := fun _ => -1) (convex_Ioi 1) isOpen_Ioi
+    (fun p hp => lt_trans one_pos hp)
+    (fun x => ((hasDerivAt_id' x).fun_sub ((hasDerivAt_pow 2 x).div_const 2)).congr_deriv
+      (by norm_num))
+    (fun x => (hasDerivAt_id' x).const_sub 1) (fun _ => by norm_num)
+    (fun p hp => ⟨1 - p⁻¹, by
+      have hp0 : p ≠ 0 := (lt_trans one_pos hp).ne'
+      field_simp
+      ring⟩)
+  exact ⟨Lsel, h1, h2, h3⟩
+
+/-- The tariff equation `t = −((δ − λ)/(α + λ)) y(1 + t)/m′` of Problem 9.2, cleared of
+denominators: `(α + λ) m′ t + (δ − λ) y(1 + t) = 0`. -/
+theorem lobbyTariff_iff {δ α μ m₁ t Y : ℝ} (hA : α + μ ≠ 0) (hm : m₁ ≠ 0) :
+    t = -((δ - μ) / (α + μ)) * Y / m₁ ↔ (α + μ) * m₁ * t + (δ - μ) * Y = 0 := by
+  rw [eq_div_iff hm, neg_mul, div_mul_eq_mul_div, ← neg_div, eq_div_iff hA]
+  constructor <;> intro h <;> linarith
+
+/-- The derivative of the cleared tariff equation in the tariff. -/
+theorem lobbyTariff_partial {y : ℝ → ℝ} {y' δ α μ m₁ t : ℝ} (hy : HasDerivAt y y' (1 + t)) :
+    HasDerivAt (fun q => (α + μ) * m₁ * q + (δ - μ) * y (1 + q))
+      ((α + μ) * m₁ + (δ - μ) * y') t :=
+  (((hasDerivAt_id' t).const_mul ((α + μ) * m₁)).fun_add
+    ((hy.comp_const_add 1 t).const_mul (δ - μ))).congr_deriv (by ring)
+
+/-- A path of tariffs solving the equation of Problem 9.2 is differentiable where the cleared
+equation is strictly decreasing in the tariff on a neighbourhood `T`. -/
+theorem lobbyTariff_differentiableAt {y tP : ℝ → ℝ} {T : Set ℝ} {δ α m₁ lam₀ y' : ℝ}
+    (hA : 0 < α + lam₀) (hm : m₁ < 0) (hT : T ∈ 𝓝 (tP lam₀)) (hmem : ∀ᶠ μ in 𝓝 lam₀, tP μ ∈ T)
+    (hanti : ∀ᶠ μ in 𝓝 lam₀, StrictAntiOn (fun q => (α + μ) * m₁ * q + (δ - μ) * y (1 + q)) T)
+    (hy : HasDerivAt y y' (1 + tP lam₀)) (hD : (α + lam₀) * m₁ + (δ - lam₀) * y' ≠ 0)
+    (hsol : ∀ᶠ μ in 𝓝 lam₀, tP μ = -((δ - μ) / (α + μ)) * y (1 + tP μ) / m₁) :
+    DifferentiableAt ℝ tP lam₀ := by
+  have hpos : ∀ᶠ μ in 𝓝 lam₀, 0 < α + μ :=
+    (continuousAt_const.add continuousAt_id).eventually (Ioi_mem_nhds hA)
+  have hy2 : DifferentiableAt ℝ (fun v : ℝ × ℝ => y (1 + v.2)) (lam₀, tP lam₀) :=
+    DifferentiableAt.comp (g := y) (f := fun v : ℝ × ℝ => 1 + v.2) (lam₀, tP lam₀)
+      hy.differentiableAt (differentiableAt_snd.const_add 1)
+  have hF : DifferentiableAt ℝ
+      (fun v : ℝ × ℝ => (α + v.1) * m₁ * v.2 + (δ - v.1) * y (1 + v.2)) (lam₀, tP lam₀) :=
+    (((differentiableAt_fst.const_add α).mul_const m₁).fun_mul differentiableAt_snd).fun_add
+      ((differentiableAt_fst.const_sub δ).fun_mul hy2)
+  have ha : HasDerivAt (fun μ => (α + μ) * m₁ * tP lam₀ + (δ - μ) * y (1 + tP lam₀))
+      (m₁ * tP lam₀ - y (1 + tP lam₀)) lam₀ :=
+    (((((hasDerivAt_id' lam₀).const_add α).mul_const m₁).mul_const (tP lam₀)).fun_add
+      (((hasDerivAt_id' lam₀).const_sub δ).mul_const (y (1 + tP lam₀)))).congr_deriv (by ring)
+  refine (TwoSectorModels.scalarPath_hasDerivAt_of_strictAntiOn
+    (F := fun v : ℝ × ℝ => (α + v.1) * m₁ * v.2 + (δ - v.1) * y (1 + v.2)) hT hanti
+    (fun q _ => ?_) hmem ?_ hF ha (lobbyTariff_partial hy) hD).differentiableAt
+  · exact (((continuousAt_const.add continuousAt_id).mul continuousAt_const).mul
+      continuousAt_const).add ((continuousAt_const.sub continuousAt_id).mul continuousAt_const)
+  · filter_upwards [hsol, hpos] with μ h1 h2
+    exact (lobbyTariff_iff h2.ne' hm.ne).1 h1
+
+/-- Feenstra, Problem 9.2, p. 336: the tariff `t_o(λ)` of organised industries, solving
+`t = −((1 − λ)/(α + λ)) y(1 + t)/m′`, is differentiable if the government's second-order condition
+`(1 − λ) y′(1 + t) + (α + λ) m′ < 0` holds for tariffs in an open interval `T` that contains the
+path and for `λ` near `λ₀`. -/
+theorem lobbyTariffOrganised_differentiableAt {y yd tO : ℝ → ℝ} {T : Set ℝ} {m₁ α lam₀ : ℝ}
+    (hm : m₁ < 0) (hA : 0 < α + lam₀) (hTo : IsOpen T) (hTc : Convex ℝ T)
+    (hyd : ∀ t ∈ T, HasDerivAt y (yd (1 + t)) (1 + t))
+    (hsoc : ∀ᶠ μ in 𝓝 lam₀, ∀ t ∈ T, (1 - μ) * yd (1 + t) + (α + μ) * m₁ < 0)
+    (hO : ∀ᶠ μ in 𝓝 lam₀, tO μ ∈ T ∧ tO μ = -((1 - μ) / (α + μ)) * y (1 + tO μ) / m₁) :
+    DifferentiableAt ℝ tO lam₀ := by
+  have hT0 := hO.self_of_nhds.1
+  refine lobbyTariff_differentiableAt hA hm (hTo.mem_nhds hT0) (hO.mono fun _ h => h.1) ?_
+    (hyd _ hT0) (by linarith [hsoc.self_of_nhds _ hT0]) (hO.mono fun _ h => h.2)
+  filter_upwards [hsoc] with μ hμ
+  exact TariffsDumping.strictAntiOn_of_hasDerivAt_neg hTc
+    (fun t ht => lobbyTariff_partial (hyd t ht)) fun t ht => by linarith [hμ t ht]
+
+/-- The cleared tariff equation of an unorganised industry is strictly decreasing in the tariff
+whenever output is nondecreasing in the price. -/
+theorem lobbyTariffUnorganised_strictAnti {y : ℝ → ℝ} {m₁ α μ : ℝ} (hm : m₁ < 0)
+    (hA : 0 < α + μ) (hμ : 0 < μ) (hy : Monotone y) :
+    StrictAntiOn (fun q => (α + μ) * m₁ * q + (0 - μ) * y (1 + q)) univ := by
+  intro a _ b _ hab
+  have h1 : y (1 + a) ≤ y (1 + b) := hy (by linarith)
+  have h2 : (α + μ) * m₁ * b < (α + μ) * m₁ * a :=
+    mul_lt_mul_of_neg_left hab (mul_neg_of_pos_of_neg hA hm)
+  have h3 := mul_le_mul_of_nonneg_left h1 hμ.le
+  simp only
+  linarith
+
+/-- Feenstra, Problem 9.2, p. 336: the tariff `t_u(λ)` of unorganised industries, solving
+`t = −((0 − λ)/(α + λ)) y(1 + t)/m′`, is differentiable; monotone output makes the second-order
+condition automatic. -/
+theorem lobbyTariffUnorganised_differentiableAt {y tU : ℝ → ℝ} {m₁ α lam₀ yu' : ℝ} (hm : m₁ < 0)
+    (hA : 0 < α + lam₀) (hl0 : 0 < lam₀) (hy : Monotone y)
+    (hyu : HasDerivAt y yu' (1 + tU lam₀))
+    (hU : ∀ᶠ μ in 𝓝 lam₀, tU μ = -((0 - μ) / (α + μ)) * y (1 + tU μ) / m₁) :
+    DifferentiableAt ℝ tU lam₀ := by
+  have hyu' : 0 ≤ yu' := hyu.deriv ▸ hy.deriv_nonneg
+  refine lobbyTariff_differentiableAt hA hm univ_mem (Eventually.of_forall fun _ => mem_univ _) ?_
+    hyu ?_ hU
+  · filter_upwards [Ioi_mem_nhds hl0,
+      (continuousAt_const.add continuousAt_id).eventually (Ioi_mem_nhds hA)] with μ h1 h2
+    exact lobbyTariffUnorganised_strictAnti hm h2 h1 hy
+  · have h1 := mul_neg_of_pos_of_neg hA hm
+    have h2 := mul_nonneg hl0.le hyu'
+    exact (by linarith : (α + lam₀) * m₁ + (0 - lam₀) * yu' < 0).ne
+
+/-- Feenstra, Problem 9.2, p. 336, tariffs solved: with `m′ = m₁ < 0` fixed, output nondecreasing
+in the price and positive, `α ≥ 0`, `0 < λ₀ < 1`, and the second-order condition of the organised
+industry on an open interval of tariffs, any solutions `t_o(λ)`, `t_u(λ)` of the tariff equations
+are differentiable, with the closed forms of `problem_9_2` and `dt_o/dλ < dt_u/dλ`, `dt_o/dλ < 0`.
+-/
+theorem problem_9_2_solved {y yd tO tU : ℝ → ℝ} {T : Set ℝ} {m₁ α lam₀ yu' : ℝ} (hm : m₁ < 0)
+    (hα : 0 ≤ α) (hl0 : 0 < lam₀) (hl1 : lam₀ < 1) (hy : Monotone y) (hTo : IsOpen T)
+    (hTc : Convex ℝ T) (hyd : ∀ t ∈ T, HasDerivAt y (yd (1 + t)) (1 + t))
+    (hyu : HasDerivAt y yu' (1 + tU lam₀)) (hpo : 0 < y (1 + tO lam₀))
+    (hpu : 0 < y (1 + tU lam₀))
+    (hsoc : ∀ᶠ μ in 𝓝 lam₀, ∀ t ∈ T, (1 - μ) * yd (1 + t) + (α + μ) * m₁ < 0)
+    (hO : ∀ᶠ μ in 𝓝 lam₀, tO μ ∈ T ∧ tO μ = -((1 - μ) / (α + μ)) * y (1 + tO μ) / m₁)
+    (hU : ∀ᶠ μ in 𝓝 lam₀, tU μ = -((0 - μ) / (α + μ)) * y (1 + tU μ) / m₁) :
+    ∃ to' tu' : ℝ, HasDerivAt tO to' lam₀ ∧ HasDerivAt tU tu' lam₀ ∧
+      to' = (α + 1) * y (1 + tO lam₀) /
+        ((α + lam₀) * ((α + lam₀) * m₁ + (1 - lam₀) * yd (1 + tO lam₀))) ∧
+      tu' = α * y (1 + tU lam₀) / ((α + lam₀) * ((α + lam₀) * m₁ - lam₀ * yu')) ∧
+      to' < tu' ∧ to' < 0 ∧ y (1 + tU lam₀) ≤ y (1 + tO lam₀) := by
+  have hA : 0 < α + lam₀ := by linarith
+  have hT0 := hO.self_of_nhds.1
+  have hto := (lobbyTariffOrganised_differentiableAt hm hA hTo hTc hyd hsoc hO).hasDerivAt
+  have htu := (lobbyTariffUnorganised_differentiableAt hm hA hl0 hy hyu hU).hasDerivAt
+  exact ⟨_, _, hto, htu, problem_9_2 hm hα hl0 hl1 hy (hyd _ hT0) hyu
+    ((hyd _ hT0).deriv ▸ hy.deriv_nonneg) (hyu.deriv ▸ hy.deriv_nonneg) hpo hpu hto htu
+    (hO.mono fun _ h => h.2) hU (hsoc.self_of_nhds _ hT0)⟩
+
+/-- Feenstra, Problem 9.3, p. 336, tariffs solved: under the hypotheses of `problem_9_2_solved` and
+Hotelling's lemma `π′ = y` at the two prices, the gross benefit of organising
+`ΔW(λ) = π(1 + t_o(λ)) − π(1 + t_u(λ))` is differentiable and strictly falls in `λ`. -/
+theorem problem_9_3_solved {y yd tO tU π : ℝ → ℝ} {T : Set ℝ} {m₁ α lam₀ yu' : ℝ} (hm : m₁ < 0)
+    (hα : 0 ≤ α) (hl0 : 0 < lam₀) (hl1 : lam₀ < 1) (hy : Monotone y) (hTo : IsOpen T)
+    (hTc : Convex ℝ T) (hyd : ∀ t ∈ T, HasDerivAt y (yd (1 + t)) (1 + t))
+    (hyu : HasDerivAt y yu' (1 + tU lam₀)) (hpo : 0 < y (1 + tO lam₀))
+    (hpu : 0 < y (1 + tU lam₀))
+    (hsoc : ∀ᶠ μ in 𝓝 lam₀, ∀ t ∈ T, (1 - μ) * yd (1 + t) + (α + μ) * m₁ < 0)
+    (hO : ∀ᶠ μ in 𝓝 lam₀, tO μ ∈ T ∧ tO μ = -((1 - μ) / (α + μ)) * y (1 + tO μ) / m₁)
+    (hU : ∀ᶠ μ in 𝓝 lam₀, tU μ = -((0 - μ) / (α + μ)) * y (1 + tU μ) / m₁)
+    (hπo : HasDerivAt π (y (1 + tO lam₀)) (1 + tO lam₀))
+    (hπu : HasDerivAt π (y (1 + tU lam₀)) (1 + tU lam₀)) :
+    ∃ to' tu' : ℝ, HasDerivAt tO to' lam₀ ∧ HasDerivAt tU tu' lam₀ ∧
+      HasDerivAt (lobbyGrossBenefit π tO tU)
+        (y (1 + tO lam₀) * to' - y (1 + tU lam₀) * tu') lam₀ ∧
+      y (1 + tO lam₀) * to' - y (1 + tU lam₀) * tu' < 0 := by
+  obtain ⟨to', tu', hto, htu, -, -, -⟩ :=
+    problem_9_2_solved hm hα hl0 hl1 hy hTo hTc hyd hyu hpo hpu hsoc hO hU
+  have hT0 := hO.self_of_nhds.1
+  exact ⟨to', tu', hto, htu, problem_9_3 hm hα hl0 hl1 hy (hyd _ hT0) hyu
+    ((hyd _ hT0).deriv ▸ hy.deriv_nonneg) (hyu.deriv ▸ hy.deriv_nonneg) hpo hpu hto htu
+    (hO.mono fun _ h => h.2) hU (hsoc.self_of_nhds _ hT0) hπo hπu⟩
+
+/-- Feenstra, Problems 9.2 and 9.3, p. 336, existence form: let `τ_o`, `τ_u` solve the two tariff
+equations at `λ₀`, with output differentiable, nondecreasing and positive at the two prices, and the
+second-order condition of the organised industry on an open interval `T` containing `τ_o`. Then
+tariff functions `t_o(λ)`, `t_u(λ)` solving the equations exist near `λ₀`, are differentiable with
+`dt_o/dλ < dt_u/dλ` and `dt_o/dλ < 0`, and the gross benefit of organising falls in `λ`. -/
+theorem problems_9_2_9_3_exists {y yd π : ℝ → ℝ} {T : Set ℝ} {m₁ α lam₀ τo τu : ℝ} (hm : m₁ < 0)
+    (hα : 0 ≤ α) (hl0 : 0 < lam₀) (hl1 : lam₀ < 1) (hy : Monotone y) (hTo : IsOpen T)
+    (hTc : Convex ℝ T) (hyd : ∀ q, HasDerivAt y (yd q) q) (hpo : 0 < y (1 + τo))
+    (hpu : 0 < y (1 + τu)) (hTm : τo ∈ T)
+    (hsoc : ∀ᶠ μ in 𝓝 lam₀, ∀ t ∈ T, (1 - μ) * yd (1 + t) + (α + μ) * m₁ < 0)
+    (hO : τo = -((1 - lam₀) / (α + lam₀)) * y (1 + τo) / m₁)
+    (hU : τu = -((0 - lam₀) / (α + lam₀)) * y (1 + τu) / m₁)
+    (hπ : ∀ q, HasDerivAt π (y q) q) :
+    ∃ (tO tU : ℝ → ℝ) (to' tu' W' : ℝ), tO lam₀ = τo ∧ tU lam₀ = τu ∧
+      (∀ᶠ μ in 𝓝 lam₀, tO μ ∈ T ∧ tO μ = -((1 - μ) / (α + μ)) * y (1 + tO μ) / m₁) ∧
+      (∀ᶠ μ in 𝓝 lam₀, tU μ = -((0 - μ) / (α + μ)) * y (1 + tU μ) / m₁) ∧
+      HasDerivAt tO to' lam₀ ∧ HasDerivAt tU tu' lam₀ ∧ to' < tu' ∧ to' < 0 ∧
+      HasDerivAt (lobbyGrossBenefit π tO tU) W' lam₀ ∧ W' < 0 := by
+  have hA : 0 < α + lam₀ := by linarith
+  have hyc : Continuous y := continuous_iff_continuousAt.2 fun q => (hyd q).continuousAt
+  have hpos : ∀ᶠ μ in 𝓝 lam₀, 0 < α + μ :=
+    (continuousAt_const.add continuousAt_id).eventually (Ioi_mem_nhds hA)
+  obtain ⟨tO, hO0, hO1, -, -⟩ := TariffsDumping.antitonePath_exists
+    (F := fun μ q => (α + μ) * m₁ * q + (1 - μ) * y (1 + q)) (D := fun _ => T) (t₀ := lam₀)
+    (p₀ := τo)
+    (hsoc.mono fun μ hμ => TariffsDumping.strictAntiOn_of_hasDerivAt_neg hTc
+      (fun t _ => lobbyTariff_partial (hyd (1 + t))) fun t ht => by linarith [hμ t ht])
+    (continuousAt_snd.eventually (hTo.mem_nhds hTm))
+    (Eventually.of_forall fun μ => by fun_prop) (Eventually.of_forall fun q => by fun_prop)
+    ((lobbyTariff_iff hA.ne' hm.ne).1 hO)
+  obtain ⟨tU, hU0, hU1, -, -⟩ := TariffsDumping.antitonePath_exists
+    (F := fun μ q => (α + μ) * m₁ * q + (0 - μ) * y (1 + q)) (D := fun _ => univ) (t₀ := lam₀)
+    (p₀ := τu)
+    (by
+      filter_upwards [Ioi_mem_nhds hl0, hpos] with μ h1 h2
+      exact lobbyTariffUnorganised_strictAnti hm h2 h1 hy)
+    (Eventually.of_forall fun _ => mem_univ _)
+    (Eventually.of_forall fun μ => by fun_prop) (Eventually.of_forall fun q => by fun_prop)
+    ((lobbyTariff_iff hA.ne' hm.ne).1 hU)
+  have hO2 : ∀ᶠ μ in 𝓝 lam₀, tO μ ∈ T ∧ tO μ = -((1 - μ) / (α + μ)) * y (1 + tO μ) / m₁ := by
+    filter_upwards [hO1, hpos] with μ h1 h2
+    exact ⟨h1.1, (lobbyTariff_iff h2.ne' hm.ne).2 h1.2⟩
+  have hU2 : ∀ᶠ μ in 𝓝 lam₀, tU μ = -((0 - μ) / (α + μ)) * y (1 + tU μ) / m₁ := by
+    filter_upwards [hU1, hpos] with μ h1 h2
+    exact (lobbyTariff_iff h2.ne' hm.ne).2 h1.2
+  obtain ⟨to', tu', h1, h2, -, -, h3, h4, -⟩ := problem_9_2_solved hm hα hl0 hl1 hy hTo hTc
+    (fun t _ => hyd (1 + t)) (hyd (1 + tU lam₀)) (by rwa [hO0]) (by rwa [hU0]) hsoc hO2 hU2
+  obtain ⟨a, b, -, -, h5, h6⟩ := problem_9_3_solved hm hα hl0 hl1 hy hTo hTc
+    (fun t _ => hyd (1 + t)) (hyd (1 + tU lam₀)) (by rwa [hO0]) (by rwa [hU0]) hsoc hO2 hU2
+    (hπ _) (hπ _)
+  exact ⟨tO, tU, to', tu', _, hO0, hU0, hO2, hU2, h1, h2, h3, h4, h5, h6⟩
+
+/-- Non-vacuity of `problems_9_2_9_3_exists`: `y(p) = p`, `π(p) = p²/2`, `m′ = −2`, `α = 1`,
+`λ₀ = 1/2`, where `t_o = 1/5` and `t_u = −1/7`; the second-order condition holds at every tariff. -/
+theorem problems_9_2_9_3_exists_instance :
+    ∃ (tO tU : ℝ → ℝ) (to' tu' W' : ℝ), tO (1 / 2) = 1 / 5 ∧ tU (1 / 2) = -1 / 7 ∧
+      HasDerivAt tO to' (1 / 2) ∧ HasDerivAt tU tu' (1 / 2) ∧ to' < tu' ∧ to' < 0 ∧
+      HasDerivAt (lobbyGrossBenefit (fun p => p ^ 2 / 2) tO tU) W' (1 / 2) ∧ W' < 0 := by
+  obtain ⟨tO, tU, a, b, c, h1, h2, -, -, h⟩ := problems_9_2_9_3_exists (y := fun p => p)
+    (yd := fun _ => 1) (π := fun p => p ^ 2 / 2) (T := univ) (m₁ := -2) (α := 1) (lam₀ := 1 / 2)
+    (τo := 1 / 5) (τu := -1 / 7) (by norm_num) zero_le_one (by norm_num) (by norm_num) monotone_id
+    isOpen_univ convex_univ (fun q => hasDerivAt_id' q) (by norm_num) (by norm_num) (mem_univ _)
+    (by
+      filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)] with μ hμ t _
+      have hμ : (0 : ℝ) < μ := hμ
+      linarith)
+    (by norm_num) (by norm_num)
+    (fun q => ((hasDerivAt_pow 2 q).div_const 2).congr_deriv (by norm_num))
+  exact ⟨tO, tU, a, b, c, h1, h2, h⟩
+
+end Feenstra.PoliticalEconomy
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Entry of multinationals with the entry condition solved (Feenstra, Ch. 9, pp. 330–331)
+
+`china_dM_dtau`, `china_dM_dt` and `china_foc` take the number of multinationals `M` as a
+differentiable function of the profit tax `τ` or the tariff `t`. Here this is proved from the
+zero-profit entry condition (9.31), which can be solved for the aggregate `Q = P^{1-σ}`:
+`Q = (A/(σF))^{1/e}` with `A = (1 - τ) a_m - a_f` and `e = (σ - γ)/(σ - 1)`
+(`chinaEntry_solve`). No regularity beyond `Q > 0` along the path is needed.
+
+* `china_dM_dtau_solved`, `china_dM_dtau_exists`: `dM/dτ < 0`.
+* `china_dM_dt_solved`, `china_dM_dt_exists`: `dM/dt > 0`; `china_dM_dt_prices_solved`: in terms of
+  the prices `p_f = μ (c_f + t)` and `p_m`.
+* `china_foc_solved`: at an optimal profit tax `∂G/∂M = -M π_m/(∂M/∂τ)`, with `∂M/∂τ < 0`.
+* Instances: `china_dM_dtau_exists_example`, `china_dM_dt_exists_example`.
+-/
+
+namespace Feenstra.PoliticalEconomy
+
+open Filter Topology Set
+
+/-- The entry condition (9.31) with equality, `A Q^{-e}/σ = F`, solved for the aggregate `Q`: it
+holds if and only if `A > 0` and `Q = (A/(σF))^{1/e}`. -/
+theorem chinaEntry_solve {A Qv e σ F : ℝ} (he : 0 < e) (hσ : 0 < σ) (hF : 0 < F) (hQ : 0 < Qv) :
+    A * Qv ^ (-e) / σ - F = 0 ↔ 0 < A ∧ Qv = (A / (σ * F)) ^ (1 / e) := by
+  have hR : 0 < Qv ^ e := Real.rpow_pos_of_pos hQ _
+  have h1 : A * Qv ^ (-e) / σ - F = 0 ↔ A = Qv ^ e * (σ * F) := by
+    rw [Real.rpow_neg hQ.le, sub_eq_zero, div_eq_iff hσ.ne', mul_inv_eq_iff_eq_mul₀ hR.ne']
+    constructor <;> intro h <;> linarith
+  rw [h1]
+  constructor
+  · intro h
+    refine ⟨by rw [h]; positivity, ?_⟩
+    rw [h, mul_div_cancel_right₀ _ (by positivity), ← Real.rpow_mul hQ.le, mul_one_div,
+      div_self he.ne', Real.rpow_one]
+  · rintro ⟨hA, h⟩
+    rw [h, ← Real.rpow_mul (by positivity), one_div_mul_cancel he.ne', Real.rpow_one]
+    field_simp
+
+/-- Feenstra, p. 330, entry solved: if (9.31) holds with equality along `M(τ)` near `τ₀`, with a
+positive aggregate `Q`, then the number of multinationals is differentiable in the profit tax and
+`dM/dτ = -a_m Q/(e A (a_m - a_f)) < 0`. Notation and parameter conditions as in `china_dM_dtau`;
+neither continuity nor differentiability of `M` is assumed. -/
+theorem china_dM_dtau_solved {M : ℝ → ℝ} {τ0 σ γ F Nh ah Nf af am : ℝ} (hσ : 1 < σ) (hσγ : γ < σ)
+    (hF : 0 < F) (haf : 0 < af) (hamf : af < am)
+    (hQ : ∀ᶠ τ in 𝓝 τ0, 0 < Nh * ah + Nf * af + M τ * (am - af))
+    (hzero : ∀ᶠ τ in 𝓝 τ0, ((1 - τ) * am - af) *
+      (Nh * ah + Nf * af + M τ * (am - af)) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) :
+    ∃ Mτ : ℝ, HasDerivAt M Mτ τ0 ∧ 0 < (1 - τ0) * am - af ∧
+      Mτ = -am * (Nh * ah + Nf * af + M τ0 * (am - af)) /
+        ((σ - γ) / (σ - 1) * ((1 - τ0) * am - af) * (am - af)) ∧ Mτ < 0 := by
+  have he0 : 0 < (σ - γ) / (σ - 1) := div_pos (by linarith) (by linarith)
+  have hσ0 : 0 < σ := by linarith
+  have hd : am - af ≠ 0 := (sub_pos.2 hamf).ne'
+  have hsol : M =ᶠ[𝓝 τ0] fun τ => ((((1 - τ) * am - af) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) -
+      (Nh * ah + Nf * af)) / (am - af) := by
+    filter_upwards [hQ, hzero] with τ h1 h2
+    rw [← ((chinaEntry_solve he0 hσ0 hF h1).1 h2).2]
+    field_simp
+    ring
+  have hA0 := ((chinaEntry_solve he0 hσ0 hF hQ.self_of_nhds).1 hzero.self_of_nhds).1
+  have hbase : DifferentiableAt ℝ (fun τ => ((1 - τ) * am - af) / (σ * F)) τ0 := by fun_prop
+  have hM : DifferentiableAt ℝ M τ0 :=
+    (((hbase.rpow_const (Or.inl (div_pos hA0 (by positivity)).ne')).sub_const _).div_const
+      _).congr_of_eventuallyEq hsol
+  exact ⟨_, hM.hasDerivAt,
+    china_dM_dtau hσ hσγ hF haf hamf hQ.self_of_nhds hzero hM.hasDerivAt⟩
+
+/-- Feenstra, p. 330, existence form: if `M₀` multinationals satisfy the entry condition with
+equality at the tax `τ₀` (with `Q > 0`), then near `τ₀` there is exactly one number of
+multinationals `M(τ)` that does so, and `dM/dτ < 0`. -/
+theorem china_dM_dtau_exists {M₀ τ0 σ γ F Nh ah Nf af am : ℝ} (hσ : 1 < σ) (hσγ : γ < σ)
+    (hF : 0 < F) (haf : 0 < af) (hamf : af < am)
+    (hQ : 0 < Nh * ah + Nf * af + M₀ * (am - af))
+    (hzero : ((1 - τ0) * am - af) *
+      (Nh * ah + Nf * af + M₀ * (am - af)) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) :
+    ∃ (M : ℝ → ℝ) (Mτ : ℝ), M τ0 = M₀ ∧ HasDerivAt M Mτ τ0 ∧ Mτ < 0 ∧
+      ∀ᶠ τ in 𝓝 τ0, ∀ q, (0 < Nh * ah + Nf * af + q * (am - af) ∧ ((1 - τ) * am - af) *
+        (Nh * ah + Nf * af + q * (am - af)) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) ↔ q = M τ := by
+  have he0 : 0 < (σ - γ) / (σ - 1) := div_pos (by linarith) (by linarith)
+  have hσ0 : 0 < σ := by linarith
+  have hd : am - af ≠ 0 := (sub_pos.2 hamf).ne'
+  obtain ⟨hA0, hQ0⟩ := (chinaEntry_solve he0 hσ0 hF hQ).1 hzero
+  have hA : ∀ᶠ τ in 𝓝 τ0, 0 < (1 - τ) * am - af :=
+    (show ContinuousAt (fun τ => (1 - τ) * am - af) τ0 by fun_prop).eventually (Ioi_mem_nhds hA0)
+  set M : ℝ → ℝ := fun τ => ((((1 - τ) * am - af) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) -
+    (Nh * ah + Nf * af)) / (am - af) with hMdef
+  have hMQ : ∀ τ, Nh * ah + Nf * af + M τ * (am - af) =
+      (((1 - τ) * am - af) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) := fun τ => by
+    rw [hMdef]
+    field_simp
+    ring
+  have hiff : ∀ᶠ τ in 𝓝 τ0, ∀ q, (0 < Nh * ah + Nf * af + q * (am - af) ∧ ((1 - τ) * am - af) *
+      (Nh * ah + Nf * af + q * (am - af)) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) ↔ q = M τ := by
+    filter_upwards [hA] with τ hτ q
+    have hpos : 0 < (((1 - τ) * am - af) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) :=
+      Real.rpow_pos_of_pos (by positivity) _
+    constructor
+    · rintro ⟨h1, h2⟩
+      have h3 := ((chinaEntry_solve he0 hσ0 hF h1).1 h2).2
+      rw [← hMQ τ] at h3
+      exact mul_right_cancel₀ hd (by linarith)
+    · rintro rfl
+      have h1 : 0 < Nh * ah + Nf * af + M τ * (am - af) := by rw [hMQ]; exact hpos
+      exact ⟨h1, (chinaEntry_solve he0 hσ0 hF h1).2 ⟨hτ, hMQ τ⟩⟩
+  obtain ⟨Mτ, h1, -, -, h2⟩ := china_dM_dtau_solved (M := M) hσ hσγ hF haf hamf
+    (hiff.mono fun τ h => ((h (M τ)).2 rfl).1) (hiff.mono fun τ h => ((h (M τ)).2 rfl).2)
+  exact ⟨M, Mτ, ((hiff.self_of_nhds M₀).1 ⟨hQ, hzero⟩).symm, h1, h2, hiff⟩
+
+/-- Feenstra, p. 330, entry solved: if (9.31) holds with equality along `M(t)` near `t₀`, with a
+positive aggregate `Q`, then the number of multinationals is differentiable in the tariff and
+`dM/dt > 0`. Notation and parameter conditions as in `china_dM_dt`; `a_f(t) = p_f(t)^{1-σ}` is an
+exogenous differentiable function with `a_f' < 0`. No regularity of `M` is assumed. -/
+theorem china_dM_dt_solved {M af : ℝ → ℝ} {t0 af' σ γ τ F Nh ah Nf am : ℝ} (hσ : 1 < σ)
+    (hσγ : γ < σ) (hF : 0 < F) (hamf : af t0 < am) (haf' : af' < 0) (hafd : HasDerivAt af af' t0)
+    (hMN : M t0 ≤ Nf) (hQ : ∀ᶠ t in 𝓝 t0, 0 < Nh * ah + (Nf - M t) * af t + M t * am)
+    (hzero : ∀ᶠ t in 𝓝 t0, ((1 - τ) * am - af t) *
+      (Nh * ah + (Nf - M t) * af t + M t * am) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) :
+    ∃ Mt : ℝ, HasDerivAt M Mt t0 ∧ 0 < Mt := by
+  have he0 : 0 < (σ - γ) / (σ - 1) := div_pos (by linarith) (by linarith)
+  have hσ0 : 0 < σ := by linarith
+  have hd : am - af t0 ≠ 0 := (sub_pos.2 hamf).ne'
+  have hsol : M =ᶠ[𝓝 t0] fun t => ((((1 - τ) * am - af t) / (σ * F)) ^
+      (1 / ((σ - γ) / (σ - 1))) - (Nh * ah + Nf * af t)) / (am - af t) := by
+    filter_upwards [hQ, hzero, hafd.continuousAt.eventually (Iio_mem_nhds hamf)] with t h1 h2 h3
+    have h3 : am - af t ≠ 0 := (sub_pos.2 h3).ne'
+    rw [← ((chinaEntry_solve he0 hσ0 hF h1).1 h2).2]
+    field_simp
+    ring
+  have hA0 := ((chinaEntry_solve he0 hσ0 hF hQ.self_of_nhds).1 hzero.self_of_nhds).1
+  have ha := hafd.differentiableAt
+  have hbase : DifferentiableAt ℝ (fun t => ((1 - τ) * am - af t) / (σ * F)) t0 := by fun_prop
+  have hM : DifferentiableAt ℝ M t0 :=
+    (((hbase.rpow_const (Or.inl (div_pos hA0 (by positivity)).ne')).fun_sub
+      ((ha.const_mul Nf).const_add (Nh * ah))).fun_div (ha.const_sub am)
+      hd).congr_of_eventuallyEq hsol
+  exact ⟨_, hM.hasDerivAt,
+    china_dM_dt hσ hσγ hF hamf haf' hMN hQ.self_of_nhds hzero hM.hasDerivAt hafd⟩
+
+/-- Feenstra, pp. 329–330, in terms of prices: imports are priced at `p_f(t) = μ (c_f + t)` (markup
+`μ`) and multinationals undercut them, `p_m < p_f(t₀)`. If the entry condition (9.31) holds with
+equality for `t` near `t₀`, a higher tariff raises the number of multinationals. -/
+theorem china_dM_dt_prices_solved {M : ℝ → ℝ} {t0 σ γ τ F Nh ah Nf μ cf pm : ℝ} (hσ : 1 < σ)
+    (hσγ : γ < σ) (hF : 0 < F) (hμ : 0 < μ) (hpm : 0 < pm) (hpmf : pm < μ * (cf + t0))
+    (hMN : M t0 ≤ Nf)
+    (hQ : ∀ᶠ t in 𝓝 t0, 0 < Nh * ah + (Nf - M t) * (μ * (cf + t)) ^ (1 - σ) +
+      M t * pm ^ (1 - σ))
+    (hzero : ∀ᶠ t in 𝓝 t0, ((1 - τ) * pm ^ (1 - σ) - (μ * (cf + t)) ^ (1 - σ)) *
+      (Nh * ah + (Nf - M t) * (μ * (cf + t)) ^ (1 - σ) + M t * pm ^ (1 - σ)) ^
+        (-((σ - γ) / (σ - 1))) / σ - F = 0) :
+    ∃ Mt : ℝ, HasDerivAt M Mt t0 ∧ 0 < Mt := by
+  have hc : 0 < cf + t0 := (pos_iff_pos_of_mul_pos (hpm.trans hpmf)).1 hμ
+  obtain ⟨h1, h2⟩ := china_importPrice_deriv hσ hμ hc
+  exact china_dM_dt_solved (af := fun s => (μ * (cf + s)) ^ (1 - σ)) hσ hσγ hF
+    (Real.rpow_lt_rpow_of_neg hpm hpmf (by linarith)) h2 h1 hMN hQ hzero
+
+/-- Feenstra, p. 330, existence form: if `M₀ ≤ N_f` multinationals satisfy the entry condition with
+equality at the tariff `t₀` (with `Q > 0`), then near `t₀` there is exactly one number of
+multinationals `M(t)` that does so, and `dM/dt > 0`. -/
+theorem china_dM_dt_exists {af : ℝ → ℝ} {M₀ t0 af' σ γ τ F Nh ah Nf am : ℝ} (hσ : 1 < σ)
+    (hσγ : γ < σ) (hF : 0 < F) (hamf : af t0 < am) (haf' : af' < 0) (hafd : HasDerivAt af af' t0)
+    (hMN : M₀ ≤ Nf) (hQ : 0 < Nh * ah + (Nf - M₀) * af t0 + M₀ * am)
+    (hzero : ((1 - τ) * am - af t0) *
+      (Nh * ah + (Nf - M₀) * af t0 + M₀ * am) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) :
+    ∃ (M : ℝ → ℝ) (Mt : ℝ), M t0 = M₀ ∧ HasDerivAt M Mt t0 ∧ 0 < Mt ∧
+      ∀ᶠ t in 𝓝 t0, ∀ q, (0 < Nh * ah + (Nf - q) * af t + q * am ∧ ((1 - τ) * am - af t) *
+        (Nh * ah + (Nf - q) * af t + q * am) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0) ↔ q = M t := by
+  have he0 : 0 < (σ - γ) / (σ - 1) := div_pos (by linarith) (by linarith)
+  have hσ0 : 0 < σ := by linarith
+  obtain ⟨hA0, hQ0⟩ := (chinaEntry_solve he0 hσ0 hF hQ).1 hzero
+  have hA : ∀ᶠ t in 𝓝 t0, 0 < (1 - τ) * am - af t :=
+    (continuousAt_const.sub hafd.continuousAt).eventually (Ioi_mem_nhds hA0)
+  set M : ℝ → ℝ := fun t => ((((1 - τ) * am - af t) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) -
+    (Nh * ah + Nf * af t)) / (am - af t) with hMdef
+  have hiff : ∀ᶠ t in 𝓝 t0, ∀ q, (0 < Nh * ah + (Nf - q) * af t + q * am ∧
+      ((1 - τ) * am - af t) * (Nh * ah + (Nf - q) * af t + q * am) ^
+        (-((σ - γ) / (σ - 1))) / σ - F = 0) ↔ q = M t := by
+    filter_upwards [hA, hafd.continuousAt.eventually (Iio_mem_nhds hamf)] with t ht h3 q
+    have hd : am - af t ≠ 0 := (sub_pos.2 h3).ne'
+    have hpos : 0 < (((1 - τ) * am - af t) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) :=
+      Real.rpow_pos_of_pos (by positivity) _
+    have hMQ : Nh * ah + (Nf - M t) * af t + M t * am =
+        (((1 - τ) * am - af t) / (σ * F)) ^ (1 / ((σ - γ) / (σ - 1))) := by
+      rw [hMdef]
+      field_simp
+      ring
+    constructor
+    · rintro ⟨h1, h2⟩
+      have h3 := ((chinaEntry_solve he0 hσ0 hF h1).1 h2).2
+      rw [← hMQ] at h3
+      exact mul_right_cancel₀ hd (by linarith)
+    · rintro rfl
+      have h1 : 0 < Nh * ah + (Nf - M t) * af t + M t * am := by rw [hMQ]; exact hpos
+      exact ⟨h1, (chinaEntry_solve he0 hσ0 hF h1).2 ⟨ht, hMQ⟩⟩
+  have hM0 : M t0 = M₀ := ((hiff.self_of_nhds M₀).1 ⟨hQ, hzero⟩).symm
+  obtain ⟨Mt, h1, h2⟩ := china_dM_dt_solved (M := M) hσ hσγ hF hamf haf' hafd (by rwa [hM0])
+    (hiff.mono fun t h => ((h (M t)).2 rfl).1) (hiff.mono fun t h => ((h (M t)).2 rfl).2)
+  exact ⟨M, Mt, hM0, h1, h2, hiff⟩
+
+/-- Feenstra, p. 331, entry solved: write the provincial objective as `G(M, τ) = H(M) + τ R(M)`,
+`R(M) = M π_m`, and let `M(τ)` satisfy the entry condition (9.31) with equality near `τ₀`. If `τ₀`
+is a (local) maximiser of `τ ↦ G(M(τ), τ)`, then `∂G/∂M = -M π_m/(∂M/∂τ)`, where `∂M/∂τ < 0`
+exists; so `∂G/∂M > 0` when `π_m > 0`. -/
+theorem china_foc_solved {H R M : ℝ → ℝ} {τ0 H' R' σ γ F Nh ah Nf af am : ℝ} (hσ : 1 < σ)
+    (hσγ : γ < σ) (hF : 0 < F) (haf : 0 < af) (hamf : af < am)
+    (hQ : ∀ᶠ τ in 𝓝 τ0, 0 < Nh * ah + Nf * af + M τ * (am - af))
+    (hzero : ∀ᶠ τ in 𝓝 τ0, ((1 - τ) * am - af) *
+      (Nh * ah + Nf * af + M τ * (am - af)) ^ (-((σ - γ) / (σ - 1))) / σ - F = 0)
+    (hH : HasDerivAt H H' (M τ0)) (hR : HasDerivAt R R' (M τ0))
+    (hmax : IsLocalMax (fun τ => H (M τ) + τ * R (M τ)) τ0) :
+    ∃ M' : ℝ, HasDerivAt M M' τ0 ∧ M' < 0 ∧ H' + τ0 * R' = -R (M τ0) / M' ∧
+      (0 < R (M τ0) → 0 < H' + τ0 * R') := by
+  obtain ⟨M', hM, -, -, hneg⟩ := china_dM_dtau_solved hσ hσγ hF haf hamf hQ hzero
+  have hd := (hH.comp τ0 hM).fun_add ((hasDerivAt_id' τ0).fun_mul (hR.comp τ0 hM))
+  have h := china_foc hH hR hM hneg.ne (hd.congr_deriv (hmax.hasDerivAt_eq_zero hd))
+  exact ⟨M', hM, hneg, h, fun hp => h ▸ div_pos_of_neg_of_neg (neg_lt_zero.2 hp) hneg⟩
+
+/-- Non-vacuity of `china_dM_dtau_exists`: `σ = 2`, `γ = 1`, `F = 1/8`, `N_h = 0`, `N_f = 3`,
+`a_f = 1`, `a_m = 2`, and one multinational at `τ = 0`. -/
+theorem china_dM_dtau_exists_example :
+    ∃ (M : ℝ → ℝ) (Mτ : ℝ), M 0 = 1 ∧ HasDerivAt M Mτ 0 ∧ Mτ < 0 := by
+  obtain ⟨M, Mτ, h1, h2, h3, -⟩ := china_dM_dtau_exists (M₀ := 1) (τ0 := 0) (σ := 2) (γ := 1)
+    (F := 1 / 8) (Nh := 0) (ah := 0) (Nf := 3) (af := 1) (am := 2) (by norm_num) (by norm_num)
+    (by norm_num) one_pos (by norm_num) (by norm_num)
+    (by
+      have e : (-(((2 : ℝ) - 1) / (2 - 1))) = -1 := by norm_num
+      rw [e, Real.rpow_neg_one]
+      norm_num)
+  exact ⟨M, Mτ, h1, h2, h3⟩
+
+/-- Non-vacuity of `china_dM_dt_exists`: `σ = 2`, `γ = 1`, `τ = 0`, `F = 1/6`, `N_h = 0`,
+`N_f = 2`, `a_m = 2`, `a_f(t) = 1/(1 + t)`, and one multinational at `t = 0`. -/
+theorem china_dM_dt_exists_example :
+    ∃ (M : ℝ → ℝ) (Mt : ℝ), M 0 = 1 ∧ HasDerivAt M Mt 0 ∧ 0 < Mt := by
+  obtain ⟨M, Mt, h1, h2, h3, -⟩ := china_dM_dt_exists (af := fun t => 1 / (1 + t)) (M₀ := 1)
+    (t0 := 0) (af' := -1) (σ := 2) (γ := 1) (τ := 0) (F := 1 / 6) (Nh := 0) (ah := 0) (Nf := 2)
+    (am := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    china_entry_example_t.2.2.1 (by norm_num) (by norm_num)
+    (by
+      have e : (-(((2 : ℝ) - 1) / (2 - 1))) = -1 := by norm_num
+      rw [e, Real.rpow_neg_one]
+      norm_num)
+  exact ⟨M, Mt, h1, h2, h3⟩
+
+end Feenstra.PoliticalEconomy
+
 set_option linter.style.longLine false
 #print axioms Feenstra.PoliticalEconomy.medianVoterIndirectUtility
 #print axioms Feenstra.PoliticalEconomy.medianVoter_roy
@@ -4552,3 +6400,110 @@ set_option linter.style.longLine false
 #print axioms Feenstra.PoliticalEconomy.empiricalExercise_9_2_taylor
 #print axioms Feenstra.PoliticalEconomy.empiricalExercise_9_2_variance
 #print axioms Feenstra.PoliticalEconomy.empiricalExercise_9_2_alpha_gradient
+#print axioms Feenstra.PoliticalEconomy.medianVoter_rental_falls_of_laborIntensive_import_solved
+#print axioms Feenstra.PoliticalEconomy.medianVoter_rental_rises_of_capitalIntensive_import_solved
+#print axioms Feenstra.PoliticalEconomy.medianVoter_tariff_pos_of_laborIntensive_import_solved
+#print axioms Feenstra.PoliticalEconomy.medianVoter_tariff_neg_of_capitalIntensive_import_solved
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.mk
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.wage_pos
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.rental_pos
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.output_zero
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.output_one
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.profit_zero
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.profit_one
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.labour
+#print axioms Feenstra.PoliticalEconomy.MedianVoterProduction.capital
+#print axioms Feenstra.PoliticalEconomy.medianVoter_unitCost_pos
+#print axioms Feenstra.PoliticalEconomy.medianVoterProduction_gdp
+#print axioms Feenstra.PoliticalEconomy.medianVoterProduction_revenue_le
+#print axioms Feenstra.PoliticalEconomy.medianVoterProduction_supply_mono
+#print axioms Feenstra.PoliticalEconomy.medianVoter_deriv_nonneg
+#print axioms Feenstra.PoliticalEconomy.medianVoter_input_differentiableAt
+#print axioms Feenstra.PoliticalEconomy.medianVoterProduction_hasDerivAt
+#print axioms Feenstra.PoliticalEconomy.medianVoterProduction_exists
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.mk
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.isOpen
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.convex
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.utility
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.marginal
+#print axioms Feenstra.PoliticalEconomy.MedianVoterDemand.concave
+#print axioms Feenstra.PoliticalEconomy.medianVoterDemand_hasDerivAt
+#print axioms Feenstra.PoliticalEconomy.equation_9_3_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_3_solved_capital
+#print axioms Feenstra.PoliticalEconomy.medianVoter_optimalTariff_pos_solved
+#print axioms Feenstra.PoliticalEconomy.medianVoter_optimalTariff_neg_solved
+#print axioms Feenstra.PoliticalEconomy.medianVoter_cdUnitCost_diag
+#print axioms Feenstra.PoliticalEconomy.medianVoter_cd_input_differentiableAt
+#print axioms Feenstra.PoliticalEconomy.medianVoter_optimalTariff_example
+#print axioms Feenstra.PoliticalEconomy.equation_9_5_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_5_exists
+#print axioms Feenstra.PoliticalEconomy.equation_9_5_exists_instance
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.mk
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_home
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.convex_home
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.home_pos
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.isOpen_foreign
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.convex_foreign
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.imports
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.imports_neg
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.exports
+#print axioms Feenstra.PoliticalEconomy.TwoCountryMarket.exports_pos
+#print axioms Feenstra.PoliticalEconomy.twoCountryClears
+#print axioms Feenstra.PoliticalEconomy.twoCountryClears_pos
+#print axioms Feenstra.PoliticalEconomy.twoCountryMarket_excess_lt
+#print axioms Feenstra.PoliticalEconomy.twoCountryClears_unique
+#print axioms Feenstra.PoliticalEconomy.twoCountryPriceDeriv
+#print axioms Feenstra.PoliticalEconomy.twoCountryPriceDeriv_partials
+#print axioms Feenstra.PoliticalEconomy.twoCountryPriceDeriv_signs
+#print axioms Feenstra.PoliticalEconomy.twoCountryPrice_near
+#print axioms Feenstra.PoliticalEconomy.twoCountryPrice_continuousAt
+#print axioms Feenstra.PoliticalEconomy.twoCountryPrice_hasFDerivAt
+#print axioms Feenstra.PoliticalEconomy.twoCountryPrice_exists
+#print axioms Feenstra.PoliticalEconomy.twoCountryPrice_hasDerivAt_curve
+#print axioms Feenstra.PoliticalEconomy.equation_9_22_tau_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_22_tauStar_solved
+#print axioms Feenstra.PoliticalEconomy.problem_9_4_solved
+#print axioms Feenstra.PoliticalEconomy.problem_9_4_exists
+#print axioms Feenstra.PoliticalEconomy.equation_9_25a_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_25b_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_26_cross_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_29_solved
+#print axioms Feenstra.PoliticalEconomy.equation_9_29_exists
+#print axioms Feenstra.PoliticalEconomy.twoCountryMarket_linear
+#print axioms Feenstra.PoliticalEconomy.twoCountryClears_linear
+#print axioms Feenstra.PoliticalEconomy.equation_9_29_exists_example
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_solved
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_reducedForm_fderiv_foreign_solved
+#print axioms Feenstra.PoliticalEconomy.bagwellStaigerNash
+#print axioms Feenstra.PoliticalEconomy.bagwellStaigerNash_foc
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_a_book_solved
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_a_belowLeft_solved
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_a_exists
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_left_gain
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_reciprocity_gains_solved
+#print axioms Feenstra.PoliticalEconomy.bagwellStaiger_tariffWar_example
+#print axioms Feenstra.PoliticalEconomy.problem_9_1_solved
+#print axioms Feenstra.PoliticalEconomy.problem_9_1_exists
+#print axioms Feenstra.PoliticalEconomy.problem_9_1_exists_instance
+#print axioms Feenstra.PoliticalEconomy.lobbyTariff_iff
+#print axioms Feenstra.PoliticalEconomy.lobbyTariff_partial
+#print axioms Feenstra.PoliticalEconomy.lobbyTariff_differentiableAt
+#print axioms Feenstra.PoliticalEconomy.lobbyTariffOrganised_differentiableAt
+#print axioms Feenstra.PoliticalEconomy.lobbyTariffUnorganised_strictAnti
+#print axioms Feenstra.PoliticalEconomy.lobbyTariffUnorganised_differentiableAt
+#print axioms Feenstra.PoliticalEconomy.problem_9_2_solved
+#print axioms Feenstra.PoliticalEconomy.problem_9_3_solved
+#print axioms Feenstra.PoliticalEconomy.problems_9_2_9_3_exists
+#print axioms Feenstra.PoliticalEconomy.problems_9_2_9_3_exists_instance
+#print axioms Feenstra.PoliticalEconomy.chinaEntry_solve
+#print axioms Feenstra.PoliticalEconomy.china_dM_dtau_solved
+#print axioms Feenstra.PoliticalEconomy.china_dM_dtau_exists
+#print axioms Feenstra.PoliticalEconomy.china_dM_dt_solved
+#print axioms Feenstra.PoliticalEconomy.china_dM_dt_prices_solved
+#print axioms Feenstra.PoliticalEconomy.china_dM_dt_exists
+#print axioms Feenstra.PoliticalEconomy.china_foc_solved
+#print axioms Feenstra.PoliticalEconomy.china_dM_dtau_exists_example
+#print axioms Feenstra.PoliticalEconomy.china_dM_dt_exists_example
