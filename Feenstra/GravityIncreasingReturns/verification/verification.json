@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-23T23:37:33.686646+00:00",
-  "theorems": 148,
+  "checked_at_utc": "2026-12-24T06:15:50.327159+00:00",
+  "theorems": 187,
   "module_theorems": {
     "FeenstraGravityIncreasingReturns/Krugman.lean": 21,
     "FeenstraGravityIncreasingReturns/CESMonopolisticCompetition.lean": 11,
@@ -12,9 +12,11 @@
     "FeenstraGravityIncreasingReturns/MultilateralResistance.lean": 9,
     "FeenstraGravityIncreasingReturns/HomeMarket.lean": 17,
     "FeenstraGravityIncreasingReturns/BorderAppendix.lean": 9,
-    "FeenstraGravityIncreasingReturns/Problems.lean": 20
+    "FeenstraGravityIncreasingReturns/Problems.lean": 20,
+    "FeenstraGravityIncreasingReturns/KrugmanSolved.lean": 12,
+    "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean": 27
   },
-  "audited_declarations": 171,
+  "audited_declarations": 219,
   "declarations": [
     {
       "name": "Feenstra.GravityIncreasingReturns.krugmanUtility",
@@ -870,6 +872,246 @@
       "name": "Feenstra.GravityIncreasingReturns.problem_5_4_d_share",
       "kind": "theorem",
       "module": "FeenstraGravityIncreasingReturns/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.solvedPath_inverse",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.solvedPath_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugmanDemand_exists",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_3_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_4_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugmanDemand_linear_example",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_equilibrium_iff_labour",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_labour_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_equilibrium_path_exists",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_equilibrium_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_equilibrium_preferences_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman_equilibrium_linear_example",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/KrugmanSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_42_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_labour_eventually_pos",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketCostMatrix",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketIndexSum",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketConsumption",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketShare",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketExports",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketEquilibrium",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketIndexSum_pos",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarketShare_eq",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_shipment_eq",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_share_det_ne_zero_iff",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_scale_fixed",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_consumption_fixed",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_equilibrium_iff",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_linear_iff",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_path_exists",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_44_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_43_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_cost_det_pos",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.homeMarket_share_lt",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.equation_5_47_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980Cost",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980Equilibrium",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980Exports",
+      "kind": "def",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980Cost_spec",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_theta_mem",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_linear",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_equilibrium_iff",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_exists_iff",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_exports",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_global_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_path_exists",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_netExporter_printed_false_solved",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+    },
+    {
+      "name": "Feenstra.GravityIncreasingReturns.krugman1980_solved_example",
+      "kind": "theorem",
+      "module": "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
     }
   ],
   "full_build": "passed",
@@ -1733,6 +1975,246 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.solvedPath_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.solvedPath_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugmanDemand_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_3_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_4_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugmanDemand_linear_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_equilibrium_iff_labour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_labour_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_equilibrium_path_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_equilibrium_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_equilibrium_preferences_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman_equilibrium_linear_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_42_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_labour_eventually_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketCostMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketIndexSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketExports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketIndexSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarketShare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_shipment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_share_det_ne_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_scale_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_consumption_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_path_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_44_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_43_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_cost_det_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.homeMarket_share_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.equation_5_47_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980Cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980Equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980Exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980Cost_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_theta_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_global_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_path_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_netExporter_printed_false_solved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GravityIncreasingReturns.krugman1980_solved_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -1747,15 +2229,17 @@
     "FeenstraGravityIncreasingReturns/HomeMarket.lean": "c5a4027028ef56234ce35472de4d3448b55247a3db8bcb1fdf50330e40e7aa6e",
     "FeenstraGravityIncreasingReturns/BorderAppendix.lean": "2779d921d86135a967104afea17ee7baff3d290f1b4ad907dc39866dd7a8e4d0",
     "FeenstraGravityIncreasingReturns/Problems.lean": "d22643d84a81f6fee452080a1e6df1f87e002262ad312bc62ff5296f92a8e2a1",
-    "FeenstraGravityIncreasingReturns.lean": "d76e02291922c8519eb6faa359735c63672665fe5bb4917bb4b9b4d8634d14a6",
+    "FeenstraGravityIncreasingReturns/KrugmanSolved.lean": "20fd43bdf38c369a5dd434e627c7c1e9f68781de25831430f12c27734db39e41",
+    "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean": "b1933c596bdeec82db0ac25ca1159faeeb85bc849eaa3cfc9e1535b9469d5e38",
+    "FeenstraGravityIncreasingReturns.lean": "8a0f4444303e8d76bdd21d967bd555f9a46403cc77c032874b31e9129c4d4db0",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "3557424049717e1e34953268812aea7731a67b91465ad1d1e9d5ea6d13657ce5",
     "lake-manifest.json": "638875d310143fa2175162c8c3b3df60a6a40be9990564204d4a9a16bf60bf7a",
-    "proof-manifest.json": "876d9370e44f3fda14d6133184f1f572102c4d59b7b0b1ce7e774361f9572d00",
+    "proof-manifest.json": "ecffff3224e8466c8c9ee3be48dc95330f07438c1990167780baa66de609a229",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "9b8cd1efce4e66075fca5de35ae23ff2aadd31cca1188eeebcadc8bd7585e567",
+  "fresh_audit_sha256": "a10698e6c82284ce1f02b1a17b9e1a216fd187a2f712b7b204f5bd4ba6973b32",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Feenstra Chapter 5: increasing returns and the gravity equation (Krugman monopolistic competition, the gravity equation, Helpman's dispersion theorem, border effects, Anderson-van Wincoop multilateral resistance, the home market effect)",
   "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 5, pp. 137-173"

@@ -7,7 +7,7 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Robert C. Feenstra (2004), *Advanced International Trade: Theory and
 Evidence*, Chapter 5, "Increasing Returns and the Gravity Equation" (pp. 137–173), with the
 appendix and Problems 5.1–5.4. The estimates are listed in the source map but not formalised. The
-library contains **148 theorems**.
+library contains **187 theorems**.
 
 Headline results, in the namespace `Feenstra.GravityIncreasingReturns`:
 * **Krugman's (1979) monopolistic competition**: the price and zero-profit conditions, a unique
@@ -18,9 +18,10 @@ Headline results, in the namespace `Feenstra.GravityIncreasingReturns`:
 * **Border effects and multilateral resistance**: the C-country CES demand system, the
   Anderson–van Wincoop theorem, and existence (by Brouwer's theorem) and uniqueness of the
   multilateral-resistance system (5.32).
-* **The home market effect**: the Krugman (1980) theorem, invertibility of the trade-cost matrix for
-  two and three countries, and a counterexample for four or more
-  (`homeMarket_invertible_printed_false`).
+* **The home market effect**: the Krugman (1980) theorem, from technology, demand and market
+  clearing, with the numbers of firms proved to be differentiable in market size;
+  invertibility of the trade-cost matrix for two and three countries, and a counterexample for four
+  or more (`homeMarket_invertible_printed_false`).
 * **The appendix lemma** on the geometric mean of border effects, with the book's step corrected.
 
 The results reuse Tirole's product-differentiation results from

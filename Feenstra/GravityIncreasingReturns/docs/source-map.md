@@ -8,19 +8,19 @@ qualified. Departures from the book are in [corrections](corrections.md).
 | Source (item, p.) | Claim (one line) | Lean names |
 |---|---|---|
 | (5.1), p. 138 | `U = Σ v(cᵢ)`, budget `w = Σ pᵢcᵢ` | `krugmanUtility`, `krugmanLagrangian` |
-| (5.2), p. 138 | FOC `v'(cᵢ) = λpᵢ` | `equation_5_2` (interior local max of the Lagrangian in `cᵢ`) |
-| (5.3), p. 138 | λ fixed (large-N approximation) ⇒ `dc/dp = λ/v'' < 0` | `equation_5_3` (λ constant is an explicit hypothesis `∀ q, v'(c q) = λ q`) |
-| (5.4), p. 138 | `η = −(dc/dp)(p/c) = −v'/(cv'') > 0` | `equation_5_4`, `krugmanElasticity` |
+| (5.2), p. 138 | FOC `v'(cᵢ) = λpᵢ` | `equation_5_2` (interior local max of the Lagrangian in `cᵢ`); the FOC solution is the unique maximiser at fixed λ: `krugmanDemand_exists` |
+| (5.3), p. 138 | λ fixed (large-N approximation) ⇒ `dc/dp = λ/v'' < 0` | `equation_5_3` (λ constant is an explicit hypothesis `∀ q, v'(c q) = λ q`); differentiability of demand proved: `equation_5_3_solved`, existence `krugmanDemand_exists`, instance `krugmanDemand_linear_example`; lemmas `solvedPath_inverse`, `solvedPath_hasDerivAt` |
+| (5.4), p. 138 | `η = −(dc/dp)(p/c) = −v'/(cv'') > 0` | `equation_5_4`, `krugmanElasticity`; differentiability of demand proved: `equation_5_4_solved` |
 | p. 139 "reader should verify" | `dη/dc < 0` for linear demand | `krugman_linearDemand_elasticity_strictAnti`, `krugman_linearDemand_below_threshold` |
 | p. 139 "less convex than constant elasticity" | `η' < 0` ⇔ `v''' <` the constant-elasticity value at the same level and slope | `krugmanElasticity_hasDerivAt`, `krugmanElasticity_deriv_neg_iff`, `krugmanCurvatureThreshold`, `krugman_constElasticity_at_threshold` |
 | (5.5), p. 139 | labour `α + βy`; AC, MC | used in (5.7)–(5.9), (5.11) |
 | (5.6), p. 139 | MR = MC ⇔ `p/w = βη/(η−1)` | `equation_5_6`, `krugmanPP` |
 | (5.7), p. 140 | P = AC ⇔ `p/w = α/(Lc) + β` | `equation_5_7`, `krugmanZZ` |
-| p. 140, Fig. 5.2 | PP increasing (η' < 0), ZZ decreasing; one equilibrium | `krugmanPP_strictMonoOn`, `krugmanZZ_strictAntiOn`, `krugman_equilibrium_unique`, `krugman_equilibrium_exists` (IVT, explicit sign change and continuity) |
+| p. 140, Fig. 5.2 | PP increasing (η' < 0), ZZ decreasing; one equilibrium | `krugmanPP_strictMonoOn`, `krugmanZZ_strictAntiOn`, `krugman_equilibrium_unique`, `krugman_equilibrium_exists` (IVT, explicit sign change and continuity); PP = ZZ solved for L: `krugman_equilibrium_iff_labour`, `krugman_labour_hasDerivAt`; the equilibrium as a differentiable function of L: `krugman_equilibrium_path_exists` |
 | (5.8), p. 140 | full employment `L = N(α + βLc)` | `equation_5_8` |
 | (5.9), p. 140 | `N = 1/(α/L + βc)` | `equation_5_9` |
-| p. 141 | trade = larger L: ZZ shifts down; c and p/w fall; y rises; per-country N falls; world N rises | `krugmanZZ_shift_down`, `krugman_trade_effects`, `krugman_trade_doubling` (two identical countries = 2L) |
-| (non-vacuity) | linear-demand instance, L = 3 → 15 | `krugman_linear_example`, `krugman_linear_example_trade` |
+| p. 141 | trade = larger L: ZZ shifts down; c and p/w fall; y rises; per-country N falls; world N rises | `krugmanZZ_shift_down`, `krugman_trade_effects`, `krugman_trade_doubling` (two identical countries = 2L); as derivatives, with differentiability proved: `krugman_equilibrium_solved`, and from the curvature of `v`: `krugman_equilibrium_preferences_solved` |
+| (non-vacuity) | linear-demand instance, L = 3 → 15 | `krugman_linear_example`, `krugman_linear_example_trade`; the path c(L) = (√(1+L) − 1)/L: `krugman_equilibrium_linear_example` |
 | (5.10), p. 143 | CES `Σ c^{(σ−1)/σ}`: η = σ; markup `p/(βw) = σ/(σ−1)` | `equation_5_10_derivs`, `equation_5_10_elasticity`, `equation_5_10_markup_PP`, `equation_5_10_markup` (from Tirole `eq_7_19`) |
 | (5.11), p. 144 | `π = w(βy/(σ−1) − α)` | `equation_5_11` |
 | (5.12), p. 144 | zero profit ⇔ `y = (σ−1)α/β` | `equation_5_12` (from Tirole `eq_7_20`) |
@@ -76,17 +76,17 @@ qualified. Departures from the book are in [corrections](corrections.md).
 | pp. 161–163 | γ̂ = −1.55, Rose–van Wincoop, Redding–Venables | not formalised: empirical |
 | p. 163 | wages one, `L = α + βy`, homogeneous numeraire | setting of `HomeMarket` |
 | fn 16, p. 163 | `U = c₀^{1−φ}(Σc^{(σ−1)/σ})^{φσ/(σ−1)}` ⇒ share `φ` on differentiated goods | `homeMarket_footnote16`, `homeMarket_amgm` |
-| (5.40), p. 163 | `cⁱʲ = (pⁱʲ/Pʲ)^{−σ}φLʲ/Pʲ` | `homeMarket_footnote16` (optimal bundle = `borderDemand` at `φL`) |
-| (5.41), p. 163 | market clearing `ȳ = Σⱼ cⁱʲTⁱʲ` with `ȳ = (σ−1)α/β` | not a separate theorem: with `cⁱʲ` fixed (the text's guess) it is preserved; `equation_5_12` (G1) gives `ȳ` |
-| (5.42), p. 164 | `cⁱʲ` fixed ⇒ `0 = (σ−1)P̂ʲ + L̂ʲ` | `equation_5_42` (log-derivatives along a path) |
-| (5.43), p. 164 | `P̂ʲ = (1/(1−σ))ΣN̂ⁱφⁱʲ`, `Σφⁱʲ = 1` | `equation_5_43`; `border_weights_sum` (G1) for the sum |
-| (5.44), p. 164 | `L̂ʲ = ΣᵢN̂ⁱφⁱʲ` | `equation_5_44` |
-| p. 164 | `Φ` invertible "for example if `φⁱⁱ > φⁱʲ`" | C = 2: `homeMarket_det_pos_two`; C = 3: `homeMarket_det_pos_three`; false C ≥ 4: `homeMarket_invertible_printed_false`, `homeMarket_singular_of_four_le`, `homeMarketPhi4`, `homeMarketKer4`, `homeMarketPhi4_spec` |
+| (5.40), p. 163 | `cⁱʲ = (pⁱʲ/Pʲ)^{−σ}φLʲ/Pʲ` | `homeMarket_footnote16` (optimal bundle = `borderDemand` at `φL`); `homeMarketConsumption` |
+| (5.41), p. 163 | market clearing `ȳ = Σⱼ cⁱʲTⁱʲ` with `ȳ = (σ−1)α/β` | `homeMarketEquilibrium` (with (5.40) and (5.25)); with `(Tⁱʲ)^{1−σ}` nonsingular it determines `cⁱʲ`, so the text's guess is proved: `homeMarket_consumption_fixed` (lemmas `homeMarket_shipment_eq`, `homeMarket_scale_fixed`); `equation_5_12` gives `ȳ` |
+| (5.42), p. 164 | `cⁱʲ` fixed ⇒ `0 = (σ−1)P̂ʲ + L̂ʲ` | `equation_5_42` (log-derivatives along a path); differentiability of `Pʲ` proved: `equation_5_42_solved`; level form, linear in `N`: `homeMarket_equilibrium_iff`, `homeMarket_linear_iff` |
+| (5.43), p. 164 | `P̂ʲ = (1/(1−σ))ΣN̂ⁱφⁱʲ`, `Σφⁱʲ = 1` | `equation_5_43`; `border_weights_sum` (G1) for the sum; from the level equations: `equation_5_43_solved`; path `N(t)` exists, unique, differentiable: `homeMarket_path_exists`; `homeMarketShare`, `homeMarketShare_eq`, `homeMarketIndexSum`, `homeMarketIndexSum_pos` |
+| (5.44), p. 164 | `L̂ʲ = ΣᵢN̂ⁱφⁱʲ` | `equation_5_44`; derived from the level equations: `equation_5_44_solved` |
+| p. 164 | `Φ` invertible "for example if `φⁱⁱ > φⁱʲ`" | C = 2: `homeMarket_det_pos_two`; C = 3: `homeMarket_det_pos_three`; false C ≥ 4: `homeMarket_invertible_printed_false`, `homeMarket_singular_of_four_le`, `homeMarketPhi4`, `homeMarketKer4`, `homeMarketPhi4_spec`; `Φ` invertible iff `(Tⁱʲ)^{1−σ}` is: `homeMarket_share_det_ne_zero_iff`, `homeMarketCostMatrix`; C = 2, `φⁱⁱ > φⁱʲ` derived from `T¹²T²¹ > 1`: `homeMarket_share_lt`, `homeMarket_cost_det_pos` |
 | (5.45), p. 164 | 2×2 solution via adjugate | `equation_5_45` |
 | (5.46), p. 165 | `|Φ| = φ¹¹ − φ¹² = φ²² − φ²¹` | `equation_5_46` |
-| (5.47), p. 165 | `N̂¹ = φ²²L̂¹/(φ²²−φ²¹) > L̂¹ > 0`, `N̂² < 0` | `equation_5_47` |
-| p. 165 | exports change in proportion to `N`; country 1 net exporter | `krugman1980`; correction: `krugman1980_netExporter_printed_false` |
-| **Krugman (1980) theorem**, p. 165 | larger market produces more products and is a net exporter | `krugman1980` (local, from symmetry), `homeMarket_eventually_lt`; instance `krugman1980_example` |
+| (5.47), p. 165 | `N̂¹ = φ²²L̂¹/(φ²²−φ²¹) > L̂¹ > 0`, `N̂² < 0` | `equation_5_47`; from the level equations: `equation_5_47_solved` |
+| p. 165 | exports change in proportion to `N`; country 1 net exporter | `krugman1980`; correction: `krugman1980_netExporter_printed_false`; from primitives: `krugman1980_exports`, `krugman1980_netExporter_printed_false_solved` |
+| **Krugman (1980) theorem**, p. 165 | larger market produces more products and is a net exporter | `krugman1980` (local, from symmetry), `homeMarket_eventually_lt`; instance `krugman1980_example`; from primitives: `krugman1980_solved` (local, text's version), `krugman1980_path_exists`, `krugman1980_global_solved` (any `L¹ > L²`), closed form `krugman1980_equilibrium_iff`, `krugman1980_exists_iff`, `krugman1980_linear`; instance `krugman1980_solved_example`; definitions `krugman1980Cost`, `krugman1980Equilibrium`, `krugman1980Exports`, `homeMarketExports` |
 | fn 17–19, pp. 165–166 | Armington; φ may differ; Rauch classification | not formalised: narrative (fn 18 not formalised) |
 | pp. 166–167 | Davis–Weinstein, Head–Ries, FMR tests | not formalised: empirical |
 | p. 166 | `X̂¹² = N̂¹ > L̂¹` | `krugman1980` (exports `N¹(t)v`), `equation_5_47` |

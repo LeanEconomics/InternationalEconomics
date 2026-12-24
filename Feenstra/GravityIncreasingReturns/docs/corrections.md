@@ -52,10 +52,13 @@ qualified. Every book item is located in the [source map](source-map.md).
    J/(2C)` is a positive counterexample, because the kernel vector sums to zero:
    `homeMarket_singular_of_four_le`. The counterexample has strictly positive shares, as CES shares
    always are.
+   For two countries with `Tⁱⁱ = 1`, `T¹²T²¹ > 1` and `σ > 1` the condition `φⁱⁱ > φⁱʲ` always holds
+   (`homeMarket_share_lt`).
 9. **p. 165, misprint.** "country 1 will become a net exporter of the differentiated good to country
    2, X²¹ > X¹²". With `Xⁱʲ = Nⁱpⁱʲcⁱʲ` the exports from `i` to `j`, as the same paragraph defines
    them, it should read `X¹² > X²¹`. Proved: `krugman1980`. The printed inequality fails near
    symmetry: `krugman1980_netExporter_printed_false`.
+   The same from primitives: `krugman1980_solved`, `krugman1980_netExporter_printed_false_solved`.
 10. **Misreferences and misprints (no formal content beyond the corrected statement).**
    - p. 163: "demand … is still given by (5.25)" should be (5.24). Confirmed; also noted by G1.
      `homeMarket_footnote16` uses (5.24).
@@ -80,11 +83,14 @@ qualified. Every book item is located in the [source map](source-map.md).
 ## Modelling choices
 
 * (5.3): λ is held fixed (the large-N approximation). It enters as the hypothesis that the demand
-  function satisfies `v'(c(p)) = λp` for a constant λ. Differentiability of `c` is assumed, as in
-  the text.
+  function satisfies `v'(c(p)) = λp` for a constant λ. `equation_5_3` and `equation_5_4` assume that
+  `c` is differentiable, as the text does. `equation_5_3_solved` and `equation_5_4_solved` prove it
+  from `v'' < 0`, and `krugmanDemand_exists` proves that the demand function exists.
 * Equilibrium existence (Fig. 5.2) is proved under an explicit continuity hypothesis and an explicit
   sign change (IVT). Uniqueness needs no such hypothesis. The hypotheses are shown to hold in a
-  concrete linear-demand instance with rational equilibria (`krugman_linear_example`).
+  concrete linear-demand instance with rational equilibria (`krugman_linear_example`). The
+  equilibrium is a differentiable function of `L` when `η` is differentiable with `η' < 0` and
+  `η > 1` (`krugman_equilibrium_path_exists`, `krugman_equilibrium_solved`).
 * "Trade = doubling L" is the modelling step of the text. `krugman_trade_effects` covers any L < L′,
   and `krugman_trade_doubling` covers L′ = 2L.
 * (5.13): full specialisation is encoded by indexing products by their producer, `(i, k)`. Identical
@@ -116,12 +122,19 @@ above. Both are stated in the book's form (5.32) for `P̃` with `σ ≠ 1`, via
   firm) can differ, is not stated as a theorem. SS and Rybczynski are proved directly in Leontief
   form. They do not go through MWG's `TwoByTwo.proposition_15_D_1/2`, whose `IsModel` bundle would
   need a CRS technology instance for the markup-scaled cost.
-* **(5.41)** has no separate theorem (see the source map). The book's comparative statics are local,
-  with `cⁱʲ` held fixed, and are formalised as derivative statements (5.42)–(5.44).
-* **Krugman (1980)** is formalised locally from symmetry, with the derivatives of `Nⁱ` given and
-  solving (5.44). Exports are `Nⁱ(t)·v`, with `v = pⁱʲcⁱʲ` fixed and equal across the two countries
-  at the start. Existence of the differentiable path `N(t)` (an implicit-function argument for
-  (5.41)) is not formalised. The book does not do it either.
+* **(5.41)** is the definition `homeMarketEquilibrium`. The text guesses that `cⁱʲ` stays fixed when
+  labour forces change. This is proved when the matrix `(Tⁱʲ)^{1−σ}` is nonsingular
+  (`homeMarket_consumption_fixed`), which is equivalent to `Φ` being invertible
+  (`homeMarket_share_det_ne_zero_iff`).
+* **Krugman (1980)**: `krugman1980` is local, from symmetry, with the derivatives of `Nⁱ` given and
+  solving (5.44), and exports `Nⁱ(t)·v` with `v` fixed. `krugman1980_solved` derives all of this from
+  technology, CES demand, iceberg costs and market clearing. The path `N(t)` exists, is locally unique
+  and is differentiable (`krugman1980_path_exists`; any number of countries:
+  `homeMarket_path_exists`). `krugman1980_global_solved` removes the restriction to small changes. An
+  equilibrium in which both countries produce the differentiated good exists iff
+  `τ^{1−σ} < L¹/L² < τ^{σ−1}` (`krugman1980_exists_iff`); corner equilibria are not treated. Wages of
+  one are assumed, as in the text; `krugman1980_solved` checks near symmetry that both countries keep
+  labour for the homogeneous good, `krugman1980_global_solved` does not check it.
 * Empirical items (regressions, estimates, σ-conversions, 10.5/2.6/5.2 arithmetic) are listed as not
   formalised.
 
