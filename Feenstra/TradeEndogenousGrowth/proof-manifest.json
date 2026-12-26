@@ -1,0 +1,37 @@
+{
+  "library": "FeenstraTradeEndogenousGrowth",
+  "modules": [
+    "FeenstraTradeEndogenousGrowth/Productivity.lean",
+    "FeenstraTradeEndogenousGrowth/ImmiserizingGrowth.lean",
+    "FeenstraTradeEndogenousGrowth/AutarkyGrowth.lean",
+    "FeenstraTradeEndogenousGrowth/ProblemsE1.lean",
+    "FeenstraTradeEndogenousGrowth/KnowledgeSpillovers.lean",
+    "FeenstraTradeEndogenousGrowth/Feenstra1996.lean",
+    "FeenstraTradeEndogenousGrowth/SatoVartia.lean",
+    "FeenstraTradeEndogenousGrowth/NewGoods.lean",
+    "FeenstraTradeEndogenousGrowth/ProblemsE2.lean",
+    "FeenstraTradeEndogenousGrowth/ImmiserizingSolved.lean",
+    "FeenstraTradeEndogenousGrowth/GrowthPathsSolved.lean",
+    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean",
+    "FeenstraTradeEndogenousGrowth/StablePath.lean",
+    "FeenstraTradeEndogenousGrowth/TradeExistence.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraTradeEndogenousGrowth/Productivity.lean": 16,
+    "FeenstraTradeEndogenousGrowth/ImmiserizingGrowth.lean": 22,
+    "FeenstraTradeEndogenousGrowth/AutarkyGrowth.lean": 21,
+    "FeenstraTradeEndogenousGrowth/ProblemsE1.lean": 13,
+    "FeenstraTradeEndogenousGrowth/KnowledgeSpillovers.lean": 10,
+    "FeenstraTradeEndogenousGrowth/Feenstra1996.lean": 21,
+    "FeenstraTradeEndogenousGrowth/SatoVartia.lean": 23,
+    "FeenstraTradeEndogenousGrowth/NewGoods.lean": 11,
+    "FeenstraTradeEndogenousGrowth/ProblemsE2.lean": 13,
+    "FeenstraTradeEndogenousGrowth/ImmiserizingSolved.lean": 16,
+    "FeenstraTradeEndogenousGrowth/GrowthPathsSolved.lean": 13,
+    "FeenstraTradeEndogenousGrowth/TradePathsSolved.lean": 30,
+    "FeenstraTradeEndogenousGrowth/StablePath.lean": 6,
+    "FeenstraTradeEndogenousGrowth/TradeExistence.lean": 12
+  },
+  "scope": "Feenstra Chapter 10: trade and endogenous growth (product variety growth in open economies, scale effects, immiserising growth, Findlay-Grubert, Sato-Vartia and variety-adjusted price indexes)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 10, pp. 338-370"
+}

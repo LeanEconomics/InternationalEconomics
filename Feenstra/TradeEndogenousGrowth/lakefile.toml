@@ -1,0 +1,52 @@
+name = "FeenstraTradeEndogenousGrowth"
+version = "0.1.0"
+keywords = ["math", "economics", "trade"]
+defaultTargets = ["FeenstraTradeEndogenousGrowth"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "FeenstraTwoSectorModels"
+path = "../TwoSectorModels"
+
+[[require]]
+name = "FeenstraIndexNumbers"
+path = "../IndexNumbers"
+
+[[require]]
+name = "FeenstraGravityIncreasingReturns"
+path = "../GravityIncreasingReturns"
+
+[[require]]
+name = "RealExchangeRate"
+path = "../../RealExchangeRate"
+
+[[require]]
+name = "MWGGeneralEquilibriumExamples"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "MicroeconomicTheory/15_GeneralEquilibriumExamples"
+
+[[require]]
+name = "TIOProductDifferentiation"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "IndustrialOrganization/07_ProductDifferentiation"
+
+[[require]]
+name = "LeanEconomics"
+git = "https://github.com/LeanEconomics/LeanEconomics"
+rev = "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a"
+
+[[lean_lib]]
+name = "FeenstraTradeEndogenousGrowth"

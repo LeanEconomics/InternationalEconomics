@@ -1,0 +1,23 @@
+{
+  "library": "FeenstraIntermediateInputs",
+  "modules": [
+    "FeenstraIntermediateInputs/DeardorffStaiger.lean",
+    "FeenstraIntermediateInputs/SimpleModel.lean",
+    "FeenstraIntermediateInputs/ContinuumInputs.lean",
+    "FeenstraIntermediateInputs/ContinuumDemand.lean",
+    "FeenstraIntermediateInputs/RelativeDemand.lean",
+    "FeenstraIntermediateInputs/ZeroProfit.lean",
+    "FeenstraIntermediateInputs/Problems.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraIntermediateInputs/DeardorffStaiger.lean": 4,
+    "FeenstraIntermediateInputs/SimpleModel.lean": 12,
+    "FeenstraIntermediateInputs/ContinuumInputs.lean": 18,
+    "FeenstraIntermediateInputs/ContinuumDemand.lean": 14,
+    "FeenstraIntermediateInputs/RelativeDemand.lean": 11,
+    "FeenstraIntermediateInputs/ZeroProfit.lean": 21,
+    "FeenstraIntermediateInputs/Problems.lean": 8
+  },
+  "scope": "Feenstra Chapter 4: trade in intermediate inputs and wages (Deardorff-Staiger, the simple model of outsourcing, the continuum of inputs, relative demand estimation, zero-profit conditions and dual productivity)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 4, pp. 99-136"
+}

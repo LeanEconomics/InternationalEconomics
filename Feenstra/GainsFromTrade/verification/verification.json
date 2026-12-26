@@ -1,0 +1,1262 @@
+{
+  "checked_at_utc": "2026-12-23T23:49:37.340560+00:00",
+  "theorems": 87,
+  "module_theorems": {
+    "FeenstraGainsFromTrade/LumpSumTransfers.lean": 16,
+    "FeenstraGainsFromTrade/CommodityTaxes.lean": 8,
+    "FeenstraGainsFromTrade/TariffReform.lean": 11,
+    "FeenstraGainsFromTrade/RegionalAgreements.lean": 26,
+    "FeenstraGainsFromTrade/ImperfectCompetition.lean": 14,
+    "FeenstraGainsFromTrade/Problems.lean": 12
+  },
+  "audited_declarations": 122,
+  "declarations": [
+    {
+      "name": "Feenstra.GainsFromTrade.gainsProfit",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsProfitMax",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsConeTech",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsTransfer",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsIsOptimal",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsProfit_smul",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_profit_zero_of_cone",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_profit_le_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsNetput",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_append_dotProduct",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_profitFn_eq_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_3",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_3_eq",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_sum_dotProduct",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_4_identity",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_4",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_4_strict_iff",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_4_prime",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_4_prime_gdp",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsFromTrade_lumpSum",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsLinearTech",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsLinearTech_cone",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsFromTrade_lumpSum_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/LumpSumTransfers.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.dixitNormanRevenue",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.dixitNorman_consumer_prices",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_5",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsLocallyNonsatiated",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsLocallyNonsatiated_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.dixitNorman_pollSubsidy",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.dixitNorman_kink_revenue_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsSnoc",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsHomogenised",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gainsHomogenised_cone",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.gains_snoc_dotProduct",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.footnote_6_1_fixedFactor",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/CommodityTaxes.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.tariffReformTransfer",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_9",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.tariffReform_sum_transfer",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_10_identity",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_10",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_10_eq",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsWong_juKrishna",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsWong_corollary_a",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonKemp_freeTradeBeatsAutarky",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsWong_corollary_b",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.freeTradeBeatsRestrictedTrade_small",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsWong_juKrishna_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/TariffReform.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.regional_dot_blocks",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.tradeDiversion_revenue",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.tradeDiversion_revenue_neg",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.tradeDiversion_example",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWanTransfer",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWan_tot_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWan_transfers_sum_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWan",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_13_implies_6_12",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_transshipment",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariyaIntraToT",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_bound_eq",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_intraPricesFixed",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_noInitialIntraTrade",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_withTransfers",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexPs0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexPs1",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexY0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexV0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexC0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexM0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexW0",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCexW1",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwCex_budget",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWan_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwOneG",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwOneF",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInstE",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInstTech",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInstU",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInst_one_dot_e",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwOneF_dot",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInstTech_cone",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInst_profitMax",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInst_optimal",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInst_zero_profit",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kwInst_budget",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.kempWan_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.krishnaPanagariya_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/RegionalAgreements.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsTransfer",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_16",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_17",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_cost_feasible",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsOmega",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsOmega_mul",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_18",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols1991",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_omega_le_one",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_omega_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_omega_crs",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_crs_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_omega_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols_corollary",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsInstV",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinolsInst_cost",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.grinols1991_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/ImperfectCompetition.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonFeasible",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonSocialUtility",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonFeasible_zero",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_20_monotone",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.equation_6_20_quasiconcave",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonCexU",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonCexW",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonCex_sq_quasiconcave",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonCex_value",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.samuelsonSocialUtility_not_quasiconcave",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem61W",
+      "kind": "def",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_1",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_1_utilitarian_fails",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_1_instance",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_2_a",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_2_b",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    },
+    {
+      "name": "Feenstra.GainsFromTrade.problem_6_3",
+      "kind": "theorem",
+      "module": "FeenstraGainsFromTrade/Problems.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.GainsFromTrade.gainsProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsProfitMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsConeTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsIsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsProfit_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_profit_zero_of_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_profit_le_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsNetput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_append_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_profitFn_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_3_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_sum_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_4_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_4_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_4_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_4_prime_gdp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsFromTrade_lumpSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsLinearTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsLinearTech_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsFromTrade_lumpSum_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.dixitNormanRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.dixitNorman_consumer_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsLocallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsLocallyNonsatiated_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.dixitNorman_pollSubsidy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.dixitNorman_kink_revenue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsSnoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsHomogenised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gainsHomogenised_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.gains_snoc_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.footnote_6_1_fixedFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.tariffReformTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.tariffReform_sum_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_10_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_10_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsWong_juKrishna": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsWong_corollary_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonKemp_freeTradeBeatsAutarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsWong_corollary_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.freeTradeBeatsRestrictedTrade_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsWong_juKrishna_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.regional_dot_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.tradeDiversion_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.tradeDiversion_revenue_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.tradeDiversion_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWanTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWan_tot_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWan_transfers_sum_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_13_implies_6_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_transshipment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariyaIntraToT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_bound_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_intraPricesFixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_noInitialIntraTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_withTransfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexPs0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexPs1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexY0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexV0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexC0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexM0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexW0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCexW1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwCex_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWan_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwOneG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwOneF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInstE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInstTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInstU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInst_one_dot_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwOneF_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInstTech_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInst_profitMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInst_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInst_zero_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kwInst_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.kempWan_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.krishnaPanagariya_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_cost_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsOmega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsOmega_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols1991": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_omega_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_omega_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_omega_crs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_crs_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_omega_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols_corollary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsInstV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinolsInst_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.grinols1991_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonSocialUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonFeasible_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_20_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.equation_6_20_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonCexU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonCexW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonCex_sq_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonCex_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.samuelsonSocialUtility_not_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem61W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_1_utilitarian_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.GainsFromTrade.problem_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraGainsFromTrade/LumpSumTransfers.lean": "bc65a7ef2fc1a4506076045b9809badcc9dafa27537d2bb6b8e43f9f5063459c",
+    "FeenstraGainsFromTrade/CommodityTaxes.lean": "0da80b3078de344846077bb10481261a7aaf47dc417d9dfc4ba701958d870277",
+    "FeenstraGainsFromTrade/TariffReform.lean": "9cebb443542766c8b69b885238181f35b38fc6d584d5e86e070abd6d83bc9afb",
+    "FeenstraGainsFromTrade/RegionalAgreements.lean": "ab8340df8fe3f99077b6b829e6af7af1560018fe9d8ec066b865971f4c60baeb",
+    "FeenstraGainsFromTrade/ImperfectCompetition.lean": "6ac961539df0253f161bb2e7cd112446d19fba3c1ae497c9513f3379266ccec2",
+    "FeenstraGainsFromTrade/Problems.lean": "ced39c8c17c1be917850dc69a4fb3586376a202562adffbb281124b33e2a301b",
+    "FeenstraGainsFromTrade.lean": "57928a7c3c66a0a9b3c644a1288e74bb618081e6101aecdaecd001545d26ea77",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "51ea192b16fd22cd29d98b21926bf7efaa3147c2d03bb884182feca065ca0e53",
+    "lake-manifest.json": "ce26cf699157d10444552f5155ae9c2e56c5e4939b212c114e8e617a72fd48dd",
+    "proof-manifest.json": "a71bc6a267ce9293a28f66d365b75743ff7064dbcef99f77ce2aa95db0238871",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "2d12c8b6dc43b732f6a1891a58bf5364608fb7df23df56e301b5dadc92ac66bc",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 6: gains from trade and regional agreements (gains from trade with heterogeneous households and transfers, Dixit-Norman, Kemp-Wan customs unions, Krishna-Panagariya free-trade areas, Ohyama)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 6, pp. 174-208"
+}

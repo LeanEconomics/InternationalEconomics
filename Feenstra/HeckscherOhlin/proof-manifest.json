@@ -1,0 +1,23 @@
+{
+  "library": "FeenstraHeckscherOhlin",
+  "modules": [
+    "FeenstraHeckscherOhlin/HOTheorem.lean",
+    "FeenstraHeckscherOhlin/HOV.lean",
+    "FeenstraHeckscherOhlin/Leamer.lean",
+    "FeenstraHeckscherOhlin/PartialTests.lean",
+    "FeenstraHeckscherOhlin/Trefler.lean",
+    "FeenstraHeckscherOhlin/DeardorffHelpman.lean",
+    "FeenstraHeckscherOhlin/Problems.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraHeckscherOhlin/HOTheorem.lean": 45,
+    "FeenstraHeckscherOhlin/HOV.lean": 13,
+    "FeenstraHeckscherOhlin/Leamer.lean": 10,
+    "FeenstraHeckscherOhlin/PartialTests.lean": 14,
+    "FeenstraHeckscherOhlin/Trefler.lean": 19,
+    "FeenstraHeckscherOhlin/DeardorffHelpman.lean": 15,
+    "FeenstraHeckscherOhlin/Problems.lean": 6
+  },
+  "scope": "Feenstra Chapter 2: the Heckscher-Ohlin model (the 2x2x2 HO theorem, HOV, Leamer, Trefler, Deardorff, Helpman)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 2, pp. 31-63"
+}

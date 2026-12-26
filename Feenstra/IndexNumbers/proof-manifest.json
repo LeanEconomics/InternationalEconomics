@@ -1,0 +1,31 @@
+{
+  "library": "FeenstraIndexNumbers",
+  "modules": [
+    "FeenstraIndexNumbers/QuadraticIdentity.lean",
+    "FeenstraIndexNumbers/Formulas.lean",
+    "FeenstraIndexNumbers/InputPriceIndex.lean",
+    "FeenstraIndexNumbers/ChangingTechnology.lean",
+    "FeenstraIndexNumbers/Diewert.lean",
+    "FeenstraIndexNumbers/TranslogCCD.lean",
+    "FeenstraIndexNumbers/Productivity.lean",
+    "FeenstraIndexNumbers/GDPPriceIndex.lean",
+    "FeenstraIndexNumbers/TranslogGDP.lean",
+    "FeenstraIndexNumbers/TermsOfTrade.lean",
+    "FeenstraIndexNumbers/DiewertMorrison.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraIndexNumbers/QuadraticIdentity.lean": 5,
+    "FeenstraIndexNumbers/Formulas.lean": 19,
+    "FeenstraIndexNumbers/InputPriceIndex.lean": 9,
+    "FeenstraIndexNumbers/ChangingTechnology.lean": 9,
+    "FeenstraIndexNumbers/Diewert.lean": 17,
+    "FeenstraIndexNumbers/TranslogCCD.lean": 11,
+    "FeenstraIndexNumbers/Productivity.lean": 8,
+    "FeenstraIndexNumbers/GDPPriceIndex.lean": 16,
+    "FeenstraIndexNumbers/TranslogGDP.lean": 10,
+    "FeenstraIndexNumbers/TermsOfTrade.lean": 4,
+    "FeenstraIndexNumbers/DiewertMorrison.lean": 30
+  },
+  "scope": "Feenstra Appendix A: price, productivity and terms-of-trade indexes (Laspeyres, Paasche, Fisher and Tornqvist indexes, exact and superlative indexes, the translog quadratic identity, Diewert and Caves-Christensen-Diewert theorems, terms of trade and productivity)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Appendix A, pp. 410-428"
+}

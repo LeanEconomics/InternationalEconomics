@@ -1,0 +1,35 @@
+{
+  "library": "FeenstraGravityIncreasingReturns",
+  "modules": [
+    "FeenstraGravityIncreasingReturns/Krugman.lean",
+    "FeenstraGravityIncreasingReturns/CESMonopolisticCompetition.lean",
+    "FeenstraGravityIncreasingReturns/Gravity.lean",
+    "FeenstraGravityIncreasingReturns/Dispersion.lean",
+    "FeenstraGravityIncreasingReturns/BorderEffects.lean",
+    "FeenstraGravityIncreasingReturns/PriceIndexData.lean",
+    "FeenstraGravityIncreasingReturns/AndersonVanWincoop.lean",
+    "FeenstraGravityIncreasingReturns/MultilateralResistance.lean",
+    "FeenstraGravityIncreasingReturns/HomeMarket.lean",
+    "FeenstraGravityIncreasingReturns/BorderAppendix.lean",
+    "FeenstraGravityIncreasingReturns/Problems.lean",
+    "FeenstraGravityIncreasingReturns/KrugmanSolved.lean",
+    "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraGravityIncreasingReturns/Krugman.lean": 21,
+    "FeenstraGravityIncreasingReturns/CESMonopolisticCompetition.lean": 11,
+    "FeenstraGravityIncreasingReturns/Gravity.lean": 6,
+    "FeenstraGravityIncreasingReturns/Dispersion.lean": 10,
+    "FeenstraGravityIncreasingReturns/BorderEffects.lean": 17,
+    "FeenstraGravityIncreasingReturns/PriceIndexData.lean": 9,
+    "FeenstraGravityIncreasingReturns/AndersonVanWincoop.lean": 19,
+    "FeenstraGravityIncreasingReturns/MultilateralResistance.lean": 9,
+    "FeenstraGravityIncreasingReturns/HomeMarket.lean": 17,
+    "FeenstraGravityIncreasingReturns/BorderAppendix.lean": 9,
+    "FeenstraGravityIncreasingReturns/Problems.lean": 20,
+    "FeenstraGravityIncreasingReturns/KrugmanSolved.lean": 12,
+    "FeenstraGravityIncreasingReturns/HomeMarketSolved.lean": 27
+  },
+  "scope": "Feenstra Chapter 5: increasing returns and the gravity equation (Krugman monopolistic competition, the gravity equation, Helpman's dispersion theorem, border effects, Anderson-van Wincoop multilateral resistance, the home market effect)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 5, pp. 137-173"
+}

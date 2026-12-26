@@ -1,0 +1,81 @@
+name = "FeenstraQuotasSubsidies"
+version = "0.1.0"
+keywords = ["math", "economics", "trade"]
+defaultTargets = ["FeenstraQuotasSubsidies"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "FeenstraTariffsDumping"
+path = "../TariffsDumping"
+
+[[require]]
+name = "FeenstraDiscreteChoice"
+path = "../DiscreteChoice"
+
+[[require]]
+name = "FeenstraTwoSectorModels"
+path = "../TwoSectorModels"
+
+[[require]]
+name = "RealExchangeRate"
+path = "../../RealExchangeRate"
+
+[[require]]
+name = "StickyPriceModels"
+path = "../../StickyPriceModels"
+
+[[require]]
+name = "MWGGeneralEquilibriumExamples"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "MicroeconomicTheory/15_GeneralEquilibriumExamples"
+
+[[require]]
+name = "MWGCompetitiveMarkets"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "MicroeconomicTheory/10_CompetitiveMarkets"
+
+[[require]]
+name = "MWGMarketPower"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "MicroeconomicTheory/12_MarketPower"
+
+[[require]]
+name = "TIOShortRunPriceCompetition"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "IndustrialOrganization/05_ShortRunPriceCompetition"
+
+[[require]]
+name = "TIOProductDifferentiation"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "IndustrialOrganization/07_ProductDifferentiation"
+
+[[require]]
+name = "TIOMonopoly"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "IndustrialOrganization/01_Monopoly"
+
+[[require]]
+name = "TIOEntryAccommodationExit"
+git = "https://github.com/LeanEconomics/LeanMicroeconomics.git"
+rev = "aa8964c5e0b1260cbbd53dd958331cb2aa50ec83"
+subDir = "IndustrialOrganization/08_EntryAccommodationExit"
+
+[[lean_lib]]
+name = "FeenstraQuotasSubsidies"

@@ -1,0 +1,35 @@
+{
+  "library": "FeenstraDiscreteChoice",
+  "modules": [
+    "FeenstraDiscreteChoice/Gumbel.lean",
+    "FeenstraDiscreteChoice/LogitProbability.lean",
+    "FeenstraDiscreteChoice/ExpectedMaximum.lean",
+    "FeenstraDiscreteChoice/GEV.lean",
+    "FeenstraDiscreteChoice/GEVLaw.lean",
+    "FeenstraDiscreteChoice/ContinuousQuantities.lean",
+    "FeenstraDiscreteChoice/GEVChoice.lean",
+    "FeenstraDiscreteChoice/Logit.lean",
+    "FeenstraDiscreteChoice/NestedLogit.lean",
+    "FeenstraDiscreteChoice/CESExample.lean",
+    "FeenstraDiscreteChoice/NestedCESExample.lean",
+    "FeenstraDiscreteChoice/GEVExamples.lean",
+    "FeenstraDiscreteChoice/BLP.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraDiscreteChoice/Gumbel.lean": 16,
+    "FeenstraDiscreteChoice/LogitProbability.lean": 16,
+    "FeenstraDiscreteChoice/ExpectedMaximum.lean": 9,
+    "FeenstraDiscreteChoice/GEV.lean": 20,
+    "FeenstraDiscreteChoice/GEVLaw.lean": 27,
+    "FeenstraDiscreteChoice/ContinuousQuantities.lean": 17,
+    "FeenstraDiscreteChoice/GEVChoice.lean": 23,
+    "FeenstraDiscreteChoice/Logit.lean": 18,
+    "FeenstraDiscreteChoice/NestedLogit.lean": 31,
+    "FeenstraDiscreteChoice/CESExample.lean": 14,
+    "FeenstraDiscreteChoice/NestedCESExample.lean": 18,
+    "FeenstraDiscreteChoice/GEVExamples.lean": 15,
+    "FeenstraDiscreteChoice/BLP.lean": 4
+  },
+  "scope": "Feenstra Appendix B: discrete choice models (the Gumbel distribution, logit and nested logit choice probabilities, McFadden's generalised extreme value theorem, expected maximum utility, CES as a representative-consumer logit)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Appendix B, pp. 429-441"
+}

@@ -1,0 +1,1982 @@
+{
+  "checked_at_utc": "2026-12-23T23:22:43.591863+00:00",
+  "theorems": 138,
+  "module_theorems": {
+    "FeenstraIndexNumbers/QuadraticIdentity.lean": 5,
+    "FeenstraIndexNumbers/Formulas.lean": 19,
+    "FeenstraIndexNumbers/InputPriceIndex.lean": 9,
+    "FeenstraIndexNumbers/ChangingTechnology.lean": 9,
+    "FeenstraIndexNumbers/Diewert.lean": 17,
+    "FeenstraIndexNumbers/TranslogCCD.lean": 11,
+    "FeenstraIndexNumbers/Productivity.lean": 8,
+    "FeenstraIndexNumbers/GDPPriceIndex.lean": 16,
+    "FeenstraIndexNumbers/TranslogGDP.lean": 10,
+    "FeenstraIndexNumbers/TermsOfTrade.lean": 4,
+    "FeenstraIndexNumbers/DiewertMorrison.lean": 30
+  },
+  "audited_declarations": 193,
+  "declarations": [
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadratic",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadraticGrad",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadratic_cross_swap",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translog_quadratic_identity",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadratic_grad_swap",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadratic_line",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogQuadratic_hasDerivAt_line",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/QuadraticIdentity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.paasche",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.fisher",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.expenditureShare",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.indexNumbers_spend_pos",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.expenditureShare_sum",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_3",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_4_prime",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_pos",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_eq_exp",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres_self",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.paasche_self",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.fisher_self",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_self",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres_smul",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.paasche_smul",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.fisher_smul",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.expenditureShare_smul",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_smul",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres_swap",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.fisher_time_reversal",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_time_reversal",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.fisher_between",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Formulas.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.inputCost",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.inputPriceIndex",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.inputCost_le",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.inputCost_eq_of_isMin",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.inputPriceIndex_le_laspeyres",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.paasche_le_inputPriceIndex",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_8",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_9",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.paasche_le_laspeyres_of_constantTechnology",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.indexNumbersLeontiefTech",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.indexNumbersLeontief_cost",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_9_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/InputPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureTech",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureCost",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixturePriceIndex",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureTech_zero",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureTech_one",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureCost_zero",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureCost_one",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2_abstract",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2_abstract_without_continuity_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.mixtureCost_singleton",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/ChangingTechnology.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadForm",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadraticCost",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertShephardQuantity",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadForm_comm",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadForm_eq_translogQuadratic",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertShephard_sum",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertShephard_spend",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadraticCost_hasDerivAt_line",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertShephard_laspeyres",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertShephard_paasche",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_1",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadForm_line",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadForm_cauchySchwarz",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadratic_bounds_of_reverseCS",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadratic_bounds_reversed_of_posSemidef",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertIdentityTwo",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_9_quadratic_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertLorentzTwo",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertQuadratic_reverseCS_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.footnote_2_inconsistent",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.footnote_2_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertFootnoteMatrix",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.footnote_2_corrected",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Diewert.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams",
+      "kind": "structure",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.mk",
+      "kind": "constructor",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03b1\u2080",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03b1",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03b2",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03b3",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03b4",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogParams.\u03c6",
+      "kind": "projection",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogLogCost",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogCost",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogRestrictions",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogShare",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogConst",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogLinear",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogLogCost_eq_quadratic",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogShare_eq_grad",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogShare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_15",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogRestrictions_cobbDouglas",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogShare_sum",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogShephard_shares",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogCost_ratio",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_3_log",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_3",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogMisprintParams",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_3_sentence_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogCCD.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_17",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_18",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tfp",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_20",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_21",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_21_competition",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_20_translog",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogCost_crs",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_21_translog",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/Productivity.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpFunction",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpPriceIndex",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpFunction_twoSector",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpFunction_ge",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_24",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres_le_gdpPriceIndex",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpPriceIndex_le_paasche",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpPriceIndex_constantTechnology",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.laspeyres_le_paasche_of_constantGDP",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpIndexTriangleTech",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpIndexTriangle_revenue_le",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpIndexTriangle_figure_A_1",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpMixtureFunction",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpMixturePriceIndex",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpMixtureFunction_zero",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpMixtureFunction_one",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2_gdp",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpMixtureFunction_singleton",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_2_gdp_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.quantityLaspeyres",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.quantityPaasche",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.footnote_6",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.footnote_6_quantity_lt",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/GDPPriceIndex.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDP",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_28",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.TranslogGDPEndowmentRestrictions",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDPSwap",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogLogCost_swap",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_29",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDP_revenue_le_of_gdpFunction",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDP_hotelling",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_4_log",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_4",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDPImportParams",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDPImport_eq",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDPImportQuantity",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogGDPImport_max",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_4_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TranslogGDP.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.termsOfTrade",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/TermsOfTrade.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.termsOfTrade_shares",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/TermsOfTrade.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_32",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TermsOfTrade.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_32_termsOfTrade",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TermsOfTrade.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.termsOfTrade_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/TermsOfTrade.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.productivityIndex",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.factorQuantityTornqvist",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_35",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonFactorShare",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonFactorShare_eq_swap",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonFactorShare_hasDerivAt",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonFactorShare_sum",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrison_factorIncome",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrison_factorShare_obs",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonJointMatrix",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonLogVars",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonJointMatrix_symm",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.translogLogCost_eq_joint",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrison_grad_inl",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrison_grad_inr",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrison_quadratic_identity",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_5_log",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_5",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_5_instance",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCEParams",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_log",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_eq",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_restrictions",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_max",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_values",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_shares",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.diewertMorrisonCE_v_pos",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_5_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.theorem_5_without_factorPrices_false",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpShareTornqvist",
+      "kind": "def",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.gdpShareTornqvist_pos",
+      "kind": "lemma",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.tornqvist_sum_split",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_36",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_37",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_38",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_39",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    },
+    {
+      "name": "Feenstra.IndexNumbers.equation_A_37_of_theorem_5",
+      "kind": "theorem",
+      "module": "FeenstraIndexNumbers/DiewertMorrison.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.IndexNumbers.translogQuadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogQuadraticGrad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogQuadratic_cross_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translog_quadratic_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogQuadratic_grad_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogQuadratic_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogQuadratic_hasDerivAt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.paasche": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.fisher": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.expenditureShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.indexNumbers_spend_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.expenditureShare_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_4_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_eq_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.paasche_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.fisher_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.paasche_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.fisher_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.expenditureShare_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.fisher_time_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_time_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.fisher_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.inputCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.inputPriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.inputCost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.inputCost_eq_of_isMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.inputPriceIndex_le_laspeyres": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.paasche_le_inputPriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.paasche_le_laspeyres_of_constantTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.indexNumbersLeontiefTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.indexNumbersLeontief_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixturePriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureTech_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureTech_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureCost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureCost_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2_abstract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2_abstract_without_continuity_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.mixtureCost_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadraticCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertShephardQuantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadForm_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadForm_eq_translogQuadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertShephard_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertShephard_spend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadraticCost_hasDerivAt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertShephard_laspeyres": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertShephard_paasche": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadForm_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadForm_cauchySchwarz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadratic_bounds_of_reverseCS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadratic_bounds_reversed_of_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertIdentityTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_9_quadratic_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertLorentzTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertQuadratic_reverseCS_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.footnote_2_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.footnote_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertFootnoteMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.footnote_2_corrected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03b1\u2080": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03b2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03b3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogParams.\u03c6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogLogCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogRestrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogLogCost_eq_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogShare_eq_grad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogShare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogRestrictions_cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogShare_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogShephard_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogCost_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_3_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogMisprintParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_3_sentence_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tfp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_21_competition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_20_translog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogCost_crs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_21_translog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpPriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpFunction_twoSector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpFunction_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres_le_gdpPriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpPriceIndex_le_paasche": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpPriceIndex_constantTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.laspeyres_le_paasche_of_constantGDP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpIndexTriangleTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpIndexTriangle_revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpIndexTriangle_figure_A_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpMixtureFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpMixturePriceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpMixtureFunction_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpMixtureFunction_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2_gdp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpMixtureFunction_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_2_gdp_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.quantityLaspeyres": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.quantityPaasche": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.footnote_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.footnote_6_quantity_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.TranslogGDPEndowmentRestrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDPSwap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogLogCost_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDP_revenue_le_of_gdpFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDP_hotelling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_4_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDPImportParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDPImport_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDPImportQuantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogGDPImport_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.termsOfTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.termsOfTrade_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_32_termsOfTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.termsOfTrade_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.productivityIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.factorQuantityTornqvist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonFactorShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonFactorShare_eq_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonFactorShare_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonFactorShare_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrison_factorIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrison_factorShare_obs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonJointMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonLogVars": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonJointMatrix_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.translogLogCost_eq_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrison_grad_inl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrison_grad_inr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrison_quadratic_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_5_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCEParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_restrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.diewertMorrisonCE_v_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.theorem_5_without_factorPrices_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpShareTornqvist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.gdpShareTornqvist_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.tornqvist_sum_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IndexNumbers.equation_A_37_of_theorem_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraIndexNumbers/QuadraticIdentity.lean": "99cf7d04fae1c446d778cc6e3fa6061152213c800ed9f0d18a2a34c1dedcf04f",
+    "FeenstraIndexNumbers/Formulas.lean": "f1a951059e003f77e81746fd2a2c0d8efc611e971c04be432219869ec5ff1b0d",
+    "FeenstraIndexNumbers/InputPriceIndex.lean": "e7164065329c532699bc05c50579b0a086f94e64330fc91a7bfde021e357ad61",
+    "FeenstraIndexNumbers/ChangingTechnology.lean": "f34a4e94adade20ee8b4affe6da8b631faa5766abc5fe8461f19cab32e83c546",
+    "FeenstraIndexNumbers/Diewert.lean": "f8dfb28ab905fe53e5ddef904086d51c83bc4d8ee6ae6d830becd1abc8e3738e",
+    "FeenstraIndexNumbers/TranslogCCD.lean": "4a9c1b9ad915339a5c4f5b2595f177f3dcb1b4be1fb27cd2eca78f9262d80970",
+    "FeenstraIndexNumbers/Productivity.lean": "f19c3411ed79599f09fa2e960331e68dd1b53fea29a2ed66064a340ca83e7aaa",
+    "FeenstraIndexNumbers/GDPPriceIndex.lean": "b5714eb8f4278f7952e556ad67f4affa066c85c3ae0f1cf10f8c9c71b29c696f",
+    "FeenstraIndexNumbers/TranslogGDP.lean": "6d4fe3302b124ffe378d805b5435a1ef21ec258fc86b8c8ab97b78602ab29176",
+    "FeenstraIndexNumbers/TermsOfTrade.lean": "bc58d5f4a9e57ab09b7a5263e848a81f0b28458bb7803230beb708ce1a3c6949",
+    "FeenstraIndexNumbers/DiewertMorrison.lean": "ae77f61a17410195eb504c3f7522e38fce1588dd121455a56ec7d0e3a706db6b",
+    "FeenstraIndexNumbers.lean": "2ef91fa9642d6d684ddafdf147ee251a7d3d34c119a23ccfedba77f1c30759f0",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "04a9a1116270ae297ede0cb14bee927297b83d86d9350c3407f8f87729549799",
+    "lake-manifest.json": "17daf288171c780146871469da29e0c77bfec74a810781a004b5654dca02a7b9",
+    "proof-manifest.json": "93543c7991d51f679bf8883b1bd5c97ddb7112c9da178417dea88a300535dc76",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "92fc56626f5332c33dc1d728db7c805424a93289a0a7d5d603882d6b68fa9f40",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Appendix A: price, productivity and terms-of-trade indexes (Laspeyres, Paasche, Fisher and Tornqvist indexes, exact and superlative indexes, the translog quadratic identity, Diewert and Caves-Christensen-Diewert theorems, terms of trade and productivity)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Appendix A, pp. 410-428"
+}

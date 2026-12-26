@@ -1,0 +1,1524 @@
+{
+  "checked_at_utc": "2026-12-23T22:39:12.772691+00:00",
+  "theorems": 122,
+  "module_theorems": {
+    "FeenstraHeckscherOhlin/HOTheorem.lean": 45,
+    "FeenstraHeckscherOhlin/HOV.lean": 13,
+    "FeenstraHeckscherOhlin/Leamer.lean": 10,
+    "FeenstraHeckscherOhlin/PartialTests.lean": 14,
+    "FeenstraHeckscherOhlin/Trefler.lean": 19,
+    "FeenstraHeckscherOhlin/DeardorffHelpman.lean": 15,
+    "FeenstraHeckscherOhlin/Problems.lean": 6
+  },
+  "audited_declarations": 148,
+  "declarations": [
+    {
+      "name": "Feenstra.HeckscherOhlin.hoRelDemand",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoConsumption2",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoConsumption1",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoDemand_denom_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoConsumption_budget",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoConsumption_unique",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_eq",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.ho_footnote_3",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_pos_iff",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_neg_iff",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_eq_zero_iff",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoCobbDouglas",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoCobbDouglas_relDemand",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoCobbDouglas_consumption",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoPrice",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoDet",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoIsDiversified",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoModelExcessDemand",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoModelConsumption",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoIsAutarky",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoIsFreeTrade",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoLabourAbundant",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoDet_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoUnitCost_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoPrice_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoPrice_strictMonoOn",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_sum",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_isFactorEqm",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_eq_of_isFactorEqm",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_smul",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoModelExcessDemand_smul",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoEndowment_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoDet_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoPrice_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoModelExcessDemand_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoRevealed",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_mono",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_zero_pos_of_le",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_one_pos_of_le",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_pos_of_lt_autarky",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoExcessDemand_neg_of_autarky_lt",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_autarky_unique",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_foreign_excessDemand_pos",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.ho_footnote_2",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_autarkyPrice_lt",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_home_excessDemand_neg",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_freeTrade_exists",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_tradeTriangles",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_freeTrade_unique",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_stolperSamuelson",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_autarky_realReturns",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoOutput_leontief",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hoPrice_leontief",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_instance",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.heckscherOhlin_instance_tradePattern",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOTheorem.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovTotalRequirements",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_footnote_4",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_footnote_4_recursion",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_consumption_proportional",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_equation_2_1",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_2a",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_2b",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovAbundant",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_abundant_iff_export",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_scarce_iff_import",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_footnote_5",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_footnote_6",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_footnote_13",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_world_factor_content",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hov_world_factor_content_trade",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/HOV.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamerCapitalAbundant",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_consumption_ratio",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer1980_equation_2_3",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer1980_robust_imbalance",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer1980_hov",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_diagram_of_share",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_diagram_balanced",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_balanced_slope",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_diagram_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.leamer_both_exported",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.brecherChoudhri_footnote_7",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Leamer.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_inv_mulVec_of_mulVec",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_4",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_4_hov",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_gram_posDef",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_gram_inv_posDef",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_gram_isUnit_det",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTestsOLS",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_ols_normal",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_ols_min",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_5",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTestsExampleA",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_sign_reversal",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_6",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.partialTests_rybczynski_effect",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovSignTest",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovRankTest",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovSignTest_of_hov",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.hovRankTest_of_hov",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/PartialTests.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.treflerEquation_2_7",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_all_factors",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_reduced_mulVec",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_det",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_reduced_det",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_reduced_isUnit",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_not_unique_zero_endowment",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_not_unique_zero_share",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1993a_negative_productivity",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_1",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_1_ratio",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_1_gabaix",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_8",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_9",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_10",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_11_prime",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_12",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1998_equation_2_13",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.trefler1998_net_exports",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Trefler.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_14",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.deardorff_equation_2_15",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.deardorff_equation_2_15_model",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.deardorff_instance",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.deardorff_two_goods",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpman_superadditive",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpman_zero_profit",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpmanExports",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpmanFactorContent",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpman_value_exports",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_16",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_17",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_18",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpman1984a_equation_2_19",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_16_gdp",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.equation_2_17_gdp",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpmanExampleTech",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.helpman_instance",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/DeardorffHelpman.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problemLESDemand",
+      "kind": "def",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_a_budget",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_a",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_b",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_b_sum",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_b_share",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    },
+    {
+      "name": "Feenstra.HeckscherOhlin.problem_2_2_c",
+      "kind": "theorem",
+      "module": "FeenstraHeckscherOhlin/Problems.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.HeckscherOhlin.hoRelDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoConsumption2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoConsumption1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoDemand_denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoConsumption_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoConsumption_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.ho_footnote_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoCobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoCobbDouglas_relDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoCobbDouglas_consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoDet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoIsDiversified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoModelExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoModelConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoIsAutarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoIsFreeTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoLabourAbundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoDet_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoUnitCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoPrice_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoPrice_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_isFactorEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_eq_of_isFactorEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoModelExcessDemand_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoEndowment_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoDet_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoPrice_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoModelExcessDemand_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_zero_pos_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_one_pos_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_pos_of_lt_autarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoExcessDemand_neg_of_autarky_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_autarky_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_foreign_excessDemand_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.ho_footnote_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_autarkyPrice_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_home_excessDemand_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_freeTrade_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_tradeTriangles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_freeTrade_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_stolperSamuelson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_autarky_realReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoOutput_leontief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hoPrice_leontief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.heckscherOhlin_instance_tradePattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovTotalRequirements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_footnote_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_footnote_4_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_consumption_proportional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_equation_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_2a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_2b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovAbundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_abundant_iff_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_scarce_iff_import": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_footnote_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_footnote_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_footnote_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_world_factor_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hov_world_factor_content_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamerCapitalAbundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_consumption_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer1980_equation_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer1980_robust_imbalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer1980_hov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_diagram_of_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_diagram_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_balanced_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_diagram_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.leamer_both_exported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.brecherChoudhri_footnote_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_inv_mulVec_of_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_4_hov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_gram_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_gram_inv_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_gram_isUnit_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTestsOLS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_ols_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_ols_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTestsExampleA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_sign_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.partialTests_rybczynski_effect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovSignTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovRankTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovSignTest_of_hov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.hovRankTest_of_hov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.treflerEquation_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_all_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_reduced_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_reduced_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_reduced_isUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_not_unique_zero_endowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_not_unique_zero_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1993a_negative_productivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_1_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_1_gabaix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_11_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1998_equation_2_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.trefler1998_net_exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.deardorff_equation_2_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.deardorff_equation_2_15_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.deardorff_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.deardorff_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpman_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpman_zero_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpmanExports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpmanFactorContent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpman_value_exports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpman1984a_equation_2_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_16_gdp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.equation_2_17_gdp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpmanExampleTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.helpman_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problemLESDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_a_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_b_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_b_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.HeckscherOhlin.problem_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraHeckscherOhlin/HOTheorem.lean": "7a66b908bdae4a1e749a5798a6b985b99f1d09f3fe8ce78b7a6919376bf98802",
+    "FeenstraHeckscherOhlin/HOV.lean": "169a4dc0643d9fc88ee236df4b7eb1fa2b70793e529b13b249a5ee5e79ff8d79",
+    "FeenstraHeckscherOhlin/Leamer.lean": "0feb5a6dcc7737b4a45e7885353405e805b075730d8528803e0899c0d0a8eb32",
+    "FeenstraHeckscherOhlin/PartialTests.lean": "216a2ee08b8107ed179821649869e7d56730e2fefe1fd463aa19d723ac95c54f",
+    "FeenstraHeckscherOhlin/Trefler.lean": "12614f670c9559068f3f7bb9afcc88f9a663ed670c5259b49a47001fbd7f524a",
+    "FeenstraHeckscherOhlin/DeardorffHelpman.lean": "3bd8468ec3080a6e0a8e79bbf9f90b391799a2aa4b4d80ecc06c8e13c7070ed0",
+    "FeenstraHeckscherOhlin/Problems.lean": "d740c650071c5dc34530261cc5fd0b7df927b54a579abc622c1f844ef64492d7",
+    "FeenstraHeckscherOhlin.lean": "ed16dcfede4088a1fff517318a61eab79b049180e883c6d0ce7033c3511c367c",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "4946c5d311f02f7c278f8bd241d6dc4ea3500bbe9d127e8f261395875c4cca5e",
+    "lake-manifest.json": "16a0ced4f9b6e701e8f4d0ef2035b7a23db896fcf9c01709a783eebae71ec1bd",
+    "proof-manifest.json": "035c05b3662839f414790e6cf4560c0c3f01d4825707b9eedfdc4a3bf9abf42b",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "3ddb05e45f8320280edf12a3eb916adea92530ee09fec4f2f9765ff8bd952357",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 2: the Heckscher-Ohlin model (the 2x2x2 HO theorem, HOV, Leamer, Trefler, Deardorff, Helpman)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 2, pp. 31-63"
+}

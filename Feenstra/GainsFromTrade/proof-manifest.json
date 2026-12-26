@@ -1,0 +1,21 @@
+{
+  "library": "FeenstraGainsFromTrade",
+  "modules": [
+    "FeenstraGainsFromTrade/LumpSumTransfers.lean",
+    "FeenstraGainsFromTrade/CommodityTaxes.lean",
+    "FeenstraGainsFromTrade/TariffReform.lean",
+    "FeenstraGainsFromTrade/RegionalAgreements.lean",
+    "FeenstraGainsFromTrade/ImperfectCompetition.lean",
+    "FeenstraGainsFromTrade/Problems.lean"
+  ],
+  "theorem_counts": {
+    "FeenstraGainsFromTrade/LumpSumTransfers.lean": 16,
+    "FeenstraGainsFromTrade/CommodityTaxes.lean": 8,
+    "FeenstraGainsFromTrade/TariffReform.lean": 11,
+    "FeenstraGainsFromTrade/RegionalAgreements.lean": 26,
+    "FeenstraGainsFromTrade/ImperfectCompetition.lean": 14,
+    "FeenstraGainsFromTrade/Problems.lean": 12
+  },
+  "scope": "Feenstra Chapter 6: gains from trade and regional agreements (gains from trade with heterogeneous households and transfers, Dixit-Norman, Kemp-Wan customs unions, Krishna-Panagariya free-trade areas, Ohyama)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 6, pp. 174-208"
+}

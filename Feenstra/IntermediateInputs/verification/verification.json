@@ -1,0 +1,1114 @@
+{
+  "checked_at_utc": "2026-12-23T23:23:44.464397+00:00",
+  "theorems": 88,
+  "module_theorems": {
+    "FeenstraIntermediateInputs/DeardorffStaiger.lean": 4,
+    "FeenstraIntermediateInputs/SimpleModel.lean": 12,
+    "FeenstraIntermediateInputs/ContinuumInputs.lean": 18,
+    "FeenstraIntermediateInputs/ContinuumDemand.lean": 14,
+    "FeenstraIntermediateInputs/RelativeDemand.lean": 11,
+    "FeenstraIntermediateInputs/ZeroProfit.lean": 21,
+    "FeenstraIntermediateInputs/Problems.lean": 8
+  },
+  "audited_declarations": 107,
+  "declarations": [
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_1",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/DeardorffStaiger.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_1_cobbDouglas",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/DeardorffStaiger.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_1_instance",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/DeardorffStaiger.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_1_not_factorwise",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/DeardorffStaiger.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.revenueFn",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_4_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_4_convexOn",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_4_mono_endowments",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_4_concave_endowments",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_4_instance",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.intermediateInputs_euler",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_6",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_6_instance",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_7",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_7_relWage",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_7_needs_equal_capital_shares",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.simpleModel_finalPrice_between",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/SimpleModel.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhOutput",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhB",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhB_mul",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_9",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCostW",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCostQ",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCostR",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_w",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_q",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_r",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_labourShare",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_capitalShare",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhRelCost",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_relCost_eq",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_labourCostRatio_lt",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_relCost_strictAntiOn",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_singleCrossing",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_singleCrossing_printed_false",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_pos",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_specialisation",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_foreign_weakly_cheaper_iff",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhUnitCost_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_13",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_13_rental_rises",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumInputs.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhRelDemand",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhWeight_continuousOn",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_costQ_mul_demand",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_costW_mul_demand",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_12",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhRelDemand_denom_pos",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_12_strictAnti_relWage",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_12_strictMono_cutoff",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_12_foreign_strictMono_cutoff",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fh_cutoff_rises",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhForeignProgress_cutoff_rises",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCapitalFlow_cutoff_rises",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCapitalFlow_firstRound",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhCapitalFlow_relWages_move_together",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.fhRelDemand_hyps_instance",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ContinuumDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_14",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.srCost",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_15_homogeneous",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_15_mono",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.translogLnC",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.translogShare",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.translogLnC_line",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.translogLnC_shift",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_17",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_17_costShare",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.footnote_14",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.footnote_15",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_18",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_18_dropWages",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/RelativeDemand.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.lrCost",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_20",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_21",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.dualTFP",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_22",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_23",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.intermediateInputsQuadraticIdentity",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.footnote_20_tornqvist",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.wageDifferentialTerm",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_25",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.effectiveTFP",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_27",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_28",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfitSSR",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.IsLeastSquares",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.IsNormalEq",
+      "kind": "def",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_dotProduct_self_nonneg",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_normalEq_isLeastSquares",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_exactFit",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_28_ols",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_28_ols_free",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_normalEq_iff",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_24_ols_iff",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_orthogonal_sum_zero",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_normalEq_sum",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_normalEq_const",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.equation_4_30_additivity",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.zeroProfit_hyps_instance",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/ZeroProfit.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_1_a",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_1_a_strict",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_1_b",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_1_c",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_2_a",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_2_a_skilled_wage_ambiguous",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_2_b",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    },
+    {
+      "name": "Feenstra.IntermediateInputs.problem_4_2_b_examples",
+      "kind": "theorem",
+      "module": "FeenstraIntermediateInputs/Problems.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Feenstra.IntermediateInputs.equation_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_1_cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_1_not_factorwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.revenueFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_4_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_4_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_4_mono_endowments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_4_concave_endowments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.intermediateInputs_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_7_relWage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_7_needs_equal_capital_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.simpleModel_finalPrice_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhB_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCostW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCostQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCostR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_hasDerivAt_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_labourShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_capitalShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhRelCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_relCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_labourCostRatio_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_relCost_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_singleCrossing_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_specialisation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_foreign_weakly_cheaper_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhUnitCost_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_13_rental_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhRelDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhWeight_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_costQ_mul_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_costW_mul_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhRelDemand_denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_12_strictAnti_relWage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_12_strictMono_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_12_foreign_strictMono_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fh_cutoff_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhForeignProgress_cutoff_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCapitalFlow_cutoff_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCapitalFlow_firstRound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhCapitalFlow_relWages_move_together": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.fhRelDemand_hyps_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.srCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_15_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_15_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.translogLnC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.translogShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.translogLnC_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.translogLnC_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_17_costShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.footnote_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.footnote_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_18_dropWages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.lrCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.dualTFP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.intermediateInputsQuadraticIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.footnote_20_tornqvist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.wageDifferentialTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.effectiveTFP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfitSSR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.IsLeastSquares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.IsNormalEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_dotProduct_self_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_normalEq_isLeastSquares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_exactFit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_28_ols": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_28_ols_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_normalEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_24_ols_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_orthogonal_sum_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_normalEq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_normalEq_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.equation_4_30_additivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.zeroProfit_hyps_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_1_a_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_2_a_skilled_wage_ambiguous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feenstra.IntermediateInputs.problem_4_2_b_examples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "FeenstraIntermediateInputs/DeardorffStaiger.lean": "0e0b8932c7bddc89872738926d8030c1399b4365d9beb735c46b28ede61a0409",
+    "FeenstraIntermediateInputs/SimpleModel.lean": "351329d5208c29c7dd8879ee8eaef58271efeefdf6a65e1b587d4be17a86ec63",
+    "FeenstraIntermediateInputs/ContinuumInputs.lean": "f7155bfcbc5e3db8d09a29b65302fae74a5bdeafac4efddf55e4bd87500cfe62",
+    "FeenstraIntermediateInputs/ContinuumDemand.lean": "d785b100f552576dc73a3af666ad29ebb7cfc75a31522b01ffffbf41c8bf2f22",
+    "FeenstraIntermediateInputs/RelativeDemand.lean": "30ced51804dfbf93c3ae0855c8bd0500dd58d52e1760fca8cab3863c3312b2e3",
+    "FeenstraIntermediateInputs/ZeroProfit.lean": "3e5e4ec4cbf675fbe4ad2eb842c1306cb7162cc85ec7400930c9e399834bca46",
+    "FeenstraIntermediateInputs/Problems.lean": "49de74435bceff192374b0bc09eeb239a16d3bb46ff214e5fec719115d9f88c9",
+    "FeenstraIntermediateInputs.lean": "97a5f47d431ddac831d261647da47df3a4779a0ecff8df06a376d2e2994e199e",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "af5430d1ae90222fdf9ab9a398567caa4c94e94a477c2bfdd0c6096f28461d77",
+    "lake-manifest.json": "27447f9513579037682f89b46bd00b50076995c70bb0f00c318fdb601d58da25",
+    "proof-manifest.json": "39a5e820b62bf14047ca69c10d2fd714133d7fdec1c3e0ede12b300331eb1d98",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "2242b919e7232b6e544bc9172132b33416e1af2f35f9666ca66283fe019b6f20",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Feenstra Chapter 4: trade in intermediate inputs and wages (Deardorff-Staiger, the simple model of outsourcing, the continuum of inputs, relative demand estimation, zero-profit conditions and dual productivity)",
+  "source": "Robert C. Feenstra, Advanced International Trade: Theory and Evidence (Princeton University Press, 2004), Chapter 4, pp. 99-136"
+}
